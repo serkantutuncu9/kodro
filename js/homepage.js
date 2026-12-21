@@ -105,3 +105,17 @@ document.querySelectorAll('[data-zemin]').forEach((el) => {
 });
 document.querySelectorAll('[data-engel]').forEach((el) => { el.src = karoUrl(Kodro.Karo.engelAd(...el.dataset.engel.split('|'))); });
 document.querySelectorAll('[data-cukur]').forEach((el) => { el.src = karoUrl(Kodro.Karo.cukur(el.dataset.cukur)); });
+
+// 3. sınıf ünite kartları: bölüm sayısı ve (varsa) öğrencinin ilerlemesi
+(function () {
+  let bitenler = {};
+  try { bitenler = (JSON.parse(localStorage.getItem('kodro_progress_v1')) || {}).completedLevels || {}; } catch (e) { bitenler = {}; }
+  document.querySelectorAll('[data-say]').forEach((el) => {
+    const ders = Kodro.lessons[el.dataset.say];
+    if (!ders) return;
+    const toplam = ders.order.length, biten = ders.order.filter((k) => bitenler[k]).length;
+    el.innerHTML = biten ? `<i style="--oran:${Math.round((biten / toplam) * 100)}%"></i>${biten}/${toplam} bölüm` : `${toplam} bölüm`;
+    if (biten === toplam) el.closest('a').classList.add('tamam');
+    if (biten && biten < toplam) el.closest('a').querySelector('.hp-git').textContent = 'Devam et →';
+  });
+})();

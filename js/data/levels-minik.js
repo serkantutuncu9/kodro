@@ -2,12 +2,12 @@
 // ekranda, aynı blok motoruyla çalışır; yalnız bölümler daha kısa:
 //   oo1–oo2  Blok yapbozu: resim parçası blokları sırayla tak (mode: 'yapboz')
 //   oo3–oo4  Ok blokları: yazı yok, yalnız yön okları
-//   b1–b3    Yazılı yön blokları ve "tekrarla"
+//   b1–b3    Büyük oklu yön blokları ve oklu tekrar bloğu ("🔁 [3 ▾] kez")
 // Harita: K başlangıç, * kristal, # engel, . boş. Çözüm: R/L/U/D ya da
 // ['T', kaç, içi]; yardım eli ve hamle hedefi bu çözümden hesaplanır.
 window.Kodro = window.Kodro || {};
 (function () {
-  const BLOK = { R: 'git_sag', L: 'git_sol', U: 'git_yukari', D: 'git_asagi', T: 'tekrarla' };
+  const BLOK = { R: 'git_sag', L: 'git_sol', U: 'git_yukari', D: 'git_asagi', T: 'tekrar_ok' };
   const ac = (d) => (typeof d === 'string' ? d.split('').map((t) => ({ t })) : d.flatMap((q) => (typeof q === 'string' ? ac(q) : [{ t: 'T', n: q[1], ic: ac(q[2]) }])));
   const say = (l) => l.reduce((n, b) => n + 1 + (b.ic ? say(b.ic) : 0), 0);
 
@@ -21,15 +21,16 @@ window.Kodro = window.Kodro || {};
       if (q === '*') items.push({ ...k, id: `k${items.length}`, type: 'crystal' });
       if (q === 'K') start = { ...k, facing: 'down' };
     }));
-    const cozum = ac(coz), tek = items.length === 1, ilk = { R: 'sağa git', L: 'sola git', U: 'yukarı git', D: 'aşağı git', T: 'tekrarla' }[cozum[0].t];
+    const cozum = ac(coz), tek = items.length === 1, ilk = { R: 'sağ ok', L: 'sol ok', U: 'yukarı ok', D: 'aşağı ok', T: 'tekrar bloğu' }[cozum[0].t];
     return {
       title, instruction, character: kim, dunya, theme: 'grass', gridSize: Math.max(boy, n, w), start, obstacles, cozum,
       goal: tek ? { x: items[0].x, y: items[0].y } : { x: -1, y: -1 }, items: tek ? [] : items, collectGoal: tek ? undefined : items.length,
       allowedBlocks: palet.split('').map((t) => BLOK[t]),
       enCok: stok ? Object.fromEntries(Object.entries(stok).map(([t, k]) => [BLOK[t], k])) : undefined,
       targetBlocks: sayac ? say(cozum) : undefined,
-      ikonlu: !metinli, olcek: metinli ? 1.2 : 1.45, tekrarVarsayilan: 2,
-      hints: metinli ? ['Yolu önce parmağınla takip et: hangi yöne, kaç adım?', `İlk blok "${ilk}" olabilir.`, 'Takılırsan sarı eli izle, sıradaki bloğu gösterir.'] : ['Eli izle! Bloğu tut, sürükle, tak.'],
+      // 1. sınıf da okuma gerektirmeyen oklu blokları kullanır (metinli: yalnız ipucu dili)
+      ikonlu: true, olcek: metinli ? 1.3 : 1.45, tekrarVarsayilan: 2,
+      hints: metinli ? ['Yolu önce parmağınla takip et: hangi yöne, kaç adım?', `İlk blok ${ilk} olabilir.`, 'Takılırsan sarı eli izle, sıradaki bloğu gösterir.'] : ['Eli izle! Bloğu tut, sürükle, tak.'],
     };
   }
   const O = (...a) => yol(5, false, ...a), B = (...a) => yol(6, true, ...a);
@@ -104,14 +105,14 @@ window.Kodro = window.Kodro || {};
     B('Büyük tur', 'İki kristal için büyük bir tur at!', 'kodro', 'laboratuvar', 'RUDL', ['K#*.', '..#.', '#.*.', '....'], 'DRDRRUUL'),
   ]);
   unite('b3', 'Ünite 3: Tekrarla', [
-    BT('Dört kere', 'Tek bir "sağa git" bloğun var. Onu "tekrarla"nın içine koy!', 'orbi', 'uzay', 'TR', ['.....', 'K...*', '.....', '.....', '.....'], [['T', 4, 'R']], { R: 1 }),
-    BT('Aşağı tekrarla', '"aşağı git" bloğunu tekrarla!', 'orbi', 'uzay', 'TD', ['K', '.', '.', '.', '*'], [['T', 4, 'D']], { D: 1 }),
+    BT('Dört kere', 'Tek bir sağ ok bloğun var. Onu tekrar bloğunun içine koy!', 'orbi', 'uzay', 'TR', ['.....', 'K...*', '.....', '.....', '.....'], [['T', 4, 'R']], { R: 1 }),
+    BT('Aşağı tekrarla', 'Aşağı oku tekrar bloğunun içine koy!', 'orbi', 'uzay', 'TD', ['K', '.', '.', '.', '*'], [['T', 4, 'D']], { D: 1 }),
     BT('Sola tekrarla', 'Kristal solda. Kaç kere tekrarlamalı?', 'orbi', 'uzay', 'TRL', ['*....K'], [['T', 5, 'L']], { L: 1, R: 1 }),
-    BT('İki tekrarla', 'Bu yol için iki "tekrarla" kullan!', 'orbi', 'uzay', 'TRD', ['K...', '###.', '###.', '###*'], [['T', 3, 'R'], ['T', 3, 'D']], { R: 1, D: 1 }),
+    BT('İki tekrarla', 'Bu yol için iki tekrar bloğu kullan!', 'orbi', 'uzay', 'TRD', ['K...', '###.', '###.', '###*'], [['T', 3, 'R'], ['T', 3, 'D']], { R: 1, D: 1 }),
     BT('Merdiven', 'Merdiven! İki bloğu birlikte tekrarla!', 'orbi', 'uzay', 'TRD', ['K.##', '#..#', '##..', '###*'], [['T', 3, 'RD']], { R: 1, D: 1 }),
     BT('İn, yürü, çık', 'Aşağı in, tekrarlayarak yürü, yukarı çık!', 'kodro', 'reaktor', 'TRDU', ['K##*', '....', '....', '....'], ['D', ['T', 3, 'R'], 'U'], { R: 1, D: 1, U: 1 }),
     BT('Üç blok birlikte', 'Üç bloğu birlikte tekrarla!', 'kodro', 'reaktor', 'TRD', ['K..##', '##...', '####*', '.....', '.....'], [['T', 2, 'RRD']], { R: 2, D: 1 }),
-    BT('Son görev', 'Son görev! Üç "tekrarla" ile yolu bitir!', 'kodro', 'reaktor', 'TRDL', ['K....', '####.', '*....', '.....', '.....'], [['T', 4, 'R'], ['T', 2, 'D'], ['T', 4, 'L']], { R: 1, D: 1, L: 1 }),
+    BT('Son görev', 'Son görev! Üç tekrar bloğu ile yolu bitir!', 'kodro', 'reaktor', 'TRDL', ['K....', '####.', '*....', '.....', '.....'], [['T', 4, 'R'], ['T', 2, 'D'], ['T', 4, 'L']], { R: 1, D: 1, L: 1 }),
   ]);
   Kodro.minikBlok = BLOK;
 })();

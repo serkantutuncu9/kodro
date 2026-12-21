@@ -180,7 +180,7 @@ Kodro.setActiveLesson('ders1'); // varsayılan başlangıç ünitesi
 // "ready" alanlarını güncellemek yeterli.
 Kodro.grades = [
   { grade: 0, sembol: '★', label: 'Okul Öncesi', yas: '5-6 yaş', tanit: 'Blokları takmayı öğren, sonra oklarla ilk yolunu kodla. Okuma bilmek gerekmez.', ready: true, lessonIds: ['oo1', 'oo2', 'oo3', 'oo4'] },
-  { grade: 1, label: '1. Sınıf', yas: '6-7 yaş', tanit: 'Yazılı bloklarla ilk programlarını yaz, engelleri aş, tekrarlamayı keşfet.', ready: true, lessonIds: ['b1', 'b2', 'b3'] },
+  { grade: 1, label: '1. Sınıf', yas: '6-7 yaş', tanit: 'Büyük oklu bloklarla ilk programlarını yaz, engelleri aş, tekrar bloğunu keşfet. Okumaya az ihtiyaç var.', ready: true, lessonIds: ['b1', 'b2', 'b3'] },
   { grade: 2, label: '2. Sınıf', yas: '7-8 yaş', tanit: '', ready: false, lessonIds: [] },
   { grade: 3, label: '3. Sınıf', yas: '8-9 yaş', tanit: 'Algoritmadan fonksiyonlara: KODRO ve ORBİ ile on ünitelik kodlama yolculuğu: sonunda iki oyunu kendin kodlarsın.', ready: true, lessonIds: ['ders1', 'ders2', 'ders3', 'ders4', 'ders5', 'ders6', 'ders7', 'ders8', 'ders9', 'ders10'] },
   { grade: 4, label: '4. Sınıf', yas: '9-10 yaş', tanit: '', ready: false, lessonIds: [] },

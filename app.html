@@ -132,18 +132,33 @@
   </div>
 
   <div class="win-modal" id="win-modal" hidden>
-    <div class="win-modal-box">
-      <img id="win-modal-avatar" src="./assets/orbi/emotion_celebrate.svg" alt="" class="win-modal-avatar" />
-      <h2 id="win-modal-title">Tebrikler!</h2>
+    <div class="win-modal-box win-yeni">
+      <!-- Üst: ışık hüzmeleri, yıldızlar, sevinen karakter -->
+      <div class="win-hero">
+        <div class="win-isinlar"></div>
+        <div class="win-yildizlar" id="win-yildizlar"><span>★</span><span>★</span><span>★</span></div>
+        <div class="win-hale"><img id="win-modal-avatar" src="./assets/orbi/emotion_celebrate.svg" alt="" class="win-modal-avatar" /></div>
+        <h2 id="win-modal-title">Tebrikler!</h2>
+        <p class="win-alt" id="win-alt"></p>
+      </div>
+      <div class="win-govde">
+        <div class="win-kartlar win-stat-line">
+          <div class="win-kart win-kart-blok">
+            <span class="win-kart-ikon">🧩</span>
+            <div class="win-kart-yazi"><b id="win-stat-blocks" class="stat-big">3</b><small>blok kullandın</small></div>
+            <em class="win-rozet" id="win-rozet" hidden></em>
+          </div>
+          <div class="win-kart win-kart-sure">
+            <span class="win-kart-ikon">⏱️</span>
+            <div class="win-kart-yazi"><b id="win-stat-time">12 sn</b><small>sürede bitirdin</small></div>
+          </div>
+        </div>
+        <div class="win-ilerleme">
+          <div class="win-noktalar" id="win-noktalar"></div>
+          <span class="win-ilerleme-yazi" id="win-ilerleme-yazi"></span>
+        </div>
 
-      <p class="win-stat-line">
-        Tam olarak <span id="win-stat-blocks" class="stat-big">3</span> blok kullandın!
-      </p>
-      <p class="win-stat-line win-stat-secondary">
-        <span id="win-stat-time" class="stat-italic">12 saniyede</span> çözdün, harikaydı!
-      </p>
-
-      <button id="code-toggle-btn" class="code-toggle-btn">İşte yazdığın kodlar!</button>
+      <button id="code-toggle-btn" class="code-toggle-btn">&lt;/&gt; Yazdığın kodu gör</button>
       <div class="code-inline-wrap" id="code-inline-wrap">
         <pre id="code-panel-content"></pre>
       </div>
@@ -152,6 +167,7 @@
         <button id="win-retry-btn" class="win-btn win-btn-retry">Yeniden Dene ↺</button>
         <a id="win-belge-btn" class="win-btn win-btn-belge" href="./fare.html?okul=oyun" hidden>🏅 Sertifikam</a>
         <button id="win-next-btn" class="win-btn win-btn-next">Sonraki Seviye ›</button>
+      </div>
       </div>
     </div>
   </div>

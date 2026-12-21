@@ -16,6 +16,8 @@ const YON_BLOKLARI = {
 };
 const simge = (ic) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="120" height="120">${ic}</svg>`)}`;
 const okSimgesi = (aci) => simge(`<path transform="rotate(${aci} 30 30)" d="M7 23H30V10L53 30 30 50V37H7Z" fill="#fff" stroke="#16223f" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>`);
+// Küçükler için tekrar simgesi: birbirini kovalayan iki ok (dönen çember)
+const tekrarSimgesi = simge('<g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M14 27A17 17 0 0 1 44 20"/><path d="M46 33A17 17 0 0 1 16 40"/></g><path d="M38 9L50 21 35 25Z" fill="#fff"/><path d="M22 51L10 39 25 35Z" fill="#fff"/>');
 const baslaSimgesi = simge('<path d="M18 10L48 30 18 50Z" fill="#fff" stroke="#16223f" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>');
 
 function registerCustomBlocks() {
@@ -23,7 +25,7 @@ function registerCustomBlocks() {
   Object.entries(YON_BLOKLARI).forEach(([ad, [, yazi, renk, aci]]) => {
     Blockly.Blocks[ad] = {
       init: function () {
-        const g = this.appendDummyInput(), b = ikonlu ? 34 : 20;
+        const g = this.appendDummyInput(), b = ikonlu ? 40 : 20;
         g.appendField(new Blockly.FieldImage(okSimgesi(aci), b, b, yazi));
         if (ikonlu) g.appendField(new Blockly.FieldLabel('\u00a0\u00a0\u00a0')); else g.appendField(yazi);
         this.setPreviousStatement(true, null);
@@ -84,6 +86,23 @@ function registerCustomBlocks() {
   // Fark: artık bu soketin içine bir DEĞİŞKEN de sürükleyip bırakılabiliyor
   // ("tekrarla [kenar_sayisi] kere") — Ders 7'nin kare-çizim seviyeleri
   // tam olarak bunu istiyor.
+  // 1. sınıf tekrar bloğu: okuma gerektirmez; dönen ok simgesi ve açılır
+  // listeden seçilen sayı ("🔁 [3 ▾] kez"). Sayı yazmak yerine seçilir.
+  Blockly.Blocks['tekrar_ok'] = {
+    init: function () {
+      const sayilar = [2, 3, 4, 5, 6, 7, 8].map((n) => [String(n), String(n)]);
+      this.appendDummyInput()
+        .appendField(new Blockly.FieldImage(tekrarSimgesi, 32, 32, 'tekrar'))
+        .appendField(new Blockly.FieldDropdown(sayilar), 'N')
+        .appendField('kez');
+      this.appendStatementInput('DO');
+      this.setPreviousStatement(true, null);
+      this.setNextStatement(true, null);
+      this.setColour(290);
+      this.setTooltip('İçindeki blokları seçtiğin sayı kadar tekrar eder');
+    },
+  };
+
   Blockly.Blocks['tekrarla'] = {
     init: function () {
       this.appendValueInput('TIMES').setCheck('Number')
@@ -660,6 +679,7 @@ function registerCustomBlocks() {
     : "program.push({type:'sola_don'});\n";
   gen.forBlock['kodro_basla'] = (block) => gen.statementToCode(block, 'DO');
   gen.forBlock['orbi_basla'] = (block) => gen.statementToCode(block, 'DO');
+  gen.forBlock['tekrar_ok'] = (block) => `for (let i = 0; i < ${Number(block.getFieldValue('N')) || 0}; i++) {\n${gen.statementToCode(block, 'DO')}}\n`;
   gen.forBlock['tekrarla'] = (block) => {
     const times = gen.valueToCode(block, 'TIMES', gen.ORDER_NONE) || '0';
     const statements = gen.statementToCode(block, 'DO');
@@ -848,6 +868,7 @@ function registerCustomBlocks() {
     const body = py.statementToCode(block, 'DO') || `${py.INDENT}pass\n`;
     return `def main():\n${body}\nmain()\n`;
   };
+  py.forBlock['tekrar_ok'] = (block) => `for i in range(${Number(block.getFieldValue('N')) || 0}):\n${py.statementToCode(block, 'DO') || `${py.INDENT}pass\n`}`;
   py.forBlock['tekrarla'] = (block) => {
     const times = py.valueToCode(block, 'TIMES', py.ORDER_NONE) || '0';
     const body = py.statementToCode(block, 'DO') || `${py.INDENT}pass\n`;

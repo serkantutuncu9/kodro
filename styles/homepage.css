@@ -894,3 +894,48 @@ body {
 .hp-lesson-preview-card:hover .hp-anim-ucus { animation-play-state: running; }
 @keyframes hp-ucus { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(30px, -26px); } 65% { transform: translate(60px, 8px); } }
 @media (prefers-reduced-motion: reduce) { .hp-anim-ucus { animation: none !important; } }
+
+/* ---------- 3. sınıf ünite kartları (canlı tasarım) ---------- */
+.ana .hp-lessons-showcase h2 { font-family: 'Baloo 2', 'Segoe UI', sans-serif; }
+.hp-lesson-preview-card { position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; }
+.ana .hp-lesson-preview-card { padding: 14px 14px 16px; transition: transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s; }
+.ana .hp-lesson-preview-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 12px 0 #e4ddf7, 0 18px 30px rgba(60,40,140,.14); }
+.ana .hp-lesson-preview-card:nth-child(4n+1) { --vurgu: #f08a24; } .ana .hp-lesson-preview-card:nth-child(4n+2) { --vurgu: #2f86e0; }
+.ana .hp-lesson-preview-card:nth-child(4n+3) { --vurgu: #7c5cff; } .ana .hp-lesson-preview-card:nth-child(4n+4) { --vurgu: #22a865; }
+.hp-unite-no { position: absolute; z-index: 2; left: 6px; top: 6px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--vurgu, #7c5cff); color: #fff; font: 600 21px/1 'Baloo 2', 'Segoe UI', sans-serif; box-shadow: 0 3px 0 rgba(0,0,0,.18), 0 0 0 4px #fff; transition: transform .25s; }
+.ana .hp-lesson-preview-card:hover .hp-unite-no { transform: scale(1.12) rotate(-8deg); }
+.ana .hp-scene { height: 128px; border-radius: 16px; box-shadow: inset 0 0 0 2px rgba(0,0,0,.06); }
+.ana .hp-lesson-preview-card h3 { font-family: 'Baloo 2', 'Segoe UI', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.2; margin: 12px 0 4px; }
+.ana .hp-lesson-preview-card p { font-size: 13px; flex: 1; }
+.hp-kavram { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 0; }
+.hp-kavram span { font: 600 12px/1 'Baloo 2', 'Segoe UI', sans-serif; padding: 5px 9px 4px; border-radius: 99px; color: var(--vurgu, #7c5cff); background: #fff; box-shadow: inset 0 0 0 1.5px currentColor; }
+.hp-kavram span:first-child:where(:not(:only-child)) { }
+.hp-kart-alt { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 2px dashed rgba(25,71,121,.12); }
+.hp-bolum { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); font-weight: 600; }
+.hp-bolum i { width: 54px; height: 8px; border-radius: 99px; background: rgba(25,71,121,.12); position: relative; overflow: hidden; }
+.hp-bolum i::after { content: ''; position: absolute; inset: 0; width: var(--oran); background: #2fb96b; border-radius: inherit; }
+.hp-git { font: 600 15px/1 'Baloo 2', 'Segoe UI', sans-serif; color: #fff; background: var(--vurgu, #7c5cff); padding: 7px 12px 6px; border-radius: 12px; box-shadow: 0 3px 0 rgba(0,0,0,.18); transition: transform .2s; }
+.ana .hp-lesson-preview-card:hover .hp-git { transform: translateX(3px); }
+.hp-lesson-preview-card.tamam .hp-git { background: #2fb96b; }
+.hp-lesson-preview-card.tamam .hp-git::before { content: '✓ '; }
+/* Çizim ünitelerinin önizlemesi: yıldızlı gece, çizgi hep görünür; üstüne gelince yeniden çizilir */
+.hp-scene-gece { background: radial-gradient(1.5px 1.5px at 18% 24%, #fff 99%, transparent), radial-gradient(1.5px 1.5px at 82% 14%, #fff 99%, transparent), radial-gradient(1.2px 1.2px at 64% 82%, #cfe0ff 99%, transparent), radial-gradient(1.2px 1.2px at 36% 66%, #fff 99%, transparent), radial-gradient(circle at 70% 40%, #3b3f9a 0%, #1c2156 60%, #121638 100%) !important; }
+.ana .hp-anim-draw { stroke-dashoffset: 0; filter: drop-shadow(0 0 4px currentColor); }
+.ana .hp-scene-ders3 .hp-anim-draw { color: #8fe3ff; } .ana .hp-scene-ders7 .hp-anim-draw { color: #ffc83d; } .ana .hp-scene-ders8 .hp-anim-draw { filter: none; }
+.ana .hp-lesson-preview-card:hover .hp-anim-draw { animation: hp-draw-line 1.6s ease-in-out infinite; }
+.ana .hp-scene-ders8 .hp-anim-draw { stroke-width: 3.5; }
+@media (prefers-reduced-motion: reduce) { .ana .hp-lesson-preview-card:hover { transform: none; } }
+
+.hp-scene-ders7 .hp-scene-var { left: auto !important; right: 10px; }
+.hp-bolum, .hp-git { white-space: nowrap; }
+.hp-bolum i { width: 40px; }
+.hp-sertifika-kart { grid-column: span 2; flex-direction: row !important; align-items: center; gap: 18px; padding: 22px 26px !important;
+  background: linear-gradient(120deg, #2b2f8f, #5b4fd6 60%, #8a5cf6) !important; color: #fff; box-shadow: 0 6px 0 #c9bff2 !important; --vurgu: #ffc83d; }
+.hp-sertifika-ikon { font-size: 64px; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.3)); animation: hp-sallan 3s ease-in-out infinite; }
+@keyframes hp-sallan { 50% { transform: rotate(8deg) translateY(-4px); } }
+.hp-sertifika-yazi { flex: 1; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.hp-sertifika-yazi b { font: 600 23px/1.15 'Baloo 2', 'Segoe UI', sans-serif; }
+.hp-sertifika-yazi span { font-size: 14px; color: #dcd6ff; line-height: 1.5; }
+.hp-sertifika-kart .hp-git { color: #2a1d5c; }
+@media (max-width: 900px) { .hp-sertifika-kart { grid-column: auto; flex-direction: column !important; text-align: center; } }

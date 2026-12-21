@@ -841,7 +841,8 @@ function updateLevelButtons(activeKey) {
 const cozumBoyu = (l) => l.reduce((n, b) => n + 1 + (b.ic ? cozumBoyu(b.ic) : 0), 0);
 const kucukMu = () => (aktifSinif() || {}).grade <= 1;
 let sonHamle = Date.now();
-const kutuOrta = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + 26, y: r.top + r.height / 2, h: r.height }; };
+// Blok üst şeridinden tutulur ("C" biçimli tekrar bloğunun ortası boştur); dy: tutma noktasının bloğun tepesine uzaklığı
+const kutuOrta = (el) => { const r = el.getBoundingClientRect(), dy = Math.min(r.height / 2, 22); return { x: r.left + 26, y: r.top + dy, h: r.height, dy }; };
 const blokKutu = (b) => { if (workspace && b.workspace === workspace && workspace.scrollBoundsIntoView) workspace.scrollBoundsIntoView(b.getBoundingRectangle()); return kutuOrta(b.pathObject.svgPath); };
 const ekranda = (conn) => Blockly.utils.svgMath.wsToScreenCoordinates(workspace, new Blockly.utils.Coordinate(conn.x, conn.y));
 
@@ -854,8 +855,10 @@ function programFarki(hedef, giris) {
     if (h.ic) {
       const r = programFarki(h.ic, b.getInput('DO').connection);
       if (r) return r;
-      const s = b.getInputTargetBlock('TIMES');
-      if (!s || Number(s.getFieldValue('NUM')) !== h.n) return { say: s || b };
+      if (b.type === 'tekrar_ok') { if (Number(b.getFieldValue('N')) !== h.n) return { say: b }; } else {
+        const s = b.getInputTargetBlock('TIMES');
+        if (!s || Number(s.getFieldValue('NUM')) !== h.n) return { say: s || b };
+      }
     }
     conn = b.nextConnection; b = conn.targetBlock();
   }
@@ -875,9 +878,9 @@ function siradakiHamle() {
     if (yapbozTamamMi()) return calistir;
     for (const [ad, n] of currentLevel.resimler) {
       const p = yapbozParcalari.filter((q) => q.ad === ad && !q.fazla).sort((a, b) => a.i - b.i);
-      for (let i = 1; i < n; i++) if (p[i - 1].blok.getNextBlock() !== p[i].blok) { const a = blokKutu(p[i].blok), s = ekranda(p[i - 1].blok.nextConnection); return { tip: 'surukle', a, b: { x: s.x + 26, y: s.y + a.h / 2 } }; }
+      for (let i = 1; i < n; i++) if (p[i - 1].blok.getNextBlock() !== p[i].blok) { const a = blokKutu(p[i].blok), s = ekranda(p[i - 1].blok.nextConnection); return { tip: 'surukle', a, b: { x: s.x + 26, y: s.y + a.dy } }; }
       const yabanci = p[0].blok.getPreviousBlock() ? p[0].blok : p[n - 1].blok.getNextBlock();
-      if (yabanci) { const a = blokKutu(yabanci); const y = yapbozBosYer(yabanci), s = ekranda(y); return { tip: 'surukle', a, b: { x: s.x + 26, y: s.y + a.h / 2 } }; }
+      if (yabanci) { const a = blokKutu(yabanci); const y = yapbozBosYer(yabanci), s = ekranda(y); return { tip: 'surukle', a, b: { x: s.x + 26, y: s.y + a.dy } }; }
     }
     return null;
   }
@@ -886,12 +889,14 @@ function siradakiHamle() {
   if (starter.getInputTargetBlock('DO') && programKazanirMi()) return calistir;
   const f = programFarki(currentLevel.cozum, starter.getInput('DO').connection);
   if (!f) return calistir;
+  if (f.say && f.say.type === 'tekrar_ok') { blokKutu(f.say); const r = f.say.getField('N').getSvgRoot().getBoundingClientRect(); return { tip: 'tik', a: { x: r.left + r.width / 2, y: r.top + r.height / 2, h: r.height }, sayi: true }; }
   if (f.say) return { tip: 'tik', a: blokKutu(f.say) };
   const kutu = workspace.getFlyout().getWorkspace().getTopBlocks(false);
   if (f.sil) return { tip: 'surukle', a: blokKutu(f.sil), b: blokKutu(kutu[0]) };
   const kaynak = workspace.getTopBlocks(false).find((b) => b.type === f.ekle) || kutu.find((b) => b.type === f.ekle);
-  const a = blokKutu(kaynak), s = ekranda(f.conn);
-  return { tip: 'surukle', a, b: { x: s.x + 26, y: s.y + a.h / 2 } };
+  // Bırakma yeri: kaynağın üst bağlantısı (çentik, sol kenardan biraz içeride) hedef bağlantıya otursun
+  const a = blokKutu(kaynak), pc = Blockly.utils.svgMath.wsToScreenCoordinates(kaynak.workspace, new Blockly.utils.Coordinate(kaynak.previousConnection.x, kaynak.previousConnection.y)), s = ekranda(f.conn);
+  return { tip: 'surukle', a, b: { x: s.x + (a.x - pc.x), y: s.y + (a.y - pc.y) } };
 }
 function yardimEli() { const h = siradakiHamle(); if (h) Kodro.Hayalet.goster(h); }
 ['pointerdown', 'keydown'].forEach((ad) => document.addEventListener(ad, (e) => { sonHamle = Date.now(); if (!e.target.closest || !e.target.closest('#orbi-avatar')) Kodro.Hayalet.sil(); }, true));
@@ -1722,7 +1727,20 @@ function showWinModal() {
   winModalTitleEl.textContent = currentLevel.mode === 'oyun' ? 'Harika! Oyunun çalışıyor!' : currentLevel.mode === 'yapboz' ? 'Aferin! Resmi tamamladın!' : `Tebrikler! ${getPuppetName()} hedefe ulaştı!`;
   if (kucukMu()) Kodro.sesliOku(winModalTitleEl.textContent, true);
   winStatBlocksEl.textContent = blocksUsed;
-  winStatTimeEl.textContent = elapsedText;
+  winStatTimeEl.textContent = elapsedText.replace(/ saniyede$/, ' sn').replace(' dakika ', ' dk ');
+  // Yıldızlar: en kısa çözüm (ya da hedef yoksa) 3, fazla blokla 2
+  const fazla = levelEfficiency.get(currentLevel.id) === 'over' && currentLevel.targetBlocks;
+  document.querySelectorAll('#win-yildizlar span').forEach((y, i) => { y.className = i < (fazla ? 2 : 3) ? 'dolu' : ''; });
+  const rozet = document.getElementById('win-rozet');
+  rozet.hidden = !currentLevel.targetBlocks;
+  if (currentLevel.targetBlocks) { rozet.textContent = fazla ? `Hedef ${currentLevel.targetBlocks}: daha kısası var!` : 'En kısa yol!'; rozet.className = `win-rozet ${fazla ? 'fazla' : 'tam'}`; }
+  // Ünitedeki yer: bölüm noktaları
+  document.getElementById('win-alt').textContent = `S${idx + 1} · ${currentLevel.title}`;
+  const bitti = LEVEL_ORDER.filter((k) => completedLevels.has(k)).length;
+  document.getElementById('win-noktalar').innerHTML = LEVEL_ORDER.map((k, i) => `<i class="${i === idx ? 'simdi' : completedLevels.has(k) ? 'bitti' : ''}" style="animation-delay:${0.5 + i * 0.04}s"></i>`).join('');
+  document.getElementById('win-ilerleme-yazi').textContent = bitti === LEVEL_ORDER.length ? 'Ünite tamam! 🎉' : `${bitti} / ${LEVEL_ORDER.length} bölüm`;
+  // Animasyonlar her açılışta baştan oynasın
+  const kutu = winModalEl.querySelector('.win-yeni'); kutu.classList.remove('oynat'); void kutu.offsetWidth; kutu.classList.add('oynat');
   // Oyun Atölyesi'nin bütün bölümleri bitince sertifika düğmesi
   // İki oyun ünitesi (9 ve 10) bitince Oyun Atölyesi sertifikası
   document.getElementById('win-belge-btn').hidden = !(['ders9', 'ders10'].includes(Kodro.activeLessonId) && [...Kodro.ders9Order, ...Kodro.ders10Order].every((id) => completedLevels.has(id)));

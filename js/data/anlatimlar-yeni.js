@@ -11,6 +11,7 @@ window.Kodro = window.Kodro || {};
   const kodroBasla = { t: 'KODRO çalıştığında', c: 'basla' };
   const orbiBasla = { t: 'ORBİ çalıştığında', c: 'basla' };
   const tekrarla = (n, ic) => ({ t: `tekrarla [${n}] kere`, c: 'tekrar', ic });
+  const tekrarOk = (n, ic) => ({ t: `🔁 [${n}] kez`, c: 'tekrar', ic }); // 1. sınıfın oklu tekrar bloğu
   const olay = (t, ic) => ({ t, c: 'olay', ic });
   const oklar = (yol) => yol.split('').map((h) => OK[h]);
   const yazili = (yol) => yol.split('').map((h) => YAZI[h]);
@@ -168,20 +169,20 @@ window.Kodro = window.Kodro || {};
       sahneler: [
         {
           tema: 'cayir', kim: 'kodro', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 4, y: 1, ad: 'kristal' }],
-          soz: 'Her blok KODRO’yu bir kare götürür. "sağa git" bloğu sağa götürür.',
-          kod: [kodroBasla, ...yazili('RRR')],
+          soz: 'Her blok KODRO’yu bir kare götürür. Sağ ok sağa götürür.',
+          kod: [basla, ...oklar('RRR')],
           oyna: (s) => yuru(s, 'RRR'),
         },
         {
           tema: 'col', kim: 'kodro', basla: { x: 1, y: 0, facing: 'down' }, duvar: [[2, 0], [2, 1], [3, 0], [3, 1]], nesne: [{ x: 3, y: 2, ad: 'kristal' }],
           soz: 'Bu yol L harfine benziyor: önce aşağı, sonra sağa.',
-          kod: [kodroBasla, ...yazili('DDRR')],
+          kod: [basla, ...oklar('DDRR')],
           oyna: (s) => yuru(s, 'DDRR'),
         },
         {
           tema: 'uzay', kim: 'orbi', basla: { x: 1, y: 0, facing: 'right' }, duvar: [[1, 1], [3, 2]], nesne: [{ x: 2, y: 3, ad: 'kristal' }],
           soz: 'Yol kıvrılınca bloklar da değişir. Önce yolu parmağınla izle!',
-          kod: [orbiBasla, ...yazili('RDDLDR')],
+          kod: [basla, ...oklar('RDDLDR')],
           oyna: (s) => yuru(s, 'RDDLDR'),
         },
       ],
@@ -193,13 +194,13 @@ window.Kodro = window.Kodro || {};
         {
           tema: 'laboratuvar', kim: 'kodro', basla: { x: 1, y: 1, facing: 'right' }, duvar: [[2, 1], [2, 2]], nesne: [{ x: 3, y: 2, ad: 'kristal' }],
           soz: 'Önünde dolap var. Hemen blok dizme; önce yolu düşün.',
-          kod: [kodroBasla, ...yazili('URRDD')],
+          kod: [basla, ...oklar('URRDD')],
           oyna: (s) => yuru(s, 'URRDD'),
         },
         {
           tema: 'col', kim: 'orbi', basla: { x: 1, y: 0, facing: 'right' }, duvar: [[2, 1]], nesne: [{ x: 3, y: 0, ad: 'kristal' }, { x: 2, y: 2, ad: 'kristal' }],
           soz: 'İki kristal var. Hangisine önce gidersen yol daha kısa olur?',
-          kod: [orbiBasla, ...yazili('RRDDL')],
+          kod: [basla, ...oklar('RRDDL')],
           oyna: (s) => yuru(s, 'RRDDL'),
         },
       ],
@@ -211,19 +212,19 @@ window.Kodro = window.Kodro || {};
         {
           tema: 'uzay', kim: 'orbi', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 5, y: 1, ad: 'kristal' }],
           soz: 'Uzun yol için aynı bloğu dört kere dizdik. Çok uzun oldu!',
-          kod: [orbiBasla, ...yazili('RRRR')],
+          kod: [basla, ...oklar('RRRR')],
           oyna: (s) => yuru(s, 'RRRR'),
         },
         {
           tema: 'uzay', kim: 'orbi', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 5, y: 1, ad: 'kristal' }],
-          soz: '"tekrarla" bloğu içindekini istediğin kadar yapar. Aynı yol, iki blok!',
-          kod: [orbiBasla, tekrarla(4, [YAZI.R])],
+          soz: 'Tekrar bloğu içindekini seçtiğin sayı kadar yapar. Aynı yol, iki blok!',
+          kod: [basla, tekrarOk(4, [OK.R])],
           async oyna(s) { for (let i = 0; i < 4; i++) { s.yan(1); s.rozet(`${i + 1}. kere`); await s.bekle(300); s.yan(2); await s.git('right'); } s.yan([]); s.rozet(''); s.poz('celebrate'); await s.bekle(1300); },
         },
         {
           tema: 'reaktor', kim: 'kodro', basla: { x: 1, y: 0, facing: 'right' }, nesne: [{ x: 4, y: 3, ad: 'kristal' }],
-          soz: 'Merdiven: "sağa git, aşağı git" çifti üç kere tekrarlanır.',
-          kod: [kodroBasla, tekrarla(3, [YAZI.R, YAZI.D])],
+          soz: 'Merdiven: sağ ok ve aşağı ok çifti üç kere tekrarlanır.',
+          kod: [basla, tekrarOk(3, [OK.R, OK.D])],
           async oyna(s) { for (let i = 0; i < 3; i++) { s.yan(1); s.rozet(`${i + 1}. kere`); await s.bekle(300); s.yan(2); await s.git('right'); s.yan(3); await s.git('down'); } s.yan([]); s.rozet(''); s.poz('celebrate'); await s.bekle(1300); },
         },
       ],
@@ -289,6 +290,32 @@ window.Kodro = window.Kodro || {};
             }
             hizEl.textContent = `Hız: ${hiz}`;
             s.soz('"hızlan" fonksiyonu her engelde hızı biraz artırır; 10’a gelince durur. Oyun yavaş yavaş zorlaşır!'); await s.bekle(1500);
+          },
+        },
+        {
+          // Ustalık bölümleri: zamanlayıcı değişkeniyle gece-gündüz, ikili engel
+          soz: 'Ustalık: "zaman" değişkeni her karede 1 artar. Zaman "gün süresi"ni geçince gökyüzü değişir ve zaman yeniden 0 olur.',
+          kod: [olay('her karede', [{ t: 'gün döngüsü ( )', c: 'fonksiyon' }]), { t: 'zaman [1] göre değiştir', c: 'degisken' }, { t: 'eğer zaman > gün süresi ise', c: 'kosul' }, { t: 'gökyüzünü değiştir · zaman [0] ayarla', c: 'kosul' }],
+          async oyna(s) {
+            const k = kosuKur(s);
+            k.tus.remove();
+            const gece = document.createElement('div');
+            gece.style.cssText = 'position:absolute;inset:0;background:radial-gradient(2px 2px at 20% 20%,#fff 99%,transparent),radial-gradient(2px 2px at 70% 30%,#fff 99%,transparent),radial-gradient(1.6px 1.6px at 45% 12%,#fff 99%,transparent),linear-gradient(#0b1533,#2b3f73);opacity:0;pointer-events:none';
+            k.b.insertBefore(gece, k.b.children[1]);
+            const sayac = document.createElement('div');
+            sayac.style.cssText = 'position:absolute;left:16px;top:14px;padding:4px 12px;border-radius:10px;background:#fff;border:3px solid #16223f;color:#16223f;font-size:16px';
+            k.b.appendChild(sayac);
+            k.kutuk.style.width = '72px'; // ikili engel: yan yana iki kutu
+            k.kutuk.style.background = 'repeating-linear-gradient(90deg,#a8683a 0 33px,#16223f 33px 36px)';
+            let gecemi = false;
+            for (let tur = 0; tur < 2; tur++) {
+              kay(k, 2600);
+              for (let z = 0; z <= 60; z += 4) { sayac.textContent = `zaman: ${z}`; s.yan(z < 60 ? [1] : [2]); await s.bekle(70); if (z === 28) zipla(k); }
+              s.yan([3]); gecemi = !gecemi;
+              gece.animate([{ opacity: gecemi ? 0 : 1 }, { opacity: gecemi ? 1 : 0 }], { duration: 900, fill: 'forwards' });
+              sayac.textContent = 'zaman: 0'; await s.bekle(1100); s.yan([]);
+            }
+            s.soz('Gün süresini rastgele seçersen gece her oyunda başka zaman gelir. Yan yana iki engel gelirse erken zıpla!'); await s.bekle(1600);
           },
         },
       ],

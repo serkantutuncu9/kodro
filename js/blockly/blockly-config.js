@@ -116,7 +116,7 @@ function registerVariableToolboxCategory(workspace) {
 const TOOLBOX_CATEGORIES = [
   { name: 'Hareket', colour: '160', types: ['ileri_git', 'geri_git', 'ileri_ciz', 'ileri_atla'] },
   { name: 'Dönüş', colour: '210', types: ['saga_don', 'sola_don', 'saga_don_derece', 'sola_don_derece'] },
-  { name: 'Tekrar', colour: '290', types: ['tekrarla', 'surekli_tekrarla', 'olana_kadar_tekrarla', 'iken_tekrarla'] },
+  { name: 'Tekrar', colour: '290', types: ['tekrar_ok', 'tekrarla', 'surekli_tekrarla', 'olana_kadar_tekrarla', 'iken_tekrarla'] },
   { name: 'Sensörler', colour: '45', types: ['mesafe', 'hedefe_mesafe', 'nesne_sayisi', 'sensor_duvar', 'sensor_sag_duvar', 'sensor_sol_duvar', 'sensor_cukur', 'sensor_hedef', 'nesne_topla'] },
   // "Karşılaştırma" ayrı bir kategori DEĞİL artık — sayi_karsilastir ve
   // sayi_degeri, math_arithmetic/math_number ile birlikte tek bir
@@ -186,6 +186,7 @@ function blockXml(type) {
   if (type === 'math_change') {
     return '<block type="math_change"><value name="DELTA"><block type="math_number"><field name="NUM">1</field></block></value></block>';
   }
+  if (type === 'tekrar_ok') return `<block type="tekrar_ok"><field name="N">${Kodro.tekrarVarsayilan || 2}</field></block>`;
   if (type === 'tekrarla') {
     // Bilerek 4 DEĞİL — kare çiziminde doğru cevap 4 olduğu için, araç
     // kutusunda hazır "4" görmek öğrenciye cevabı vermiş olurdu.
