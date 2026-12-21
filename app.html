@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>Kodro</title>
+<link rel="stylesheet" href="./styles/main.css" />
+<link rel="stylesheet" href="./styles/anlatim.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <a class="logo" href="./index.html" aria-label="Ana sayfaya dön">
+      <img src="./assets/branding/kodro-logo.svg" alt="Kodro" class="logo-icon" />
+    </a>
+    <div class="unite-menu" id="unite-menu">
+      <button type="button" class="unite-btn" id="unite-btn" aria-expanded="false" aria-controls="unite-liste">
+        <span class="unite-no" id="unite-no"></span><span class="unite-ad" id="unite-ad"></span><i class="ucgen"></i>
+      </button>
+      <div class="unite-liste acilir" id="unite-liste" hidden></div>
+    </div>
+    <div class="level-bar" id="level-buttons"></div>
+    <button type="button" class="tum-btn" id="tum-btn" aria-expanded="false" aria-controls="tum-uniteler" aria-label="Bütün üniteleri göster" title="Bütün üniteler"><i class="ucgen"></i></button>
+    <div class="tum-uniteler acilir" id="tum-uniteler" hidden></div>
+  </header>
+
+  <div class="gorev-satiri">
+    <div class="gorev" id="gorev">
+      <div class="gorev-kukla" id="gorev-kukla" aria-hidden="true"></div>
+      <div class="gorev-yazi">
+        <div class="gorev-etiket" id="gorev-etiket"></div>
+        <div class="gorev-metin" id="mission-desc" aria-live="polite"></div>
+      </div>
+      <button type="button" class="dinle-btn" id="dinle-btn" aria-label="Görevi dinle" title="Dinle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8.500q2.500 3.500 0 7M18.500 6q4.500 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="yardim">
+      <button type="button" class="yardim-btn" id="orbi-avatar">
+        <span class="yardim-kukla" id="yardim-kukla" aria-hidden="true"></span><span>Yardım</span>
+      </button>
+      <button type="button" class="anlatim-btn" id="anlatim-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg><span>Ünite Anlatımı</span></button>
+      <div class="orbi-thought" id="orbi-thought" hidden>
+        <button class="orbi-thought-close" id="orbi-thought-close" aria-label="Kapat">✕</button>
+        <span id="orbi-thought-text"></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <section class="coding-column">
+      <div class="coding-toolbar">
+        <div class="coding-toolbar-blocks">Bloklar</div>
+        <div class="coding-toolbar-title" id="coding-toolbar-title">Kodlama Alanı</div>
+        <div class="collect-progress" id="collect-progress" hidden>
+          <span id="collect-progress-count">0</span> / <span id="collect-progress-goal">0</span> 📦
+        </div>
+        <div class="coding-toolbar-actions">
+          <button id="restart-level-btn" class="toolbar-btn">↺ Baştan Başla</button>
+          <button id="view-code-btn" class="toolbar-btn">&lt;/&gt; Kodu Görüntüle</button>
+        </div>
+      </div>
+      <div id="blockly-div"></div>
+    </section>
+
+    <div class="col-resizer" id="col-resizer" role="separator" aria-orientation="vertical" aria-label="Kodlama alanı ve sahne arasındaki sınırı taşı"></div>
+
+    <section class="scene-column">
+      <div class="grid-wrapper" id="grid-wrapper">
+        <div id="game-grid"></div>
+        <canvas id="draw-canvas" hidden></canvas>
+        <div class="yapboz-sahne" id="yapboz-sahne" hidden></div>
+        <div id="puppet-glow" class="puppet-glow" hidden></div>
+        <div id="sensor-ping" class="sensor-ping" hidden>
+          <svg viewBox="0 0 44 30" class="sensor-ping-svg">
+            <path class="sensor-ping-arc sensor-ping-arc-1" d="M 8 6 Q 15 15 8 24"/>
+            <path class="sensor-ping-arc sensor-ping-arc-2" d="M 20 3 Q 31 15 20 27"/>
+            <path class="sensor-ping-arc sensor-ping-arc-3" d="M 32 0 Q 47 15 32 30"/>
+          </svg>
+        </div>
+        <div id="kodro-sprite" role="img" aria-label="Kodro"></div>
+      </div>
+
+      <div class="controls">
+        <button id="run-btn" class="btn-primary">▶ Çalıştır</button>
+        <button id="step-btn" class="btn-secondary">⏭ Sonraki adım</button>
+        <button id="reset-btn" class="btn-reset" style="display:none">↻ Sıfırla</button>
+        <div class="speed-control" id="speed-control" hidden>
+          <label for="speed-select">Hız:</label>
+          <select id="speed-select">
+            <option value="800">🐢 Yavaş</option>
+            <option value="450" selected>Normal</option>
+            <option value="200">🐇 Hızlı</option>
+            <option value="80">⚡ Çok Hızlı</option>
+            <option value="2">⚡⚡ Ultra Hızlı</option>
+          </select>
+        </div>
+        <span id="status-text"></span>
+      </div>
+    </section>
+  </main>
+
+  <div class="code-modal" id="code-view-modal" hidden>
+    <div class="code-modal-box">
+      <div class="code-modal-header">
+        <span>✨ İşte yazdığın kodlar!</span>
+        <button id="close-code-view-btn" aria-label="Kapat">✕</button>
+      </div>
+      <pre id="code-view-content"></pre>
+    </div>
+  </div>
+
+  <div class="win-modal" id="variable-warning-modal" hidden>
+    <div class="win-modal-box">
+      <img src="./assets/orbi/emotion_surprised.svg" alt="" class="win-modal-avatar" />
+      <h2>Bir dakika!</h2>
+      <p class="win-stat-line" id="variable-warning-message"></p>
+      <div class="win-modal-actions">
+        <button id="variable-warning-close-btn" class="win-btn win-btn-next">Anladım, düzelteyim</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="win-modal" id="ask-modal" hidden>
+    <div class="win-modal-box">
+      <img src="./assets/orbi/guiding.svg" alt="" class="win-modal-avatar" />
+      <h2 id="ask-modal-question">Kaç kenarlı bir şekil çizmemi istiyorsun?</h2>
+      <p class="win-stat-line win-stat-secondary">3 ile 360 arasında bir sayı yaz.</p>
+      <input type="number" id="ask-modal-input" class="ask-modal-input" min="3" max="360" step="1" placeholder="örn. 5" />
+      <p class="ask-modal-error" id="ask-modal-error" hidden>Lütfen 3 ile 360 arasında bir sayı gir.</p>
+      <div class="win-modal-actions">
+        <button id="ask-modal-submit-btn" class="win-btn win-btn-next">Çiz!</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="win-modal" id="win-modal" hidden>
+    <div class="win-modal-box">
+      <img id="win-modal-avatar" src="./assets/orbi/emotion_celebrate.svg" alt="" class="win-modal-avatar" />
+      <h2 id="win-modal-title">Tebrikler!</h2>
+
+      <p class="win-stat-line">
+        Tam olarak <span id="win-stat-blocks" class="stat-big">3</span> blok kullandın!
+      </p>
+      <p class="win-stat-line win-stat-secondary">
+        <span id="win-stat-time" class="stat-italic">12 saniyede</span> çözdün, harikaydı!
+      </p>
+
+      <button id="code-toggle-btn" class="code-toggle-btn">İşte yazdığın kodlar!</button>
+      <div class="code-inline-wrap" id="code-inline-wrap">
+        <pre id="code-panel-content"></pre>
+      </div>
+
+      <div class="win-modal-actions">
+        <button id="win-retry-btn" class="win-btn win-btn-retry">Yeniden Dene ↺</button>
+        <a id="win-belge-btn" class="win-btn win-btn-belge" href="./fare.html?okul=oyun" hidden>🏅 Sertifikam</a>
+        <button id="win-next-btn" class="win-btn win-btn-next">Sonraki Seviye ›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/vendor/blockly/blockly_compressed.js"></script>
+  <script src="./js/vendor/blockly/blocks_compressed.js"></script>
+  <script src="./js/vendor/blockly/javascript_compressed.js"></script>
+  <script src="./js/vendor/blockly/python_compressed.js"></script>
+  <script src="./js/vendor/blockly/msg/tr.js"></script>
+
+  <script src="./js/game/grid-engine.js"></script>
+  <script src="./js/game/draw-engine.js"></script>
+  <script src="./js/game/draw-scene.js"></script>
+  <script src="./js/game/tiles.js"></script>
+  <script src="./js/game/puppets.js"></script>
+  <script src="./js/game/character.js"></script>
+  <script src="./js/core/executor.js"></script>
+  <script src="./js/core/sound.js"></script>
+  <script src="./js/vendor/blockly/sounds-data.js"></script>
+  <script src="./js/blockly/custom-blocks.js"></script>
+  <script src="./js/blockly/blockly-theme.js"></script>
+  <script src="./js/blockly/blockly-config.js"></script>
+  <script src="./js/blockly/oyun-bloklari.js"></script>
+  <script src="./js/data/levels.js"></script>
+  <script src="./js/data/levels-ders2.js"></script>
+  <script src="./js/data/levels-ders3.js"></script>
+  <script src="./js/data/levels-ders4.js"></script>
+  <script src="./js/data/levels-ders5.js"></script>
+  <script src="./js/data/levels-ders6.js"></script>
+  <script src="./js/data/levels-ders7.js"></script>
+  <script src="./js/data/levels-ders8.js"></script>
+  <script src="./js/data/resimler.js"></script>
+  <script src="./js/data/levels-minik.js"></script>
+  <script src="./js/game/oyun-motoru.js"></script>
+  <script src="./js/data/levels-oyun.js"></script>
+  <script src="./js/data/lessons.js"></script>
+  <script src="./js/core/progress.js"></script>
+  <script src="./js/game/hayalet.js"></script>
+  <script src="./js/game/oyun-sahne.js"></script>
+  <script src="./js/game/gecis.js"></script>
+  <script src="./js/data/anlatimlar.js"></script>
+  <script src="./js/data/anlatimlar-yeni.js"></script>
+  <script src="./js/game/anlatim.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

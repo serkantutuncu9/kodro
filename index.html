@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kodro — Çocuklar için Kodlama Platformu</title>
+<link rel="stylesheet" href="./styles/homepage.css" />
+</head>
+<body class="ana">
+
+  <header class="hp-header">
+    <a class="hp-logo" href="#ust" aria-label="Kodro ana sayfa">
+      <img src="./assets/branding/kodro-logo.svg" alt="Kodro" class="hp-logo-icon" />
+    </a>
+    <nav class="hp-nav">
+      <a href="#siniflar">Sınıflar</a>
+      <a href="#okullar">Fare ve Klavye</a>
+      <a href="#tanitim">Tanıtım</a>
+      <a href="#hakkinda">Hakkında</a>
+      <a href="./sertifika.html">Sertifika</a>
+    </nav>
+    <button class="hp-login-btn" id="login-btn">Giriş Yap</button>
+  </header>
+
+  <section class="hp-hero" id="ust">
+    <span class="balon b1"></span><span class="balon b2"></span><span class="balon b3"></span><span class="balon b4"></span>
+    <div class="hp-hero-ic">
+      <div class="hp-hero-text">
+        <span class="hp-hero-rozet">Okul öncesinden 4. sınıfa</span>
+        <h1>Kodlamayı <span class="vurgu">oyun oynar gibi</span> öğren!</h1>
+        <p>KODRO ve ORBİ ile blokları sürükle, yolları kodla, kristalleri topla. Okul öncesinde okuma bilmeden başla, 3. sınıfta fonksiyon yaz.</p>
+        <div class="hp-hero-dugmeler">
+          <a href="#siniflar" class="hp-cta">Sınıfını Seç →</a>
+          <button type="button" class="hp-watch-intro-btn" id="watch-intro-btn"><span class="hp-watch-intro-icon">▶</span> Tanıtımı İzle</button>
+        </div>
+        <div class="hp-sayilar" id="hp-sayilar"></div>
+      </div>
+      <div class="hp-hero-art">
+        <img src="./assets/branding/yukleniyor.svg" alt="" class="hp-hero-orbit" />
+        <img src="./assets/kodro/emotion_celebrate.svg" alt="KODRO" class="hp-hero-kodro" />
+        <img src="./assets/orbi/guiding.svg" alt="ORBİ" class="hp-hero-orbi" />
+        <img src="./assets/items/kristal.svg" alt="" class="hp-hero-nesne n1" />
+        <img src="./assets/items/gem_ruby.svg" alt="" class="hp-hero-nesne n2" />
+        <img src="./assets/items/gem_sapphire.svg" alt="" class="hp-hero-nesne n3" />
+      </div>
+    </div>
+    <svg class="dalga" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 90 480 0 720 30S1200 80 1440 30V80H0Z"/></svg>
+  </section>
+
+  <section class="hp-tanitim" id="tanitim">
+    <span class="hp-etiket kirmizi">50 saniye</span>
+    <h2>Kodro’yu tanı</h2>
+    <p class="hp-grades-sub">KODRO ve ORBİ seni bloklar, oklar ve kristallerle dolu dünyalarında gezdiriyor.</p>
+    <button type="button" class="hp-video-kart" id="video-kart" aria-label="Tanıtım videosunu oynat">
+      <img src="./assets/branding/tanitim-kapak.jpg" alt="" />
+      <span class="hp-oynat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+    </button>
+  </section>
+
+  <section class="hp-grades" id="siniflar">
+    <span class="hp-etiket">Kodlama</span>
+    <h2>Sınıfını seç</h2>
+    <p class="hp-grades-sub">Bütün sınıflar aynı kodlama alanında çalışır; bölümler yaşa göre kolaydan zora ilerler.</p>
+    <div class="hp-grade-grid" id="grade-grid"></div>
+  </section>
+
+  <section class="hp-okullar" id="okullar">
+    <span class="hp-etiket sari">Kod yok, sadece oyun</span>
+    <h2>Bilgisayara ısınma okulları</h2>
+    <p class="hp-grades-sub">Kod yok: fare ve klavyeyi oyunla öğreten iki ayrı okul. Her yaş için, istediğin zaman.</p>
+    <div class="hp-ilk">
+      <a class="hp-fare" href="./fare.html?okul=fare">
+        <span class="hp-fare-resim"><svg viewBox="0 0 148 206" aria-hidden="true"><path d="M74 48V20Q74 2 96 6" fill="none" stroke="#16223f" stroke-width="6" stroke-linecap="round"/><path d="M24 106V138Q24 190 74 190T124 138V106Z" fill="#dfe8f8" stroke="#16223f" stroke-width="5"/><path d="M24 106V96Q24 46 74 46V106Z" fill="#ffc83d" stroke="#16223f" stroke-width="5"/><path d="M124 106V96Q124 46 74 46V106Z" fill="#fff" stroke="#16223f" stroke-width="5"/><rect x="64" y="62" width="20" height="34" rx="10" fill="#a9bcdd" stroke="#16223f" stroke-width="5"/></svg><img src="./assets/orbi/emotion_happy.svg" alt="" /></span>
+        <span class="hp-fare-yazi"><b>Fare Okulu</b><span>Tıkla, çift tıkla, sürükle, tekeri çevir. Okuma bilmek gerekmez.</span><em>10 oyun · Fare Ustası sertifikası</em></span>
+      </a>
+      <a class="hp-fare bir" href="./fare.html?okul=klavye">
+        <span class="hp-fare-resim"><svg aria-hidden="true" viewBox="0 0 300 150"><rect x="5" y="14" width="290" height="132" rx="22" fill="#a9bcdd" stroke="#16223f" stroke-width="5"/><rect x="5" y="5" width="290" height="132" rx="22" fill="#dfe8f8" stroke="#16223f" stroke-width="5"/><rect x="20" y="22" width="24" height="22" rx="6" fill="#ffc83d" stroke="#16223f" stroke-width="3"/><rect x="49" y="22" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="78" y="22" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="107" y="22" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="136" y="22" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="165" y="22" width="24" height="22" rx="6" fill="#9fe0b2" stroke="#16223f" stroke-width="3"/><rect x="194" y="22" width="24" height="22" rx="6" fill="#7fd3ff" stroke="#16223f" stroke-width="3"/><rect x="223" y="22" width="24" height="22" rx="6" fill="#f79a90" stroke="#16223f" stroke-width="3"/><rect x="252" y="22" width="24" height="22" rx="6" fill="#ffc83d" stroke="#16223f" stroke-width="3"/><rect x="26" y="49" width="24" height="22" rx="6" fill="#f79a90" stroke="#16223f" stroke-width="3"/><rect x="55" y="49" width="24" height="22" rx="6" fill="#ffc83d" stroke="#16223f" stroke-width="3"/><rect x="84" y="49" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="113" y="49" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="142" y="49" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="171" y="49" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="200" y="49" width="24" height="22" rx="6" fill="#9fe0b2" stroke="#16223f" stroke-width="3"/><rect x="229" y="49" width="24" height="22" rx="6" fill="#7fd3ff" stroke="#16223f" stroke-width="3"/><rect x="258" y="49" width="24" height="22" rx="6" fill="#f79a90" stroke="#16223f" stroke-width="3"/><rect x="32" y="76" width="24" height="22" rx="6" fill="#7fd3ff" stroke="#16223f" stroke-width="3"/><rect x="61" y="76" width="24" height="22" rx="6" fill="#f79a90" stroke="#16223f" stroke-width="3"/><rect x="90" y="76" width="24" height="22" rx="6" fill="#ffc83d" stroke="#16223f" stroke-width="3"/><rect x="119" y="76" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="148" y="76" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="177" y="76" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="206" y="76" width="24" height="22" rx="6" fill="#fff" stroke="#16223f" stroke-width="3"/><rect x="235" y="76" width="24" height="22" rx="6" fill="#9fe0b2" stroke="#16223f" stroke-width="3"/><rect x="78" y="104" width="140" height="22" rx="7" fill="#ffc83d" stroke="#16223f" stroke-width="3"/><rect x="226" y="104" width="50" height="22" rx="7" fill="#38c463" stroke="#16223f" stroke-width="3"/><rect x="22" y="104" width="48" height="22" rx="7" fill="#fff" stroke="#16223f" stroke-width="3"/></svg><img src="./assets/kodro/emotion_happy.svg" alt="" /></span>
+        <span class="hp-fare-yazi"><b>Klavye Okulu</b><span>Harfleri avla, kelime yaz, hızını ölç.</span><em>8 oyun · Klavye Ustası sertifikası</em></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="hp-video-modal" id="video-modal" hidden>
+    <div class="hp-video-modal-backdrop" id="video-modal-backdrop"></div>
+    <div class="hp-video-modal-box" role="dialog" aria-label="Kodro tanıtım videosu">
+      <button type="button" class="hp-video-modal-close" id="video-modal-close" aria-label="Kapat">✕</button>
+      <video id="intro-video" class="hp-video-modal-player" controls playsinline poster="./assets/branding/tanitim-kapak.jpg">
+        <source src="./assets/branding/tanitim.mp4" type="video/mp4" />
+        Tarayıcınız video oynatmayı desteklemiyor.
+      </video>
+      <button type="button" class="hp-ses-ac" id="ses-ac" hidden>🔊 Sesi aç</button>
+    </div>
+  </div>
+
+  <section class="hp-lessons-showcase" id="dersler">
+    <span class="hp-etiket mor">3. Sınıf</span>
+    <h2>3. sınıf: on üniteyle, sıfırdan kendi oyununa</h2>
+    <p class="hp-lessons-sub">Her ünite, kendi dünyası ve karakteriyle bir öncekinin üzerine inşa ediliyor. Kartların üzerine gel, ünite canlansın.</p>
+    <div class="hp-lessons-grid">
+      <div class="hp-lesson-preview-card" data-reveal>
+        <div class="hp-scene hp-scene-ders1" data-zemin="cayir">
+          <img src="./assets/items/kristal.svg" class="hp-scene-obj hp-scene-obj-1" alt="" />
+          <img data-engel="kaya|cayir" src="data:," class="hp-scene-obj hp-scene-obj-2" alt="" />
+          <img src="./assets/kodro/yuruyor.svg" class="hp-scene-char hp-anim-walk" alt="" />
+        </div>
+        <h3>Ünite 1 · Algoritmaya Giriş</h3>
+        <p>KODRO'yu ızgara üzerinde adım adım yönlendirerek sıralama mantığını gerçek bir yolculukla öğren.</p>
+      </div>
+      <div class="hp-lesson-preview-card" data-reveal>
+        <div class="hp-scene hp-scene-ders2" data-zemin="uzay">
+          <img data-engel="gezegen|uzay" src="data:," class="hp-scene-obj hp-scene-obj-1 hp-anim-spin" alt="" />
+          <img src="./assets/items/gem_sapphire.svg" class="hp-scene-obj hp-scene-obj-2" alt="" />
+          <img src="./assets/orbi/guiding.svg" class="hp-scene-char hp-anim-float" alt="" />
+        </div>
+        <h3>Ünite 2 · Döngüler</h3>
+        <p>ORBİ ile uzayda göktaşlarından kaçarak, "tekrarla" bloğuyla aynı hareketi tek satırda yapmayı keşfet.</p>
+      </div>
+      <div class="hp-lesson-preview-card" data-reveal>
+        <div class="hp-scene hp-scene-ders3">
+          <svg viewBox="0 0 160 110" class="hp-scene-laser">
+            <polyline class="hp-anim-draw" points="30,85 30,40 70,40 70,70 110,70 110,30" fill="none" stroke="#8fe3ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <img src="./assets/orbi/idle_front.svg" class="hp-scene-char hp-anim-float" alt="" />
+        </div>
+        <h3>Ünite 3 · Gelişmiş Döngüler</h3>
+        <p>ORBİ'nin lazeriyle geometrik şekiller, iç içe döngüler ve renk bloklarıyla kendi desenlerini çiz.</p>
+      </div>
+      <div class="hp-lesson-preview-card" data-reveal>
+        <div class="hp-scene hp-scene-ders4" data-zemin="guverte">
+          <img src="./assets/items/cip.svg" class="hp-scene-obj hp-scene-obj-1 hp-anim-fade1" alt="" />
+          <img src="./assets/items/fan.svg" class="hp-scene-obj hp-scene-obj-2 hp-anim-fade2" alt="" />
+          <img src="./assets/kodro/yuruyor.svg" class="hp-scene-char hp-anim-patrol" alt="" />
+        </div>
+        <h3>Ünite 4 · Tekrar Türleri</h3>
+        <p>Uzay istasyonunda dağılmış parçaları toplarken "sürekli tekrarla" ve "ne zamana kadar" ile yeni tekrar biçimlerini keşfet.</p>
+      </div>
+      <div class="hp-lesson-preview-card" data-reveal>
+        <div class="hp-scene hp-scene-ders5" data-zemin="col">
+          <img data-engel="kaktus|col" src="data:," class="hp-scene-obj hp-scene-obj-1" alt="" />
+          <img data-cukur="col" src="data:," class="hp-scene-obj hp-scene-obj-2" alt="" />
+          <div class="hp-scene-ping hp-anim-ping"></div>
+          <img src="./assets/kodro/yuruyor.svg" class="hp-scene-char hp-anim-decide" alt="" />
+        </div>
+        <h3>Ünite 5 · Koşullar</h3>
+        <p>KODRO artık önündekini algılayıp kendi kararını veriyor: "eğer duvar varsa" dön, yoksa devam et.</p>
+      </div>
+      <div class="hp-lesson-preview-card" data-reveal>
+        <div class="hp-scene hp-scene-ders6" data-zemin="reaktor">
+          <img src="./assets/items/cip.svg" class="hp-scene-obj hp-scene-obj-1 hp-anim-fade1" alt="" />
+          <img src="./assets/items/fan.svg"  class="hp-scene-obj hp-scene-obj-2 hp-anim-fade2" alt="" />
+          <div class="hp-scene-count-bubble hp-anim-count">0</div>
+          <img src="./assets/kodro/yuruyor.svg" class="hp-scene-char hp-anim-patrol" alt="" />
+        </div>
+        <h3>Ünite 6 · Gelişmiş Koşullar</h3>
+        <p>İstasyonda yığın sayısını oku, "nesne sayısı > 0 iken topla" mantığıyla akıllı kararlar yaz.</p>
+      </div>
+      <div class="hp-lesson-preview-card" data-reveal>
+        <div class="hp-scene hp-scene-ders7">
+          <svg viewBox="0 0 160 110" class="hp-scene-laser">
+            <polygon pathLength="260" class="hp-anim-draw" points="110,22 141,45 129,82 91,82 79,45" fill="none" stroke="#ffc83d" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <div class="hp-scene-var">kenar = 5</div>
+          <img src="./assets/orbi/idle_front.svg" class="hp-scene-char hp-anim-float" alt="" />
+        </div>
+        <h3>Ünite 7 · Değişkenler</h3>
+        <p>Kenar sayısını ve dönüş açısını kendi oluşturduğun değişkenlerle kontrol ederek ORBİ'ye şekiller çizdir.</p>
+      </div>
+      <div class="hp-lesson-preview-card" data-reveal>
+        <div class="hp-scene hp-scene-ders8">
+          <svg viewBox="0 0 160 110" class="hp-scene-laser hp-scene-ink">
+            <path pathLength="260" class="hp-anim-draw" d="M72 18h38v38H72ZM91 37h38v38H91ZM110 56h38v38H110Z" fill="none" stroke="#194779" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <img src="./assets/orbi/guiding.svg" class="hp-scene-char hp-anim-float" alt="" />
+        </div>
+        <h3>Ünite 8 · Fonksiyonlar</h3>
+        <p>Bir kere yaz, istediğin kadar kullan: kendi fonksiyonunu kur, aynı işi çok daha kısa kodla yap.</p>
+      </div>
+      <div class="hp-lesson-preview-card" data-reveal>
+        <div class="hp-scene hp-scene-ders9">
+          <svg viewBox="0 0 160 110" class="hp-scene-oyun" aria-hidden="true"><path d="M0 74Q50 58 90 70T160 64V110H0Z" fill="#8fd26f"/><path d="M0 84H160V110H0Z" fill="#c98b4f"/><path d="M0 84H160" stroke="#5fb83e" stroke-width="6"/><rect x="108" y="62" width="20" height="22" rx="4" fill="#a8683a" stroke="#16223f" stroke-width="3"/><rect x="112" y="8" width="40" height="18" rx="5" fill="#16223f" opacity=".8"/><text x="132" y="21" font-size="11" font-weight="700" fill="#ffd24a" text-anchor="middle" font-family="Arial">Puan 7</text></svg>
+          <img src="./assets/kodro/emotion_happy.svg" class="hp-scene-char hp-anim-jump" alt="" />
+        </div>
+        <h3>Ünite 9 · KODRO Koşu</h3>
+        <p>Kendi koşu oyununu kodla: zıpla, eğil, puan topla, oyun hızlansın.</p>
+      </div>
+      <div class="hp-lesson-preview-card" data-reveal>
+        <div class="hp-scene hp-scene-ders10">
+          <svg viewBox="0 0 160 110" class="hp-scene-oyun" aria-hidden="true"><rect x="96" y="0" width="22" height="34" fill="#8fe3ff" stroke="#16223f" stroke-width="3"/><rect x="96" y="76" width="22" height="34" fill="#8fe3ff" stroke="#16223f" stroke-width="3"/><path d="M6 80Q36 40 66 60T150 50" fill="none" stroke="#35e0ff" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="18" r="1.8" fill="#fff"/><circle cx="140" cy="94" r="1.8" fill="#fff"/></svg>
+          <img src="./assets/orbi/emotion_happy.svg" class="hp-scene-char hp-anim-ucus" alt="" />
+        </div>
+        <h3>Ünite 10 · ORBİ Uçuş</h3>
+        <p>ORBİ’yi kristal sütunların arasından uçur, lazer iziyle yolunu çiz.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hp-hakkinda" id="hakkinda">
+    <div class="hp-hakkinda-ic">
+      <div class="hp-hakkinda-yazi">
+        <span class="hp-etiket">Hakkında</span>
+        <h2>Kodro nedir?</h2>
+        <p>Kodro, çocukların algoritma, döngü, koşul ve problem çözme becerilerini oyun oynar gibi kazanması için hazırlanan, Türkçe ve özgün bir blok kodlama platformu. Karakterleri, dünyaları, çizimleri ve bölümleri bu platform için baştan tasarlandı.</p>
+        <p>Her yaşa kendi yolu: okul öncesi öğrenciler okuma bilmeden resimli ve oklu bloklarla başlıyor; 1. sınıf yazılı bloklarla ilk programlarını yazıyor; 3. sınıf sekiz ünitede fonksiyonlara kadar ilerliyor. Bütün sınıflar aynı kodlama alanını kullanıyor, böylece bir üst sınıfa geçen öğrenci ekranı zaten tanıyor.</p>
+      </div>
+      <div class="hp-hakkinda-kukla" aria-hidden="true"><img src="./assets/kodro/guiding.svg" alt="" /><img src="./assets/orbi/emotion_happy.svg" alt="" /></div>
+    </div>
+    <div class="hp-feature-grid">
+      <div class="hp-feature-card r1"><div class="hp-feature-icon">🧩</div><h3>Sürükle, tak, çalıştır</h3><p>Gerçek kod blokları: sıralama, tekrar, koşul, değişken ve fonksiyon.</p></div>
+      <div class="hp-feature-card r2"><div class="hp-feature-icon">👀</div><h3>Okuma gerekmez</h3><p>Okul öncesinde görevler seslendirilir, sarı el sıradaki adımı gösterir.</p></div>
+      <div class="hp-feature-card r3"><div class="hp-feature-icon">🐍</div><h3>Gerçek koda köprü</h3><p>Dizdiğin blokların Python karşılığını tek tıkla gör.</p></div>
+      <div class="hp-feature-card r4"><div class="hp-feature-icon">📶</div><h3>İnternetsiz çalışır</h3><p>Klasörü aç, tarayıcıda başlat. Atölyede bağlantı gerekmez.</p></div>
+      <div class="hp-feature-card r5"><div class="hp-feature-icon">💾</div><h3>Kaldığın yerden devam</h3><p>İlerleme bu bilgisayarda kendiliğinden saklanır.</p></div>
+      <div class="hp-feature-card r6"><div class="hp-feature-icon">🏅</div><h3>Öğretmene sertifika</h3><p>Fare, klavye ve kodlama sertifikalarını tek tek ya da toplu hazırla.</p></div>
+    </div>
+  </section>
+
+  <div class="hp-login-modal" id="login-modal" hidden>
+    <div class="hp-login-box">
+      <button class="hp-login-close" id="login-close" aria-label="Kapat">✕</button>
+      <img src="./assets/orbi/emotion_happy.svg" alt="" class="hp-login-avatar" />
+      <h3>Giriş sistemi yakında!</h3>
+      <p>Hesap oluşturma ve giriş özelliği şu an geliştirme aşamasında. Şimdilik ilerlemen bu tarayıcıda otomatik kaydediliyor.</p>
+      <button class="hp-login-ok" id="login-ok">Tamam</button>
+    </div>
+  </div>
+
+  <footer class="hp-footer">
+    <img src="./assets/branding/kodro-logo.svg" alt="Kodro" />
+    <p>Bugünü kodla, yarını inşa et.</p>
+    <p class="kucuk">Kodro — Türkiye'de çocuklar için geliştirilen özgün bir kodlama eğitim platformu.</p>
+  </footer>
+
+  <script src="./js/data/levels.js"></script>
+  <script src="./js/data/levels-ders2.js"></script>
+  <script src="./js/data/levels-ders3.js"></script>
+  <script src="./js/data/levels-ders4.js"></script>
+  <script src="./js/data/levels-ders5.js"></script>
+  <script src="./js/data/levels-ders6.js"></script>
+  <script src="./js/data/levels-ders7.js"></script>
+  <script src="./js/data/levels-ders8.js"></script>
+  <script src="./js/data/levels-minik.js"></script>
+  <script src="./js/data/levels-oyun.js"></script>
+  <script src="./js/data/lessons.js"></script>
+  <script src="./js/core/progress.js"></script>
+  <script src="./js/game/tiles.js"></script>
+  <script src="./js/homepage.js"></script>
+</body>
+</html>

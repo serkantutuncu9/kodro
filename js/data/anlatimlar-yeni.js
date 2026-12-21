@@ -1,0 +1,342 @@
+// anlatimlar-yeni.js — okul öncesi (oo1–oo4), 1. sınıf (b1–b3) ve Oyun
+// Atölyesi (ders9 KODRO Koşu, ders10 ORBİ Uçuş) ünitelerinin animasyonlu anlatımları. Biçim anlatimlar.js
+// ile aynı; okul öncesi ve 1. sınıfta cümleler sesli okunur, bloklarda yazı
+// yerine oklar vardır.
+window.Kodro = window.Kodro || {};
+(function () {
+  const OK = { R: { t: '➡', c: 'sag' }, L: { t: '⬅', c: 'sol' }, U: { t: '⬆', c: 'yukari' }, D: { t: '⬇', c: 'asagi' } };
+  const YAZI = { R: { t: 'sağa git', c: 'sag' }, L: { t: 'sola git', c: 'sol' }, U: { t: 'yukarı git', c: 'yukari' }, D: { t: 'aşağı git', c: 'asagi' } };
+  const YON = { R: 'right', L: 'left', U: 'up', D: 'down' };
+  const basla = { t: '▶', c: 'basla' };
+  const kodroBasla = { t: 'KODRO çalıştığında', c: 'basla' };
+  const orbiBasla = { t: 'ORBİ çalıştığında', c: 'basla' };
+  const tekrarla = (n, ic) => ({ t: `tekrarla [${n}] kere`, c: 'tekrar', ic });
+  const olay = (t, ic) => ({ t, c: 'olay', ic });
+  const oklar = (yol) => yol.split('').map((h) => OK[h]);
+  const yazili = (yol) => yol.split('').map((h) => YAZI[h]);
+
+  // Blokları sırayla yakıp yolu yürür (ilk: ilk yön bloğunun numarası)
+  async function yuru(s, yol, ilk = 1) {
+    const h = yol.split('');
+    for (let i = 0; i < h.length; i++) { s.yan(ilk + i); await s.git(YON[h[i]]); }
+    s.yan([]); s.poz('celebrate'); await s.bekle(1300);
+  }
+
+  // ---------- Blok yapbozu sahnesi (okul öncesi Ünite 1–2) ----------
+  const EL = '<svg viewBox="0 0 120 150" width="44" height="55"><path d="M44 14Q46 2 58 2T72 14V62Q96 60 102 78L108 104Q108 124 98 132V148H40V134Q14 116 8 92 6 78 20 80L44 96Z" fill="#ffc83d" stroke="#16223f" stroke-width="6" stroke-linejoin="round"/></svg>';
+  function yapbozKur(s, parcalar, ornekler, w = 150) {
+    const b = s.buyuk('', 'linear-gradient(160deg, #eaf2ff, #d7e4fb)');
+    b.style.display = 'block';
+    b.innerHTML = ornekler.map(([ad, x, y = 40, ob = 150]) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${ob}px;height:${ob}px;border-radius:16px;border:3px dashed #8fa6cc;overflow:hidden;opacity:.45" class="ornek-${ad}">${Kodro.Resimler.tam(ad)}</div>`).join('')
+      + parcalar.map((p) => `<div class="yp" style="position:absolute;left:0;top:0;width:${w}px;height:${w / p.n}px;border:2px solid #16223f;border-radius:6px;background:url('${Kodro.Resimler.uri(p.ad)}') 0 ${(-p.i * w) / p.n}px / ${w}px ${w}px;transition:transform .8s cubic-bezier(.3,1.35,.5,1);box-shadow:0 4px 8px rgba(0,0,0,.18)"></div>`).join('')
+      + `<div class="yp-el" style="position:absolute;left:0;top:0;transition:transform .8s cubic-bezier(.3,1.35,.5,1);z-index:5;opacity:0">${EL}</div>`;
+    const el = [...b.querySelectorAll('.yp')], el2 = b.querySelector('.yp-el');
+    const koy = (i, x, y) => { el[i].style.transform = `translate(${x}px,${y}px)`; };
+    const elKoy = (x, y, gor = 1) => { el2.style.opacity = gor; el2.style.transform = `translate(${x + 90}px,${y + 10}px)`; };
+    return { b, el, koy, elKoy };
+  }
+  // Bir parçayı tutup hedefe taşır (el ile birlikte)
+  async function tasi(s, y, i, [x0, y0], [x1, y1]) {
+    y.elKoy(x0, y0); await s.bekle(650);
+    y.el[i].style.zIndex = 4; y.koy(i, x1, y1); y.elKoy(x1, y1); await s.bekle(900);
+    y.el[i].style.zIndex = '';
+  }
+  function bitir(s, y, ad) {
+    y.elKoy(0, 0, 0);
+    const o = y.b.querySelector(`.ornek-${ad}`);
+    if (o) { o.style.opacity = 1; o.style.border = '3px solid #38c463'; o.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08) rotate(-3deg)' }, { transform: 'scale(1)' }], { duration: 700 }); }
+    Kodro.Sound.collect();
+  }
+
+  // ---------- Mini oyun sahnesi (Oyun Atölyesi) ----------
+  function kosuKur(s) {
+    const b = s.buyuk(`<div style="position:absolute;inset:0;background:linear-gradient(#7fcdfb,#e4f6ff)"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:56px;background:#c98b4f;border-top:10px solid #5fb83e"></div>
+      <div class="kutuk" style="position:absolute;left:470px;bottom:56px;width:34px;height:38px;border-radius:6px;background:#a8683a;border:3px solid #16223f"></div>
+      <div class="kod-kukla" style="position:absolute;left:90px;bottom:52px;width:96px;height:96px">${Kodro.puppetSVG('kodro', 'side', 'idle')}</div>
+      <div class="tus" style="position:absolute;left:16px;top:14px;padding:4px 14px;border-radius:10px;background:#fff;border:3px solid #16223f;color:#16223f;font-size:16px">␣ boşluk</div>
+      <div class="puan" style="position:absolute;right:14px;top:14px;padding:4px 14px;border-radius:10px;background:rgba(22,34,63,.85);color:#ffd24a;font-size:18px">Puan: 0</div>`);
+    b.style.display = 'block';
+    return { b, kukla: b.querySelector('.kod-kukla'), kutuk: b.querySelector('.kutuk'), tus: b.querySelector('.tus'), puan: b.querySelector('.puan') };
+  }
+  const kay = (k, ms) => k.kutuk.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-560px)' }], { duration: ms, easing: 'linear', fill: 'forwards' });
+  const zipla = (k) => { k.tus.animate([{ background: '#ffc83d', transform: 'translateY(3px)' }, { background: '#fff', transform: 'none' }], { duration: 400 }); return k.kukla.animate([{ transform: 'none' }, { transform: 'translateY(-110px)', offset: 0.5 }, { transform: 'none' }], { duration: 900, easing: 'ease-in-out' }); };
+
+  Object.assign(Kodro.anlatimlar, {
+    // ------------------------------------------------ Okul öncesi Ünite 1
+    oo1: {
+      baslik: 'Blok nedir?',
+      sahneler: [
+        {
+          soz: 'Bunlar blok. Bloklar yapboz gibi birbirine takılır. Bak!',
+          async oyna(s) {
+            const y = yapbozKur(s, [{ ad: 'kedi', i: 0, n: 2 }, { ad: 'kedi', i: 1, n: 2 }], [['kedi', 270]]);
+            y.koy(0, 30, 150); y.koy(1, 70, 30); await s.bekle(700);
+            await tasi(s, y, 0, [30, 150], [70, 30 + 75]);
+            bitir(s, y, 'kedi'); s.soz('Kedi oldu! Bloklar birleşince resim tamamlanır.'); await s.bekle(1500);
+          },
+        },
+        {
+          soz: 'Resme bak. Blokları aynı sırayla alt alta tak.',
+          async oyna(s) {
+            const y = yapbozKur(s, [{ ad: 'kopek', i: 0, n: 3 }, { ad: 'kopek', i: 1, n: 3 }, { ad: 'kopek', i: 2, n: 3 }], [['kopek', 270]]);
+            y.koy(0, 20, 170); y.koy(1, 60, 24); y.koy(2, 100, 100); await s.bekle(700);
+            await tasi(s, y, 1, [60, 24], [60, 70]);
+            await tasi(s, y, 0, [20, 170], [60, 20]);
+            await tasi(s, y, 2, [100, 100], [60, 120]);
+            bitir(s, y, 'kopek'); s.soz('Baş en üstte, ayaklar en altta. Sıra çok önemli!'); await s.bekle(1500);
+          },
+        },
+      ],
+    },
+    // ------------------------------------------------ Okul öncesi Ünite 2
+    oo2: {
+      baslik: 'Doğru bloğu bul',
+      sahneler: [
+        {
+          soz: 'Bir blok bu resme ait değil. Onu kenara çek!',
+          async oyna(s) {
+            const y = yapbozKur(s, [{ ad: 'panda', i: 0, n: 3 }, { ad: 'kedi', i: 1, n: 3 }, { ad: 'panda', i: 1, n: 3 }, { ad: 'panda', i: 2, n: 3 }], [['panda', 270]]);
+            y.koy(0, 60, 20); y.koy(1, 60, 70); y.koy(2, 0, 190); y.koy(3, 60, 120); await s.bekle(900);
+            y.el[1].animate([{ translate: '0 0' }, { translate: '-8px 0' }, { translate: '8px 0' }, { translate: '0 0' }], { duration: 400, iterations: 2 }); await s.bekle(900);
+            await tasi(s, y, 1, [60, 70], [-120, 200]);
+            await tasi(s, y, 2, [0, 190], [60, 70]);
+            bitir(s, y, 'panda'); s.soz('Panda tamam! Kedi parçası başka resmin.'); await s.bekle(1500);
+          },
+        },
+        {
+          soz: 'İki resim karışmış. Her birini kendi yerine tak.',
+          async oyna(s) {
+            const y = yapbozKur(s, [{ ad: 'kedi', i: 0, n: 2 }, { ad: 'kurbaga', i: 1, n: 2 }, { ad: 'kurbaga', i: 0, n: 2 }, { ad: 'kedi', i: 1, n: 2 }], [['kedi', 172, 150, 76], ['kurbaga', 306, 150, 76]], 110);
+            [12, 72, 132, 192].forEach((yy, i) => y.koy(i, 14, yy));
+            await s.bekle(700);
+            await tasi(s, y, 0, [14, 12], [155, 26]);
+            await tasi(s, y, 3, [14, 192], [155, 81]);
+            bitir(s, y, 'kedi');
+            await tasi(s, y, 2, [14, 132], [290, 26]);
+            await tasi(s, y, 1, [14, 72], [290, 81]);
+            bitir(s, y, 'kurbaga'); s.soz('İkisi de tamam! Aferin!'); await s.bekle(1500);
+          },
+        },
+      ],
+    },
+    // ------------------------------------------------ Okul öncesi Ünite 3
+    oo3: {
+      baslik: 'Oklar ne yapar?',
+      sahneler: [
+        {
+          tema: 'cayir', kim: 'kodro', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 3, y: 1, ad: 'kristal' }],
+          soz: 'Ok, KODRO’ya nereye gideceğini söyler. Bu ok sağa gösteriyor.',
+          kod: [basla, ...oklar('RR')],
+          oyna: (s) => yuru(s, 'RR'),
+        },
+        {
+          tema: 'nebula', kim: 'orbi', basla: { x: 3, y: 0, facing: 'down' }, nesne: [{ x: 3, y: 3, ad: 'kristal' }],
+          soz: 'Aşağı ok, aşağı götürür. Kaç tane ok lazım? Say: bir, iki, üç!',
+          kod: [basla, ...oklar('DDD')],
+          oyna: (s) => yuru(s, 'DDD'),
+        },
+        {
+          tema: 'nebula', kim: 'orbi', basla: { x: 1, y: 3, facing: 'right' }, nesne: [{ x: 3, y: 1, ad: 'kristal' }],
+          soz: 'Okları karıştırabilirsin: önce sağa, sonra yukarı!',
+          kod: [basla, ...oklar('RRUU')],
+          oyna: (s) => yuru(s, 'RRUU'),
+        },
+      ],
+    },
+    // ------------------------------------------------ Okul öncesi Ünite 4
+    oo4: {
+      baslik: 'Yolu bul',
+      sahneler: [
+        {
+          tema: 'sonbahar', kim: 'kodro', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 3, y: 1, ad: 'kristal' }, { x: 5, y: 1, ad: 'kristal' }],
+          soz: 'Bütün kristalleri topla. Yolun sonuna kadar git!',
+          kod: [basla, ...oklar('RRRR')],
+          oyna: (s) => yuru(s, 'RRRR'),
+        },
+        {
+          tema: 'uzay', kim: 'orbi', basla: { x: 1, y: 2, facing: 'right' }, duvar: [[2, 2]], nesne: [{ x: 3, y: 2, ad: 'kristal' }],
+          soz: 'Önünde engel var! Etrafından dolaş: yukarı, sağa, sağa, aşağı.',
+          kod: [basla, ...oklar('URRD')],
+          oyna: (s) => yuru(s, 'URRD'),
+        },
+      ],
+    },
+    // ------------------------------------------------ 1. sınıf Ünite 1
+    b1: {
+      baslik: 'Yön blokları',
+      sahneler: [
+        {
+          tema: 'cayir', kim: 'kodro', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 4, y: 1, ad: 'kristal' }],
+          soz: 'Her blok KODRO’yu bir kare götürür. "sağa git" bloğu sağa götürür.',
+          kod: [kodroBasla, ...yazili('RRR')],
+          oyna: (s) => yuru(s, 'RRR'),
+        },
+        {
+          tema: 'col', kim: 'kodro', basla: { x: 1, y: 0, facing: 'down' }, duvar: [[2, 0], [2, 1], [3, 0], [3, 1]], nesne: [{ x: 3, y: 2, ad: 'kristal' }],
+          soz: 'Bu yol L harfine benziyor: önce aşağı, sonra sağa.',
+          kod: [kodroBasla, ...yazili('DDRR')],
+          oyna: (s) => yuru(s, 'DDRR'),
+        },
+        {
+          tema: 'uzay', kim: 'orbi', basla: { x: 1, y: 0, facing: 'right' }, duvar: [[1, 1], [3, 2]], nesne: [{ x: 2, y: 3, ad: 'kristal' }],
+          soz: 'Yol kıvrılınca bloklar da değişir. Önce yolu parmağınla izle!',
+          kod: [orbiBasla, ...yazili('RDDLDR')],
+          oyna: (s) => yuru(s, 'RDDLDR'),
+        },
+      ],
+    },
+    // ------------------------------------------------ 1. sınıf Ünite 2
+    b2: {
+      baslik: 'Önce planla',
+      sahneler: [
+        {
+          tema: 'laboratuvar', kim: 'kodro', basla: { x: 1, y: 1, facing: 'right' }, duvar: [[2, 1], [2, 2]], nesne: [{ x: 3, y: 2, ad: 'kristal' }],
+          soz: 'Önünde dolap var. Hemen blok dizme; önce yolu düşün.',
+          kod: [kodroBasla, ...yazili('URRDD')],
+          oyna: (s) => yuru(s, 'URRDD'),
+        },
+        {
+          tema: 'col', kim: 'orbi', basla: { x: 1, y: 0, facing: 'right' }, duvar: [[2, 1]], nesne: [{ x: 3, y: 0, ad: 'kristal' }, { x: 2, y: 2, ad: 'kristal' }],
+          soz: 'İki kristal var. Hangisine önce gidersen yol daha kısa olur?',
+          kod: [orbiBasla, ...yazili('RRDDL')],
+          oyna: (s) => yuru(s, 'RRDDL'),
+        },
+      ],
+    },
+    // ------------------------------------------------ 1. sınıf Ünite 3
+    b3: {
+      baslik: 'Tekrarla',
+      sahneler: [
+        {
+          tema: 'uzay', kim: 'orbi', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 5, y: 1, ad: 'kristal' }],
+          soz: 'Uzun yol için aynı bloğu dört kere dizdik. Çok uzun oldu!',
+          kod: [orbiBasla, ...yazili('RRRR')],
+          oyna: (s) => yuru(s, 'RRRR'),
+        },
+        {
+          tema: 'uzay', kim: 'orbi', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 5, y: 1, ad: 'kristal' }],
+          soz: '"tekrarla" bloğu içindekini istediğin kadar yapar. Aynı yol, iki blok!',
+          kod: [orbiBasla, tekrarla(4, [YAZI.R])],
+          async oyna(s) { for (let i = 0; i < 4; i++) { s.yan(1); s.rozet(`${i + 1}. kere`); await s.bekle(300); s.yan(2); await s.git('right'); } s.yan([]); s.rozet(''); s.poz('celebrate'); await s.bekle(1300); },
+        },
+        {
+          tema: 'reaktor', kim: 'kodro', basla: { x: 1, y: 0, facing: 'right' }, nesne: [{ x: 4, y: 3, ad: 'kristal' }],
+          soz: 'Merdiven: "sağa git, aşağı git" çifti üç kere tekrarlanır.',
+          kod: [kodroBasla, tekrarla(3, [YAZI.R, YAZI.D])],
+          async oyna(s) { for (let i = 0; i < 3; i++) { s.yan(1); s.rozet(`${i + 1}. kere`); await s.bekle(300); s.yan(2); await s.git('right'); s.yan(3); await s.git('down'); } s.yan([]); s.rozet(''); s.poz('celebrate'); await s.bekle(1300); },
+        },
+      ],
+    },
+    // ------------------------------------------------ 3. sınıf Ünite 9
+    ders9: {
+      baslik: 'Koşu oyunu nasıl kodlanır?',
+      sahneler: [
+        {
+          soz: 'Oyunlar OLAYLARLA çalışır. Boşluğa basılınca o olayın içindeki bloklar çalışır: senin yazacağın "zıpla" fonksiyonu.',
+          kod: [olay('boşluğa basılınca', [{ t: 'zıpla ( )', c: 'fonksiyon' }])],
+          async oyna(s) {
+            const k = kosuKur(s);
+            for (let i = 0; i < 2; i++) {
+              kay(k, 2200); await s.bekle(1150);
+              s.yan([0, 1]); zipla(k); await s.bekle(1050); s.yan([]);
+            }
+            s.soz('Zıplamak = zıplama gücünü 11 yapmak. Yer çekimi onu her karede azaltır, KODRO önce yükselir sonra iner.'); await s.bekle(1200);
+          },
+        },
+        {
+          soz: 'Oyun saniyede 60 kare çizer. "her karede" içindeki fonksiyonlar her karede yeniden çalışır.',
+          kod: [olay('her karede', [{ t: 'engelleri kaydır ( )', c: 'fonksiyon' }, { t: 'yer çekimi ( )', c: 'fonksiyon' }])],
+          async oyna(s) {
+            const k = kosuKur(s);
+            k.tus.remove();
+            kay(k, 2400);
+            for (let i = 1; i <= 60; i++) { s.yan([0, 1]); s.rozet(`kare ${i}`); await s.bekle(40); }
+            await s.bekle(400); s.yan([]); s.rozet('');
+            s.soz('Her engelin x’i her karede "hız" kadar azalınca engeller akıyormuş gibi görünür.'); await s.bekle(1500);
+          },
+        },
+        {
+          soz: 'KODRO bir engeli geçince "puan" değişkeni 1 artar. Engele değerse oyun biter.',
+          kod: [olay('engel geçilince', [{ t: 'puan [1] göre değiştir', c: 'degisken' }]), olay('her karede', [{ t: 'eğer engele değiyor mu? ise', c: 'kosul' }, { t: 'oyunu bitir', c: 'kosul' }])],
+          async oyna(s) {
+            const k = kosuKur(s);
+            for (let i = 1; i <= 3; i++) {
+              kay(k, 2000); await s.bekle(1000); zipla(k); await s.bekle(900);
+              s.yan([0, 1]); k.puan.textContent = `Puan: ${i}`; Kodro.Sound.collect(); await s.bekle(500); s.yan([]);
+            }
+            s.soz('Olayları birleştirince oyunun kendisi ortaya çıkar!'); await s.bekle(1300);
+          },
+        },
+        {
+          soz: 'Havadan gelen engelin üstünden zıplanmaz. Aşağı ok basılıyken KODRO’nun boyu 50 olur, altından geçer.',
+          kod: [olay('her karede', [{ t: 'eğer aşağı ok basılı mı? ise boy [50] ayarla', c: 'kosul' }]), olay('engel geçilince', [{ t: 'hızlan ( )', c: 'fonksiyon' }, { t: 'eğer hız < 10 ise hız [0.5] göre değiştir', c: 'kosul' }])],
+          async oyna(s) {
+            const k = kosuKur(s);
+            k.kutuk.style.cssText += ';bottom:118px;width:56px;height:30px;background:#ff9a3d;border-radius:10px';
+            k.tus.textContent = '⬇ aşağı ok';
+            const hizEl = document.createElement('div');
+            hizEl.style.cssText = 'position:absolute;left:16px;bottom:64px;padding:2px 10px;border-radius:8px;background:rgba(22,34,63,.8);color:#fff;font-size:15px';
+            k.b.appendChild(hizEl);
+            let hiz = 4;
+            for (let i = 0; i < 3; i++) {
+              hizEl.textContent = `Hız: ${hiz}`;
+              const sure = 2400 - i * 500;
+              kay(k, sure); await s.bekle(sure * 0.42);
+              s.yan([0, 1]); k.tus.animate([{ background: '#ffc83d' }, { background: '#fff' }], { duration: 500 });
+              k.kukla.animate([{ transform: 'none' }, { transform: 'scale(1.15,.58)', offset: 0.15 }, { transform: 'scale(1.15,.58)', offset: 0.85 }, { transform: 'none' }], { duration: sure * 0.4, easing: 'ease-out' });
+              await s.bekle(sure * 0.45); s.yan([2, 3, 4]); hiz += 0.5; Kodro.Sound.collect(); await s.bekle(400); s.yan([]);
+            }
+            hizEl.textContent = `Hız: ${hiz}`;
+            s.soz('"hızlan" fonksiyonu her engelde hızı biraz artırır; 10’a gelince durur. Oyun yavaş yavaş zorlaşır!'); await s.bekle(1500);
+          },
+        },
+      ],
+    },
+    // ------------------------------------------------ 3. sınıf Ünite 10
+    ders10: {
+      baslik: 'ORBİ nasıl uçar?',
+      sahneler: [
+        {
+          soz: 'Yer çekimi her karede süzülme gücünü azaltır, ORBİ düşer. Tıklayınca "süzül" süzülme gücünü 7 yapar, ORBİ yükselir.',
+          kod: [olay('her karede', [{ t: 'yer çekimi ( )', c: 'fonksiyon' }]), olay('ekrana tıklanınca', [{ t: 'süzül ( )', c: 'fonksiyon' }]), { t: 'lazer izini aç', c: 'lazer' }],
+          async oyna(s) {
+            const yol = [[30, 90], [90, 150], [120, 110], [190, 170], [220, 120], [290, 175], [320, 120], [400, 150]];
+            const nk = yol.map(([x, y]) => `${x},${y}`).join(' ');
+            const b = s.buyuk(`<div style="position:absolute;inset:0;background:linear-gradient(#0a1236,#2d2a7e)"></div>
+              <svg viewBox="0 0 448 256" style="position:absolute;inset:0;width:100%;height:100%">
+                <rect x="150" y="0" width="34" height="70" fill="#8fe3ff" stroke="#16223f" stroke-width="3"/><rect x="150" y="200" width="34" height="56" fill="#8fe3ff" stroke="#16223f" stroke-width="3"/>
+                <rect x="260" y="0" width="34" height="90" fill="#8fe3ff" stroke="#16223f" stroke-width="3"/><rect x="260" y="230" width="34" height="26" fill="#8fe3ff" stroke="#16223f" stroke-width="3"/>
+                <polyline class="iz" points="${nk}" fill="none" stroke="#35e0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="filter:drop-shadow(0 0 6px #35e0ff)"/>
+              </svg><div class="orb" style="position:absolute;left:0;top:0;width:64px;height:64px">${Kodro.puppetSVG('orbi', 'side', 'happy')}</div>`);
+            b.style.display = 'block';
+            const orb = b.querySelector('.orb'), iz = b.querySelector('.iz');
+            const sure = 4200;
+            orb.animate(yol.map(([x, y]) => ({ transform: `translate(${x - 32}px,${y - 36}px)` })), { duration: sure, easing: 'linear', fill: 'forwards' });
+            iz.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: sure, easing: 'linear', fill: 'forwards' });
+            for (let i = 0; i < yol.length - 1; i++) { s.yan(yol[i + 1][1] < yol[i][1] ? [2, 3] : [0, 1]); await s.bekle(sure / (yol.length - 1)); }
+            s.yan(4); s.soz('Lazer izi de ORBİ’nin uçtuğu yolu çizer. Haydi kendi oyununu kodla!'); await s.bekle(1500);
+          },
+        },
+        {
+          soz: 'Her yeni sütunda zar atılır: boşluk bazen yukarıda, bazen aşağıda olur. İşte rastgele sayı!',
+          kod: [olay('yeni engel oluşunca', [{ t: 'boşluk yüksekliğini ayarla [rastgele 140–260]', c: 'hareket' }])],
+          async oyna(s) {
+            const b = s.buyuk('<div style="position:absolute;inset:0;background:linear-gradient(#0a1236,#2d2a7e)"></div><div class="zar" style="position:absolute;left:18px;top:14px;width:46px;height:46px;border-radius:10px;background:#fff;border:3px solid #16223f;display:grid;place-items:center;font-size:22px;color:#16223f">?</div>');
+            b.style.display = 'block';
+            const zar = b.querySelector('.zar');
+            for (const [i, g] of [[0, 90], [1, 170], [2, 60], [3, 140]]) {
+              s.yan([0, 1]);
+              for (let r = 0; r < 6; r++) { zar.textContent = 110 + ((r * 47 + i * 31) % 180); await s.bekle(70); }
+              zar.textContent = 290 - g;
+              const x = 110 + i * 85, ac = 80;
+              b.insertAdjacentHTML('beforeend', `<div style="position:absolute;left:${x}px;top:0;width:30px;height:${g - ac / 2}px;background:#8fe3ff;border:3px solid #16223f;border-top:0"></div><div style="position:absolute;left:${x}px;top:${g + ac / 2}px;width:30px;bottom:0;background:#8fe3ff;border:3px solid #16223f;border-bottom:0"></div>`);
+              Kodro.Sound.collect(); await s.bekle(600); s.yan([]);
+            }
+            s.soz('Her oyun farklı olur; ORBİ’yi yukarı aşağı uçurman gerekir!'); await s.bekle(1500);
+          },
+        },
+      ],
+    },
+  });
+})();

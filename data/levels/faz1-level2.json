@@ -1,0 +1,10 @@
+{
+  "id": "faz1-level2",
+  "title": "Köşeyi dön",
+  "gridSize": 9,
+  "start": { "x": 1, "y": 6, "facing": "right" },
+  "goal": { "x": 4, "y": 2 },
+  "obstacles": [],
+  "maxBlocks": 5,
+  "allowedBlocks": ["ileri_git", "saga_don", "sola_don"]
+}

@@ -1,0 +1,1023 @@
+@font-face { font-family: 'Baloo 2'; font-weight: 600; src: url('../assets/fonts/baloo-2-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Baloo 2'; font-weight: 600; src: url('../assets/fonts/baloo-2-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+:root {
+  --navy: #194779;
+  --navy-light: #2d6199;
+  --red: #d84a3a;
+  --red-light: #f0997b;
+  --bg: #eef1f7;
+  --panel: #ffffff;
+  --border: #dde1ea;
+  --text: #194779;
+  --text-muted: #6b7290;
+}
+
+body {
+  font-family: -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  margin: 0;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Üst çubuk: logo · ünite menüsü · bölümler · bütün üniteler */
+.app-header {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--panel);
+  padding: 8px 14px;
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--border);
+}
+.app-header button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+.logo { flex: none; transition: transform 0.2s; }
+.logo:hover { transform: scale(1.05) rotate(-2deg); }
+.logo-icon { height: 42px; width: auto; display: block; }
+
+.unite-menu { position: relative; flex: none; }
+.unite-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 14px 0 6px;
+  border-radius: 12px;
+  background: #e3edfb;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.unite-btn:hover { background: #d3e3f9; }
+.app-header .unite-no { background: var(--navy); color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+.ucgen { width: 0; height: 0; border: 7px solid transparent; border-top: 9px solid currentColor; border-bottom: 0; transition: transform 0.25s; }
+[aria-expanded='true'] > .ucgen { transform: rotate(180deg); }
+
+.level-bar { flex: 1; min-width: 0; display: flex; justify-content: center; gap: 6px; }
+.app-header .level-bar button, .app-header .unite-kart button {
+  flex: 0 1 46px;
+  min-width: 30px;
+  height: 42px;
+  padding: 0;
+  border-radius: 11px;
+  background: #f1f4fa;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.15s, background 0.15s;
+}
+.level-bar button:hover, .unite-kart button:hover { transform: translateY(-3px); }
+/* Durum renkleri (pastel) */
+.app-header button.completed { background: #bcd9fb; border-color: #8fbdf2; color: #17457c; }
+.app-header button.completed-ok { background: #b5e8c8; border-color: #83d1a0; color: #14532d; }
+.app-header button.completed-over { background: #ffe0a3; border-color: #f3c267; color: #6b4400; }
+.app-header button.kilitli { white-space: nowrap; }
+.app-header button.kilitli, .app-header button.kilitli:hover { background: #eef0f4; border-color: #d6dae2; color: #9aa3b2; cursor: not-allowed; transform: none; box-shadow: none; }
+.app-header .level-bar button.active, .app-header .unite-kart button.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.level-bar button.active { animation: zipla-gir 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes zipla-gir { 0% { transform: scale(0.6); } }
+.tum-btn { flex: none; width: 46px; height: 44px; border-radius: 12px; background: #ffe6ad; display: grid; place-items: center; }
+.tum-btn:hover { background: #ffdb8c; }
+
+.acilir { position: absolute; top: calc(100% + 10px); background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 18px 44px rgba(25, 45, 90, 0.25); animation: acil 0.22s ease-out; }
+.acilir[hidden] { display: none; }
+@keyframes acil { from { opacity: 0; transform: translateY(-10px); } }
+.unite-liste { left: 0; width: 320px; padding: 8px; }
+.unite-satir { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 12px 12px; border-radius: 10px; background: none; text-align: left; font-size: 16px; }
+.unite-satir:hover { background: #eef4fd; }
+.unite-satir.active { background: #e3edfb; }
+.unite-satir b { width: 30px; height: 30px; border-radius: 9px; background: #d3e3f9; display: grid; place-items: center; flex: none; }
+.unite-satir.active b { background: var(--navy); color: #fff; }
+.unite-satir span { flex: 1; font-weight: 600; }
+.unite-satir em { font-style: normal; font-size: 13px; font-weight: 700; color: #4f6387; }
+.unite-satir i { position: absolute; left: 54px; right: 12px; bottom: 4px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #83d1a0 calc(var(--oran) * 100%), #e6ebf4 0); }
+.tum-uniteler { right: 14px; width: min(1020px, calc(100vw - 28px)); max-height: calc(100vh - 90px); overflow-y: auto; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.unite-kart { padding: 10px 14px 13px; border-radius: 12px; background: #f6f8fc; }
+.unite-kart.active { background: #e3edfb; }
+.unite-kart h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.unite-kart > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.app-header .unite-kart button { flex: 0 0 38px; height: 34px; font-size: 13px; border-radius: 9px; }
+.app-header .unite-kart button:not(.active, .completed, .completed-ok, .completed-over) { background: #fff; }
+
+/* Görev (7/10) ve yardım (3/10) */
+.gorev-satiri { position: relative; z-index: 45; flex: 0 0 auto; display: flex; gap: 10px; padding: 10px 10px 0; height: 122px; }
+.gorev {
+  flex: 7 1 0;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 22px 8px 12px;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(120deg, #1b2350, #35307a);
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+.gorev::before, .gorev::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(2px 2px at 12% 24%, #fff, transparent), radial-gradient(2px 2px at 38% 80%, #9fd8ff, transparent), radial-gradient(1.5px 1.5px at 57% 16%, #fff, transparent), radial-gradient(2px 2px at 74% 72%, #ffe6a0, transparent), radial-gradient(2px 2px at 93% 30%, #fff, transparent);
+  animation: goz-kirp 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.gorev::after { transform: scaleX(-1); animation-delay: -1.7s; }
+@keyframes goz-kirp { 50% { opacity: 0.2; } }
+.gorev.iyi { box-shadow: inset 0 0 0 4px #83d1a0; }
+.gorev.uyari { box-shadow: inset 0 0 0 4px #ffc46b; }
+.gorev-kukla { flex: none; width: 92px; height: 92px; }
+.gorev-kukla svg, .yardim-kukla svg { width: 100%; height: 100%; display: block; }
+.gorev-yazi { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
+.gorev-etiket { font-size: 13px; letter-spacing: 0.04em; font-weight: 700; color: #8fe0f5; }
+.gorev-metin { font-family: 'Baloo 2', 'Segoe UI', sans-serif; font-weight: 600; font-size: 27px; line-height: 1.18; }
+.gorev.degisti .gorev-metin { animation: yazi-gir 0.35s ease-out; }
+@keyframes yazi-gir { from { opacity: 0; transform: translateY(8px); } }
+
+.yardim { flex: 3 1 0; min-width: 0; position: relative; display: flex; gap: 10px; }
+.yardim > button:not(.x) { font-family: 'Baloo 2', 'Segoe UI', sans-serif; font-weight: 600; border: 0; border-radius: 16px; cursor: pointer; color: #3b2f77; transition: transform 0.15s; }
+.yardim > button:hover { transform: translateY(-3px); }
+.yardim-btn { flex: 3 1 0; min-width: 0; background: #ddd5fb; font-size: 27px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 4px; }
+.yardim-kukla { width: 84px; height: 84px; flex: none; }
+.yardim-btn.salla .yardim-kukla { animation: win-avatar-bounce 0.5s ease-in-out 4; }
+.gorev-satiri .anlatim-btn { flex: 2 1 0; min-width: 0; margin: 0; box-shadow: none; background: #ffe6ad; color: #5c4100; font-size: 18px; line-height: 1.15; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.anlatim-btn svg { width: 34px; height: 34px; fill: #e09a1b; }
+
+.collect-progress {
+  flex-shrink: 0;
+  align-self: center;
+  background: rgba(255,255,255,0.14);
+  border-radius: 20px;
+  padding: 5px 14px;
+  margin-right: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffe6a0;
+  white-space: nowrap;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 20px;
+  flex: 0 0 auto;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-bar button {
+  width: 42px;
+  height: 38px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-bar button:hover { border-color: var(--navy-light); }
+
+.top-bar button.active {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.top-bar button.completed {
+  background: #3878d8;
+  color: white;
+  border-color: #3878d8;
+}
+
+.top-bar button.completed-ok {
+  background: #2fb96b;
+  color: white;
+  border-color: #2fb96b;
+}
+
+.top-bar button.completed-over {
+  background: #ffb648;
+  color: #6b4400;
+  border-color: #ffb648;
+}
+
+/* Ana içerik: kodlama alanı + sahne, ekranın kalan tamamını dolduruyor */
+.page {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding: 10px;
+  gap: 10px;
+}
+
+.coding-column {
+  flex: 56 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.coding-toolbar {
+  display: flex;
+  align-items: stretch;
+  background: #1e2340;
+  color: white;
+  border-radius: 14px 14px 0 0;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.coding-toolbar-blocks {
+  flex: 0 0 130px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #171a30;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.coding-toolbar-title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  color: #c7cde3;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.coding-toolbar-title.count-ok { color: #6fe3a0; }
+.coding-toolbar-title.count-over { color: #ffd166; }
+
+.coding-toolbar-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 10px;
+  flex: 0 0 auto;
+}
+
+.toolbar-btn {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toolbar-btn:hover { background: rgba(255,255,255,0.2); }
+
+.code-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 25, 45, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.code-modal[hidden] { display: none; }
+
+.code-modal-box {
+  background: white;
+  border-radius: 20px;
+  width: min(520px, 90vw);
+  max-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+  animation: win-pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.code-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #7c5cff;
+  color: white;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.code-modal-header button {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+#code-view-content {
+  margin: 0;
+  padding: 20px;
+  background: #f4f2fc;
+  color: #4a3f8a;
+  overflow-y: auto;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+#blockly-div {
+  flex: 1;
+  min-height: 0;
+  background: white;
+  border-radius: 0 0 14px 14px;
+  border: 1px solid var(--border);
+  border-top: none;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(38, 49, 92, 0.08);
+}
+
+.scene-column {
+  flex: 44 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.col-resizer {
+  flex: 0 0 8px;
+  cursor: col-resize;
+  position: relative;
+}
+
+.col-resizer::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 3px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.col-resizer:hover::after,
+.col-resizer.dragging::after {
+  background: var(--navy-light);
+}
+
+.grid-wrapper {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+#draw-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 12px;
+  box-shadow: inset 0 0 24px rgba(0,0,0,0.5);
+}
+
+#game-grid {
+  display: grid;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 14px;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1 / 1;
+  box-shadow: inset 0 0 16px rgba(0,0,0,0.35);
+}
+
+#game-grid[hidden] { display: none; }
+
+.grid-cell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+/* Zemin, engel ve çukur resimleri js/game/tiles.js'ten geliyor. */
+.grid-cell { background-size: 100% 100%; }
+.grid-cell.obstacle::after, .grid-cell.pit::after { background-image: var(--resim); }
+#game-grid .grid-cell.pit::after { inset: 2%; }
+#game-grid .grid-cell.blok::after { inset: 0; background-size: 100% 100%; }
+
+.grid-cell::after {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* ---- Çim teması (Ders 1) — gerçek çizimler ---- */
+#game-grid.theme-grass .grid-cell.goal::after {
+  background-image: url('../assets/items/kristal.svg');
+  animation: pulse-goal 1.8s ease-in-out infinite;
+}
+#game-grid.theme-grass .grid-cell.item[data-item-type="crystal"]::after {
+  background-image: url('../assets/items/kristal.svg');
+}
+
+/* ---- Uzay teması (Ders 2) — GEÇİCİ görünüm, gerçek çizimler gelince
+/* ---- Uzay teması (Ders 2) — gerçek çizimler ---- */
+#game-grid.theme-space .grid-cell.goal::after { animation: pulse-goal 1.8s ease-in-out infinite; }
+#game-grid.theme-space .grid-cell.goal.gem-peridot::after { background-image: url('../assets/items/gem_peridot.svg'); }
+#game-grid.theme-space .grid-cell.goal.gem-ruby::after { background-image: url('../assets/items/gem_ruby.svg'); }
+#game-grid.theme-space .grid-cell.goal.gem-sapphire::after { background-image: url('../assets/items/gem_sapphire.svg'); }
+#game-grid.theme-space .grid-cell.goal.gem-diamond::after { background-image: url('../assets/items/gem_diamond.svg'); }
+
+/* ---- Uzay İstasyonu teması (Ders 4) — KODRO istasyonda dolaşıp dağılmış
+   parçaları (çip/fan/kablo) topluyor. Dolap ve masa engel, zemin döşenen
+   bir metal karo. */
+
+#game-grid.theme-station .grid-cell.item::after,
+#game-grid.theme-station .grid-cell.goal::after {
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+}
+#game-grid.theme-station .grid-cell.item[data-item-type="cip"]::after,
+#game-grid.theme-station .grid-cell.goal[data-goal-type="cip"]::after { background-image: url('../assets/items/cip.svg'); }
+#game-grid.theme-station .grid-cell.item[data-item-type="fan"]::after,
+#game-grid.theme-station .grid-cell.goal[data-goal-type="fan"]::after { background-image: url('../assets/items/fan.svg'); }
+#game-grid.theme-station .grid-cell.item[data-item-type="kablo_yesil"]::after,
+#game-grid.theme-station .grid-cell.goal[data-goal-type="kablo_yesil"]::after { background-image: url('../assets/items/kablo_yesil.svg'); }
+#game-grid.theme-station .grid-cell.item[data-item-type="kablo_sari"]::after,
+#game-grid.theme-station .grid-cell.goal[data-goal-type="kablo_sari"]::after { background-image: url('../assets/items/kablo_sari.svg'); }
+#game-grid.theme-station .grid-cell.item[data-item-type="kablo_mavi"]::after,
+#game-grid.theme-station .grid-cell.goal[data-goal-type="kablo_mavi"]::after { background-image: url('../assets/items/kablo_mavi.svg'); }
+#game-grid.theme-station .grid-cell.item[data-item-type="kablo_kirmizi"]::after,
+#game-grid.theme-station .grid-cell.goal[data-goal-type="kablo_kirmizi"]::after { background-image: url('../assets/items/kablo_kirmizi.svg'); }
+
+#game-grid.theme-station .grid-cell.goal::after { animation: pulse-goal 1.6s ease-in-out infinite; }
+/* goalItemType belirtilmeyen (yani hedefin belirli bir parça türüyle
+   eşleşmediği) seviyeler için varsayılan bir "hedef" simgesi — bu kural
+   olmadan hedef karosu görünmez kalıyordu (yalnızca üstündeki parıltı
+   noktaları görünüyordu, gerçek bir işaretçi yoktu). */
+#game-grid.theme-station .grid-cell.goal:not([data-goal-type])::after {
+  background-image: url('../assets/items/cip.svg');
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)) drop-shadow(0 0 10px #6fe3ff);
+}
+
+.grid-cell.goal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.9) 0%, transparent 8%),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.7) 0%, transparent 6%),
+    radial-gradient(circle at 55% 20%, rgba(255,255,255,0.8) 0%, transparent 5%);
+  animation: sparkle 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Toplanan nesne/hedef TÜM temalarda kaybolur (#game-grid ile başlıyor ki
+   temaların kendi .goal::after animasyonlarını ezebilsin). Küçük gecikme,
+   karakterin hücreye varmasını bekliyor. Sınıf kalkınca nesne geri belirir. */
+.grid-cell.item::after, .grid-cell.goal::after { transition: opacity 0.2s ease, transform 0.25s ease; }
+#game-grid .grid-cell.collected::after {
+  opacity: 0;
+  transform: scale(0);
+  transition-delay: var(--varis, 0.15s);
+}
+#game-grid .grid-cell.collected .item-count-badge { display: none; }
+
+/* "+1" efekti: alınan nesnenin kopyası karakterin üstünde yükselip söner. */
+.collect-pop {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  background: center / contain no-repeat;
+  animation: collect-pop 0.8s ease-out var(--varis, 0.15s) both;
+}
+.collect-pop::after {
+  content: '+1';
+  position: absolute;
+  left: 92%;
+  top: 8%;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  text-shadow: 0 0 3px #14213d, 0 1px 3px #14213d, 0 0 6px #14213d;
+}
+.collect-pop.no-count::after { content: none; }
+@keyframes collect-pop {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  25% { opacity: 1; transform: translateY(-70%) scale(1.15); }
+  65% { opacity: 1; transform: translateY(-95%) scale(1); }
+  100% { opacity: 0; transform: translateY(-125%) scale(0.6); }
+}
+
+.item-count-badge {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: var(--red, #d84a3a);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 15px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.grid-cell.goal.collected::before {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+@keyframes pulse-goal {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(93,180,245,0.6)); }
+  50% { filter: drop-shadow(0 0 14px rgba(93,180,245,0.95)); }
+}
+
+.puppet-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(90,190,255,0.65) 0%, rgba(90,190,255,0.25) 55%, transparent 78%);
+  filter: blur(2px);
+  animation: puppet-glow-pulse 1.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+  transition: left 0.35s ease, top 0.35s ease;
+}
+
+/* ---- Sensör dalgası ("ultrasonik ping") — KODRO bir sensör bloğunu
+   (önünde duvar/çukur/hedef var mı, mesafe...) çalıştırdığında, baktığı
+   yöne doğru TAM 1 hücre uzunluğunda neon mavi bir dalga gönderir. Element
+   her zaman KODRO'nun bulunduğu hücrenin SOL kenarından başlayıp sağa doğru
+   (0°) çizilir — main.js gerçek yöne göre döndürüyor (right=0, down=90,
+   left=180, up=270) ve genişliğini tam bir hücre boyuna ölçekliyor. */
+.sensor-ping {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  transform-origin: left center;
+}
+.sensor-ping-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sensor-ping-arc {
+  fill: none;
+  stroke: #00e5ff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px #00e5ff) drop-shadow(0 0 8px rgba(0,229,255,0.7));
+  opacity: 0;
+}
+.sensor-ping.playing .sensor-ping-arc-1 { animation: sensor-ping-pulse 0.55s ease-out; }
+.sensor-ping.playing .sensor-ping-arc-2 { animation: sensor-ping-pulse 0.55s ease-out 0.07s; }
+.sensor-ping.playing .sensor-ping-arc-3 { animation: sensor-ping-pulse 0.55s ease-out 0.14s; }
+@keyframes sensor-ping-pulse {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Mağarada (Ders 4) fener ışığı — ORBİ'nin uzay parlaklığından ayırt etmek
+   için sıcak/sarı tonlu (main.js, tema mağara olduğunda bu sınıfı ekliyor). */
+.puppet-glow.glow-warm {
+  background: radial-gradient(ellipse, rgba(255,214,120,0.7) 0%, rgba(255,190,80,0.3) 55%, transparent 80%);
+}
+
+@keyframes puppet-glow-pulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+#kodro-sprite {
+  z-index: 2;
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+#kodro-sprite .puppet-flip, #kodro-sprite svg.pp { width: 100%; height: 100%; }
+
+/* Çarpma: --bx/--by engelin yönü (character.js bump) */
+@keyframes kodro-shake {
+  0%, 100% { transform: translate(0, 0); }
+  28% { transform: translate(var(--bx, 6px), var(--by, 0)) scale(0.94); }
+  48% { transform: translate(calc(var(--bx, 6px) * -0.45), calc(var(--by, 0px) * -0.45)) rotate(-7deg); }
+  70% { transform: translate(calc(var(--bx, 6px) * 0.15), calc(var(--by, 0px) * 0.15)) rotate(5deg); }
+}
+.kodro-bump { animation: kodro-shake 0.42s ease; }
+
+@keyframes kodro-fall {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: scale(0.15) rotate(35deg); opacity: 0; }
+}
+.kodro-falling { animation: kodro-fall 0.55s ease forwards; }
+
+.kodro-hidden { opacity: 0; transition: opacity 0.4s ease; }
+
+/* ORBİ'nin ipucu: yardım düğmesinin altında açılır */
+.orbi-thought {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: min(440px, 92vw);
+  background: #f4f1fe;
+  border: 2px solid #cdbff7;
+  border-radius: 16px;
+  padding: 16px 44px 16px 18px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: #3b2f77;
+  box-shadow: 0 14px 34px rgba(38, 49, 92, 0.28);
+  animation: acil 0.22s ease-out;
+}
+.orbi-thought[hidden] { display: none; }
+.orbi-thought::before { content: ''; position: absolute; top: -11px; left: 34%; width: 18px; height: 18px; background: inherit; border: inherit; border-right: 0; border-bottom: 0; transform: rotate(45deg); }
+
+.orbi-thought-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: none;
+  background: #ddd5fb;
+  color: #3b2f77;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.orbi-thought-close:hover { background: #c9c2ea; }
+
+/* Kontroller — sahnenin altında */
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 48px;
+  flex-wrap: wrap; /* dar ekranda durum yazısı alt satıra iner */
+  row-gap: 4px;
+}
+
+.controls button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  transition: transform 0.15s, background 0.15s;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.controls button:hover { transform: translateY(-2px); }
+.btn-primary { background: #a9e5bf; color: #14532d; box-shadow: 0 3px 0 #7fcb9c; }
+.btn-primary:hover { background: #98dcb1; }
+.btn-secondary { background: #bcd9fb; color: #17457c; box-shadow: 0 3px 0 #93bdec; }
+.btn-secondary:hover { background: #a9cdf7; }
+.btn-reset { background: #fbc8bf; color: #7c2415; box-shadow: 0 3px 0 #eda396; }
+.btn-reset:hover { background: #f8b7ab; }
+/* Bloklar takılınca Çalıştır hafifçe çağırır */
+.btn-primary.hazir { animation: cagir 2.2s ease-in-out infinite; }
+@keyframes cagir { 0%, 70%, 100% { box-shadow: 0 3px 0 #7fcb9c; } 35% { box-shadow: 0 3px 0 #7fcb9c, 0 0 0 7px rgba(131, 209, 160, 0.4); } }
+.konfeti-parca { position: fixed; top: 0; width: 11px; height: 17px; border-radius: 4px; z-index: 110; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .gorev::before, .gorev::after, .btn-primary.hazir, .yardim-btn.salla .yardim-kukla { animation: none; } }
+
+/* Çizim modu (Ders 3 vb.) — animasyon hızı seçici. Sadece mode:'draw' olan
+   seviyelerde görünür (main.js loadLevel() içinde hidden toggle ediliyor). */
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #ebe6fb;
+}
+.speed-control label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.speed-control select {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4a3f8f;
+  cursor: pointer;
+}
+.speed-control[hidden] { display: none; }
+
+/* Kendi sabit satırı var: metin değişince sahnenin boyu oynamasın. */
+#status-text {
+  flex: 0 0 calc(100% - 14px);
+  height: 16px;
+  line-height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.win-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 25, 45, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+/* [hidden] normalde display:none demek ama yukarıdaki display:flex kuralı
+   onu geçersiz kılıyor — bu satır olmadan pencere kapanmıyor gibi görünürdü. */
+.win-modal[hidden] {
+  display: none;
+}
+
+@keyframes win-pop-in {
+  0% { transform: scale(0.85) translateY(10px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.win-modal-box {
+  background: white;
+  border-radius: 26px;
+  padding: 36px 40px 32px;
+  width: min(500px, 92vw);
+  text-align: center;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+  animation: win-pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes win-avatar-bounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.win-modal-avatar {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  animation: win-avatar-bounce 1.6s ease-in-out infinite;
+}
+
+#win-modal-title {
+  margin: 6px 0 14px;
+  color: var(--navy);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.win-modal-box h2 {
+  margin: 6px 0 14px;
+  color: var(--navy);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.ask-modal-input {
+  width: 140px;
+  margin: 8px auto 4px;
+  display: block;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--navy);
+}
+.ask-modal-input:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+.ask-modal-error {
+  color: #d1453b;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+
+.win-stat-line {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.win-stat-secondary {
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.stat-big {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--red);
+}
+
+.stat-italic {
+  font-style: italic;
+  font-weight: 700;
+  color: #3878d8;
+}
+
+.code-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #7c5cff;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #5a3fd6;
+  margin-bottom: 4px;
+}
+
+.code-toggle-btn:hover { background: #6c4de8; }
+
+.code-inline-wrap {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, margin 0.3s ease;
+  border-radius: 12px;
+}
+
+.code-inline-wrap.expanded {
+  max-height: 220px;
+  margin: 10px 0 4px;
+}
+
+#code-panel-content {
+  margin: 0;
+  padding: 14px 16px;
+  background: #f4f2fc;
+  color: #4a3f8a;
+  border: 2px solid #ddd8f2;
+  border-radius: 12px;
+  overflow-y: auto;
+  max-height: 220px;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+.win-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.win-btn {
+  flex: 1;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.win-btn-retry {
+  background: white;
+  color: var(--navy);
+  border: 2px solid var(--border);
+}
+.win-btn-retry:hover { border-color: var(--navy-light); }
+
+.win-btn-next { background: #2fb96b; color: white; box-shadow: 0 3px 0 #1f8a4c; }
+.win-btn-next:hover { background: #29a45f; }
+
+@media (max-width: 1200px) {
+  .app-header { gap: 8px; }
+  .unite-ad { max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+  .level-bar { gap: 3px; }
+  .yardim-kukla { width: 60px; height: 60px; }
+  .yardim-btn { font-size: 21px; }
+}
+
+/* Görevi sesli dinle */
+.dinle-btn { flex: none; position: relative; z-index: 1; width: 52px; height: 52px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.16); color: #fff; cursor: pointer; transition: background 0.15s; }
+.dinle-btn:hover { background: rgba(255, 255, 255, 0.3); }
+.dinle-btn svg { width: 30px; height: 30px; fill: currentColor; display: block; margin: auto; }
+.yardim > [hidden] { display: none !important; }
+.unite-sinif { display: flex; align-items: baseline; justify-content: space-between; padding: 8px 12px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--border); color: var(--navy); text-decoration: none; font-size: 16px; }
+.unite-sinif span { font-size: 13px; color: #4f6387; }
+.unite-sinif:hover span { text-decoration: underline; }
+
+/* Küçük sınıfların yardım eli */
+.hayalet-el { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; transform-origin: 34px 4px; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35)); }
+
+/* Blok yapbozu */
+.yapboz-sahne { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 4%; padding: 4%; border-radius: 14px; background: #fff radial-gradient(#d5def0 2px, transparent 2.5px) 0 0 / 28px 28px; box-shadow: inset 0 0 0 2px var(--border); }
+.yapboz-sahne[hidden] { display: none; }
+.yapboz-ornek { aspect-ratio: 1; height: min(100%, 420px); max-width: 100%; border-radius: 24px; border: 4px dashed #8fa6cc; padding: 8px; background: #fff; }
+.yapboz-sahne.cift .yapboz-ornek { height: auto; width: 48%; max-height: 100%; }
+.yapboz-ornek svg { display: block; width: 100%; height: 100%; opacity: 0.4; transition: opacity 0.4s; border-radius: 16px; }
+.yapboz-ornek.canli { border: 4px solid #83d1a0; animation: canlan 0.7s ease-in-out 2; }
+.yapboz-ornek.canli svg { opacity: 1; }
+@keyframes canlan { 25% { transform: translateY(-16px) rotate(-4deg); } 75% { transform: translateY(-6px) rotate(4deg); } }
+.yapboz-sahne.salla { animation: win-avatar-bounce 0.3s 2; }
+.yapboz-blok > .blocklyPathLight, .yapboz-blok > .blocklyPathDark { display: none; }
+.yapboz-blok > .blocklyPath { stroke: #16223f; stroke-width: 2.5px; }
+.yapboz-modu #step-btn, .yapboz-modu .coding-toolbar-blocks, .yapboz-modu #view-code-btn { display: none !important; }
+
+/* Okul öncesi: sayı ve kod metni göstermeden sade */
+[data-sinif='0'] #view-code-btn, [data-sinif='0'] .win-stat-line, [data-sinif='0'] #code-toggle-btn, [data-sinif='0'] .code-inline-wrap, [data-sinif='0'] #collect-progress { display: none !important; }
+[data-sinif='0'] .win-btn { font-size: 19px; padding: 18px; }
+[data-sinif='0'] .win-modal-avatar { width: 150px; height: 150px; }
+[data-sinif='3'] .dinle-btn, [data-sinif='4'] .dinle-btn { width: 36px; height: 36px; border-radius: 10px; margin-left: -8px; }
+[data-sinif='3'] .dinle-btn svg, [data-sinif='4'] .dinle-btn svg { width: 22px; height: 22px; }
+
+/* ---------- Oyun Atölyesi sahnesi ---------- */
+.oyun-sahne { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; }
+.oyun-sahne[hidden] { display: none; }
+.oyun-sahne canvas { display: block; border-radius: 16px; box-shadow: 0 0 0 3px #16223f, 0 10px 24px rgba(22, 34, 63, .25); cursor: pointer; touch-action: none; }
+.oyun-mesaj { position: absolute; left: 50%; top: 50%; translate: -50% -50%; max-width: 80%; padding: 16px 28px; border-radius: 18px; background: rgba(22, 34, 63, .86); color: #fff; text-align: center; pointer-events: auto; cursor: pointer; }
+.oyun-mesaj[hidden] { display: none; }
+.oyun-mesaj b { display: block; font-size: 26px; line-height: 1.2; color: #ffd24a; }
+.oyun-mesaj span { display: block; margin-top: 4px; font-size: 16px; }
+.oyun-mesaj.hata b { color: #ff9b8f; }
+.oyun-tam, .oyun-cik { position: absolute; right: 14px; top: 14px; z-index: 2; border: 0; border-radius: 12px; background: rgba(22, 34, 63, .78); color: #fff; cursor: pointer; }
+.oyun-tam { width: 44px; height: 44px; display: grid; place-items: center; }
+.oyun-tam svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.oyun-cik { padding: 10px 18px; font: 600 18px 'Baloo 2', 'Segoe UI', sans-serif; }
+.oyun-tam:hover, .oyun-cik:hover { background: #16223f; }
+.oyun-tam[hidden], .oyun-cik[hidden] { display: none; }
+.oyun-sahne.tam { background: #0f1a3a; }
+.oyun-sahne.tam canvas { border-radius: 0; box-shadow: none; }
+.oyun-sahne.buyuk { position: fixed; z-index: 1000; }
+.oyun-modu #step-btn, .oyun-modu .coding-toolbar-blocks { display: none !important; }
+.win-btn-belge { background: #ffc83d; color: #2a1d5c; box-shadow: 0 3px 0 #c98f00; text-decoration: none; text-align: center; }
+.win-btn-belge[hidden] { display: none; }
+.oyun-mesaj.ust { top: 18%; }
+/* Oyun Atölyesi: tuvalin üstündeki KODRO kuklası */
+.oyun-kukla { position: absolute; z-index: 1; pointer-events: none; transform-origin: 50% 95%; transition: transform 0.08s; }
+.oyun-kukla[hidden] { display: none; }
+.oyun-kukla svg { display: block; width: 100%; height: 100%; }
+.oyun-kukla.egik { transform: scale(1.18, 0.45); }
+.oyun-mesaj { z-index: 2; }
+.oyun-calistir { position: absolute; right: 120px; top: 14px; z-index: 2; padding: 10px 22px; border: 0; border-radius: 12px; background: #38c463; color: #fff; font: 600 18px 'Baloo 2', 'Segoe UI', sans-serif; cursor: pointer; box-shadow: 0 3px 0 #1f8a43; }
+.oyun-calistir:hover { background: #2fb357; }
+.oyun-calistir[hidden] { display: none; }
+.oyun-bilgi { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; z-index: 3; max-width: 80%; padding: 12px 22px; border-radius: 14px; background: #fff4d6; border: 3px solid #f0b429; color: #16223f; font: 600 20px/1.3 'Baloo 2', 'Segoe UI', sans-serif; text-align: center; display: none; }
+.oyun-bilgi.iyi { background: #e3f8e9; border-color: #38c463; }
+.oyun-sahne.tam .oyun-bilgi:not([hidden]) { display: block; }

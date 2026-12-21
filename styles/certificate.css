@@ -1,0 +1,158 @@
+/* Sertifika oluşturma sayfası — kanvasta gerçek metin çizimi için gerçek
+   sertifika fontlarını yerelden yüklüyoruz (Cinzel + Cormorant Garamond,
+   sertifika tasarımıyla birebir aynı fontlar). */
+@font-face {
+  font-family: 'Cinzel';
+  src: url('../assets/fonts/Cinzel.ttf') format('truetype');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/CormorantGaramond.ttf') format('truetype');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+.cert-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+.cert-page h1 {
+  color: var(--navy);
+  font-size: 28px;
+  margin: 0 0 6px;
+}
+
+.cert-page-sub {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  margin: 0 0 28px;
+}
+
+.cert-mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cert-mode-tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 10px 6px;
+  margin-right: 20px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.cert-mode-tab:hover { color: var(--navy); }
+.cert-mode-tab.active { color: var(--red); border-bottom-color: var(--red); }
+
+.cert-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.cert-form-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.cert-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.cert-field input,
+.cert-field textarea {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: var(--bg);
+  resize: vertical;
+}
+.cert-field input:focus,
+.cert-field textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+.cert-bulk-count {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin: -8px 0 16px;
+}
+
+.cert-primary-btn {
+  width: 100%;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cert-primary-btn:hover { background: #c23e2f; }
+.cert-primary-btn:disabled { background: #c7cde3; cursor: wait; }
+
+.cert-progress {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.cert-preview-panel {
+  position: sticky;
+  top: 90px;
+}
+
+.cert-preview-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.cert-preview-frame {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(25,71,121,0.1);
+}
+
+#preview-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .cert-layout { grid-template-columns: 1fr; }
+  .cert-preview-panel { position: static; }
+}
+
+.cert-fare { display: block; margin: 0 0 24px; padding: 14px 20px; border-radius: 14px; background: #ffe9a8; color: var(--navy); font-size: 14.5px; text-decoration: none; }
+.cert-fare:hover { background: #ffe08a; }
+.cert-fare b { margin-right: 8px; }

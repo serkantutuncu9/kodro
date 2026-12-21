@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>Kodro — Sertifika Oluştur</title>
+<link rel="stylesheet" href="./styles/homepage.css" />
+<link rel="stylesheet" href="./styles/certificate.css" />
+</head>
+<body>
+
+  <header class="hp-header">
+    <a class="hp-logo" href="./index.html" aria-label="Ana sayfaya dön">
+      <img src="./assets/branding/kodro-logo.svg" alt="Kodro" class="hp-logo-icon" />
+    </a>
+    <nav class="hp-nav">
+      <a href="./index.html">Ana Sayfa</a>
+      <a href="./index.html#siniflar">Sınıflar</a>
+    </nav>
+  </header>
+
+  <main class="cert-page">
+    <h1>Sertifika Oluştur</h1>
+    <p class="cert-page-sub">Öğrencilerin için resmi Kodro başarı sertifikası hazırla — tek tek ya da toplu olarak.</p>
+
+    <a class="cert-fare" href="./fare.html#sertifika"><b>Fare, Klavye ve Oyun Atölyesi Sertifikaları</b> Fare Okulu, Klavye Okulu ve Oyun Atölyesi’ni bitirenler için yıldızlı ya da sade sertifika hazırla →</a>
+
+    <div class="cert-mode-tabs">
+      <button class="cert-mode-tab active" data-mode="single">Tekli Sertifika</button>
+      <button class="cert-mode-tab" data-mode="bulk">Toplu Sertifika</button>
+    </div>
+
+    <div class="cert-layout">
+      <!-- Form paneli -->
+      <div class="cert-form-panel">
+
+        <div class="cert-mode-panel" id="panel-single">
+          <label class="cert-field">
+            <span>Öğretmen Adı Soyadı</span>
+            <input type="text" id="single-teacher" placeholder="Örn. Ayşe Yılmaz" />
+          </label>
+          <label class="cert-field">
+            <span>Branş</span>
+            <input type="text" id="single-branch" placeholder="Örn. Bilişim Teknolojileri Öğretmeni" />
+          </label>
+          <label class="cert-field">
+            <span>Öğrenci Adı Soyadı</span>
+            <input type="text" id="single-student" placeholder="Örn. Mehmet Demir" />
+          </label>
+          <button class="cert-primary-btn" id="single-download-btn">PDF İndir</button>
+        </div>
+
+        <div class="cert-mode-panel" id="panel-bulk" hidden>
+          <label class="cert-field">
+            <span>Öğretmen Adı Soyadı</span>
+            <input type="text" id="bulk-teacher" placeholder="Örn. Ayşe Yılmaz" />
+          </label>
+          <label class="cert-field">
+            <span>Branş</span>
+            <input type="text" id="bulk-branch" placeholder="Örn. Bilişim Teknolojileri Öğretmeni" />
+          </label>
+          <label class="cert-field">
+            <span>Öğrenci Listesi</span>
+            <textarea id="bulk-students" rows="10" placeholder="Her satıra bir öğrenci adı yazın.&#10;Excel ya da Word'den kopyalayıp doğrudan buraya yapıştırabilirsiniz."></textarea>
+          </label>
+          <div class="cert-bulk-count" id="bulk-count">0 öğrenci</div>
+          <button class="cert-primary-btn" id="bulk-download-btn">Sertifikaları Oluştur (PDF)</button>
+          <div class="cert-progress" id="bulk-progress" hidden></div>
+        </div>
+
+      </div>
+
+      <!-- Önizleme paneli -->
+      <div class="cert-preview-panel">
+        <div class="cert-preview-label">Önizleme</div>
+        <div class="cert-preview-frame">
+          <canvas id="preview-canvas" width="1200" height="849"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/vendor/jspdf.umd.min.js"></script>
+  <script src="./js/certificate-template-data.js"></script>
+  <script src="./js/certificate.js"></script>
+</body>
+</html>
