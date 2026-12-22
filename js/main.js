@@ -536,7 +536,8 @@ function loadLevel(levelKey, useSaved = true) {
 
       if (cmd && (cmd.type === 'saga_don' || cmd.type === 'sola_don')) Kodro.Sound.turn();
       renderCharacter(state, { moveMs: stepMotionMs(), reverse: !!cmd && cmd.type === 'geri_git' });
-      if (result && (result.itemCollected || (cmd && cmd.type === 'nesne_topla' && result.success))) character.collect();
+      if (currentLevel.yigin) yiginUstu(state.x, state.y, character ? character.untilArrival() : 0);
+      if (result && (result.itemCollected || (cmd && (cmd.type === 'nesne_topla' || cmd.type === 'topla') && result.success))) character.collect();
       if (result && result.itemCollected) {
         const itemCellEl = gridEl.querySelector(`.grid-cell.item[data-item-id="${result.itemCollected}"]`);
         if (itemCellEl && !itemCellEl.classList.contains('collected')) {
@@ -548,7 +549,12 @@ function loadLevel(levelKey, useSaved = true) {
           collectProgressCountEl.textContent = String(state.totalCollected);
         }
       }
-      if (cmd && cmd.type === 'nesne_topla' && result.success) {
+      if (cmd && cmd.type === 'topla' && result.success && currentLevel.yigin) {
+        const hucre = gridEl.querySelector(`.grid-cell.item[data-item-id="${result.itemId}"]`);
+        if (hucre) { Kodro.Karo.yiginAl(hucre, gridWrapperEl, character ? Math.round(character.untilArrival()) : 0); if (result.remaining <= 0) hucre.classList.add('collected'); }
+        Kodro.Sound.collect();
+        if (currentLevel.collectGoal) collectProgressCountEl.textContent = String(state.totalCollected);
+      } else if (cmd && (cmd.type === 'nesne_topla' || cmd.type === 'topla') && result.success) {
         const itemCellEl = gridEl.querySelector(`.grid-cell.item[data-item-id="${result.itemId}"]`);
         const badge = itemCellEl ? itemCellEl.querySelector('.item-count-badge') : null;
         if (badge) {
@@ -601,6 +607,18 @@ function refreshRespawnableItems() {
   });
 }
 
+// Okul öncesi yığınları: karakterin durduğu karodaki taşlar ayak ucuna dizilir
+let yiginZaman = null;
+function yiginUstu(x, y, bekle = 0) {
+  clearTimeout(yiginZaman);
+  yiginZaman = setTimeout(() => {
+    gridEl.querySelectorAll('.grid-cell.yigin').forEach((c) => c.classList.remove('ustunde'));
+    if (x == null) return;
+    const c = gridEl.children[y * currentLevel.gridSize + x];
+    if (c && c.classList.contains('yigin')) c.classList.add('ustunde');
+  }, Math.max(0, bekle * 0.6));
+}
+
 // Sıfırlama noktalarında (Sıfırla / yeniden Çalıştır) hem "collected"
 // görselini hem de yığın sayı rozetlerini seviyenin ORİJİNAL değerlerine döndürür.
 function resetItemBadges() {
@@ -609,6 +627,8 @@ function resetItemBadges() {
   if (goalCell) goalCell.classList.remove('collected');
   gridEl.querySelectorAll('.grid-cell.item').forEach((cell) => {
     cell.classList.remove('collected');
+    if (currentLevel.yigin) { const it = (currentLevel.items || []).find((q) => q.id === cell.dataset.itemId); Kodro.Karo.yiginCiz(cell, cell.dataset.itemType, it ? it.count || 1 : 1); }
+    cell.classList.remove('ustunde');
     const badge = cell.querySelector('.item-count-badge');
     if (badge) {
       const item = (currentLevel.items || []).find((it) => it.id === cell.dataset.itemId);
@@ -653,7 +673,11 @@ function buildGrid(level) {
   gridEl.className = `theme-${level.theme || 'grass'}`;
   const dunya = Kodro.Karo.dunya(level, Kodro.activeLessonId, LEVEL_ORDER.indexOf(level.id), LEVEL_ORDER.length);
   const yogun = (level.obstacles || []).length > 18; // labirent: duvarlar tek tip olsun ki yol okunsun
-  gridEl.style.background = Kodro.Karo.ara(dunya);
+  const yuzen = Kodro.Karo.yuzen(dunya);
+  gridEl.style.background = yuzen ? '' : Kodro.Karo.ara(dunya);
+  gridEl.classList.toggle('dunya-yuzen', yuzen);
+  gridEl.classList.toggle('dunya-gol', dunya === 'gol');
+  gridEl.classList.toggle('dunya-uzayyolu', dunya === 'uzayyolu');
   gridEl.style.gridTemplateColumns = `repeat(${level.gridSize}, 1fr)`;
   gridEl.style.gridTemplateRows = `repeat(${level.gridSize}, 1fr)`;
 
@@ -664,7 +688,11 @@ function buildGrid(level) {
       const obstacle = (level.obstacles || []).find((o) => o.x === x && o.y === y);
       const isGoal = level.goal.x === x && level.goal.y === y;
       if (obstacle) {
-        if (obstacle.type === 'pit') {
+        if (obstacle.type === 'pit' && (obstacle.kind === 'su' || obstacle.kind === 'bosluk')) {
+          cell.classList.add('su');
+        } else if (obstacle.type === 'pit' && obstacle.kind === 'kirik') {
+          cell.classList.add('kirik');
+        } else if (obstacle.type === 'pit') {
           cell.classList.add('pit');
           cell.style.setProperty('--resim', Kodro.Karo.cukur(dunya));
         } else {
@@ -684,6 +712,7 @@ function buildGrid(level) {
         cell.classList.add('item');
         cell.dataset.itemType = item.type;
         cell.dataset.itemId = item.id;
+        if (level.yigin) { cell.classList.add('yigin'); Kodro.Karo.yiginCiz(cell, item.type, item.count || 1); }
         if (level.stackedItems && item.count) {
           const badge = document.createElement('span');
           badge.className = 'item-count-badge';
@@ -692,7 +721,9 @@ function buildGrid(level) {
         }
       }
       const baslangic = level.start && level.start.x === x && level.start.y === y;
-      cell.style.backgroundImage = Kodro.Karo.zemin(dunya, x, y, !obstacle && !item && !isGoal && !baslangic);
+      const tur = obstacle && obstacle.kind;
+      if (yuzen) cell.style.setProperty('--d', `${((x * 7 + y * 13) % 17) * 0.31}s`);
+      cell.style.backgroundImage = tur === 'su' ? Kodro.Karo.su(x, y) : tur === 'bosluk' ? Kodro.Karo.bosluk(x, y) : tur === 'kirik' ? Kodro.Karo.kirik(x, y, dunya) : Kodro.Karo.zemin(dunya, x, y, !obstacle && !item && !isGoal && !baslangic);
       gridEl.appendChild(cell);
     }
   }
@@ -1212,10 +1243,18 @@ function onProgramFinished(status, crashReason) {
 
   if (status === 'fell') {
     character.showEmotion(status, crashReason);
-    setStatus('Bir çukura düştü!');
-    soyle(`${name} bir çukura düştü! Rotanı değiştirmen gerekebilir.`);
+    const dus = engine && engine.getObstacleAt ? engine.getObstacleAt(engine.x, engine.y) : null, tur = dus && dus.kind;
+    if (tur === 'su') { setStatus('Suya düştü!'); soyle(`${name} suya düştü! Karoların üstünden yürümeli.`); }
+    else if (tur === 'bosluk') { setStatus('Uzay boşluğuna düştü!'); soyle(`${name} uzay boşluğuna düştü! Yalnız yol panellerinin üstünden git.`); }
+    else if (tur === 'kirik' && currentLevel.dunya === 'uzayyolu') { setStatus('Kırık panel!'); soyle(`${name} kırık panele bastı! Kırık panellerden geçme.`); }
+    else if (tur === 'kirik') { setStatus('Kırık karo!'); soyle(`${name} kırık karoya bastı! Kırık karolardan geçme.`); }
+    else { setStatus('Bir çukura düştü!'); soyle(`${name} bir çukura düştü! Rotanı değiştirmen gerekebilir.`); }
     gorevKukla('sad');
-    character.later(() => { Kodro.Sound.fall(); character.playFallAnimation(); }, character.untilArrival() + 450);
+    const hucre = tur && gridEl.children[engine.y * currentLevel.gridSize + engine.x];
+    character.later(() => {
+      Kodro.Sound.fall(); character.playFallAnimation();
+      if (hucre) { hucre.classList.add('dusuldu'); const s = document.createElement('span'); s.className = 'su-halka'; hucre.appendChild(s); }
+    }, character.untilArrival() + 450);
     return;
   }
 
@@ -1239,8 +1278,11 @@ function onProgramFinished(status, crashReason) {
   if (status === 'incomplete') {
     // Yığınlı-nesne seviyesi: program çarpmadan bitti ama bazı nesneler
     // hâlâ orada duruyor — kazanmak için hepsinin toplanması gerekiyor.
+    if (currentLevel.yigin) { setStatus('Hepsini toplamadın!'); soyle(`Geride taş kaldı! Karodaki taşları say, hepsini topla.`); }
+    else {
     setStatus('Tüm nesneleri toplamadın!');
     soyle(`${name} durdu ama geride hâlâ toplanmamış nesneler var — hepsini toplaman gerekiyor.`);
+    }
     gorevKukla('sad');
     return;
   }
@@ -1249,6 +1291,14 @@ function onProgramFinished(status, crashReason) {
   if (crashReason === 'edge') {
     setStatus('Izgara dışına çıkmaya çalıştı!');
     soyle(`${name} ızgaranın dışına çıkmaya çalıştı! Bloklarını tekrar kontrol edelim mi?`);
+  } else if (crashReason === 'yanlis-sepet') {
+    const it = engine && (engine.items || []).find((q) => q.x === engine.x && q.y === engine.y);
+    setStatus('Yanlış sepet!');
+    soyle(`Bu sepet o nesneyi almaz! Sepetin köşesindeki resme bak, ${it ? (Kodro.nesneAdi[it.type] || 'nesne') : 'nesne'} için doğru sepeti seç.`);
+  } else if (crashReason === 'not-enough-items' && currentLevel.yigin) {
+    const burada = engine && (engine.items || []).some((it) => it.x === engine.x && it.y === engine.y);
+    setStatus(burada ? 'Burada taş kalmadı!' : 'Burada taş yok!');
+    soyle(burada ? `${name} fazla topladı! Karoda kaç taş var, say. O kadar topla.` : `${name} boş karoda topla dedi! Önce taşın üstüne git.`);
   } else if (crashReason === 'not-enough-items') {
     setStatus('Yeterince nesne yok!');
     soyle(`${name} orada olduğundan fazlasını toplamaya çalıştı — kaç tane kaldığını kontrol edelim mi?`);
@@ -1477,7 +1527,7 @@ function buildOrbiMessage(hintText) {
     } else if (lastResult.status === 'crashed' && lastResult.crashReason === 'edge') {
       statusNote = 'Izgaranın dışına çıkmaya çalıştın. ';
     } else if (lastResult.status === 'fell') {
-      statusNote = 'Bir çukura düştün. ';
+      statusNote = currentLevel && currentLevel.dunya === 'gol' ? 'Suya ya da kırık karoya bastın. ' : currentLevel && currentLevel.dunya === 'uzayyolu' ? 'Boşluğa ya da kırık panele bastın. ' : 'Bir çukura düştün. ';
     } else if (lastResult.status === 'won') {
       statusNote = 'Bu seviyeyi zaten çözdün, harikaydı! ';
     }

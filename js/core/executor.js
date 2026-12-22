@@ -94,6 +94,8 @@ class Executor {
     switch (cmd.type) {
       case 'ileri_git':
         return this.engine.moveForward();
+      case 'topla':
+        return this.engine.collect(1, cmd.tur);
       case 'git_yon':
         return this.engine.moveDir(cmd.value);
       case 'geri_git':
@@ -125,6 +127,7 @@ class Executor {
     if (this.generatorInstance) return this._stepGenerator();
 
     if (this.index >= this.commands.length || this.engine.status !== 'running') {
+      if (this.engine.status === 'running' && typeof this.engine.onProgramComplete === 'function') this.engine.onProgramComplete();
       this.finish();
       return false;
     }
@@ -135,6 +138,7 @@ class Executor {
     this.lastCmd = cmd;
     this.onStep(this.engine.getState(), currentIndex, result, cmd);
     if (this.engine.status !== 'running' || this.index >= this.commands.length) {
+      if (this.engine.status === 'running' && typeof this.engine.onProgramComplete === 'function') this.engine.onProgramComplete();
       this.finish();
       return false;
     }

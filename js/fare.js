@@ -338,7 +338,7 @@
     const fare = ekle(sahne, 'ders-fare', `<svg viewBox="-60 0 270 400">${FARE.replace(/^<svg[^>]*>|<\/svg>$/g, '')}${EL}</svg>`);
     const kap = ekle(sahne, 'ders-ekran');
     const ciz = a.sahne(kap), ok = ekle(kap, 'ders-ok', IMLEC.replace('fill="#fff" stroke="#f04d3e"', `fill="#ffc83d" stroke="${O}"`)), basla = ekle(sahne, 'ders-basla', OK, '', 'button');
-    basla.setAttribute('aria-label', 'Oyuna başla');
+    basla.setAttribute('aria-label', 'Etkinliğe başla');
     const cizgi = ekle(basla, 'dolan');
     const ic = fare.firstChild, par = { sol: fare.querySelector('.p-isaret'), sag: fare.querySelector('.p-orta'), teker: fare.querySelector('.p-isaret') };
     const yum = (t) => (t < 0.5 ? 2 * t * t : 1 - ((2 - 2 * t) ** 2) / 2);
@@ -384,7 +384,7 @@
     const alan = ekle(sahne, 'alan', '', 'position:absolute;inset:0');
     const kb = OKULLAR.klavye.liste.klavye({ alan, on() {}, kapat() {} });
     const kap = ekle(sahne, 'ders-ekran genis'), ciz = a.sahne(kap), el2 = ekle(sahne, 'parmak', PARMAK);
-    const basla = ekle(sahne, 'ders-basla yan', OK, '', 'button'), cizgi = ekle(basla, 'dolan'); basla.setAttribute('aria-label', 'Oyuna başla');
+    const basla = ekle(sahne, 'ders-basla yan', OK, '', 'button'), cizgi = ekle(basla, 'dolan'); basla.setAttribute('aria-label', 'Etkinliğe başla');
     let raf = 0, son = -1, kapali = false; const t0 = performance.now();
     const git = () => { if (kapali) return; kapali = true; (veri.izlenen = veri.izlenen || {})[e.id] = 1; yaz(); sonra(); };
     basla.onclick = () => { cal('collect'); git(); };

@@ -800,7 +800,8 @@ body {
 .ana .hp-watch-intro-icon { background: #ff6b5b; width: 26px; height: 26px; font-size: 12px; }
 .hp-sayilar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .hp-sayilar span { display: flex; align-items: baseline; gap: 6px; padding: 8px 16px; border-radius: 14px; background: rgba(255, 255, 255, .13); font-size: 14px; font-weight: 600; }
-.hp-sayilar b { font: 600 26px/1 'Baloo 2', sans-serif; color: #ffd24a; }
+.hp-sayilar span { align-items: center; }
+.hp-sayilar b { font-size: 20px; line-height: 1; }
 .ana .hp-hero-art { min-height: 360px; }
 .ana .hp-hero-orbit { width: 380px; height: 380px; opacity: .35; filter: brightness(3); }
 .ana .hp-hero-kodro { width: 250px; filter: drop-shadow(0 18px 20px rgba(0, 0, 0, .3)); }

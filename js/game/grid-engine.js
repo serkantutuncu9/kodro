@@ -47,6 +47,7 @@ class GridEngine {
     // azalır. `count` verilmeyen eski-tip eşyalar (respawn/tekli toplama)
     // bundan etkilenmiyor, sadece stackedItems=true olan seviyelerde devrede.
     this.stackedItems = levelConfig.stackedItems === true;
+    this.tamSayi = levelConfig.yigin === true;
     this.reset();
   }
 
@@ -162,7 +163,7 @@ class GridEngine {
     }
 
     if (this.collectGoal != null) {
-      if (this.totalCollected >= this.collectGoal) this.status = 'won';
+      if (!this.tamSayi && this.totalCollected >= this.collectGoal) this.status = 'won';
     } else if (this.checkGoal()) {
       this.status = 'won';
     }
@@ -174,10 +175,16 @@ class GridEngine {
   //   - Yeterince yoksa (istenen > kalan): BAŞARISIZ, status='crashed',
   //     crashReason='not-enough-items' — program orada durur.
   //   - Yeterliyse: kalan sayıdan düşer, totalCollected'a ekler.
-  collect(n) {
+  // tur: okul öncesi Ünite 8 sepetleri — sepet yalnız kendi nesnesini alır.
+  collect(n, tur) {
     if (this.status !== 'running') return { success: false, reason: 'already-ended' };
     const item = this.items.find((it) => it.x === this.x && it.y === this.y);
     const remaining = item ? (this.itemCounts[item.id] ?? 0) : 0;
+    if (tur && item && remaining > 0 && item.type !== tur) {
+      this.status = 'crashed';
+      this.crashReason = 'yanlis-sepet';
+      return { success: false, reason: 'yanlis-sepet' };
+    }
     if (!item || remaining < n) {
       this.status = 'crashed';
       this.crashReason = 'not-enough-items';
@@ -185,7 +192,9 @@ class GridEngine {
     }
     this.itemCounts[item.id] = remaining - n;
     this.totalCollected += n;
-    if (this.collectGoal != null && this.totalCollected >= this.collectGoal) {
+    // Okul öncesi yığınları (yigin): tam sayı istenir — fazla "topla" hata
+    // versin diye kazanma program bitince (onProgramComplete) belirlenir.
+    if (!this.tamSayi && this.collectGoal != null && this.totalCollected >= this.collectGoal) {
       this.status = 'won';
     }
     return { success: true, itemId: item.id, collected: n, remaining: remaining - n };

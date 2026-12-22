@@ -1,18 +1,22 @@
-// anlatimlar-yeni.js — okul öncesi (oo1–oo4), 1. sınıf (b1–b3) ve Oyun
+// anlatimlar-yeni.js — okul öncesi (oo1–oo8), 1. sınıf (b1–b3) ve Oyun
 // Atölyesi (ders9 KODRO Koşu, ders10 ORBİ Uçuş) ünitelerinin animasyonlu anlatımları. Biçim anlatimlar.js
 // ile aynı; okul öncesi ve 1. sınıfta cümleler sesli okunur, bloklarda yazı
 // yerine oklar vardır.
 window.Kodro = window.Kodro || {};
 (function () {
-  const OK = { R: { t: '➡', c: 'sag' }, L: { t: '⬅', c: 'sol' }, U: { t: '⬆', c: 'yukari' }, D: { t: '⬇', c: 'asagi' } };
+  // Bloklarla aynı kalın beyaz ok ve tekrar simgesi (custom-blocks.js)
+  const okImg = (aci) => (typeof okSimgesi === 'function' ? `<img class="ab-ok" src="${okSimgesi(aci)}" alt="">` : '➡');
+  const OK = { R: { t: okImg(0), c: 'sag' }, L: { t: okImg(180), c: 'sol' }, U: { t: okImg(-90), c: 'yukari' }, D: { t: okImg(90), c: 'asagi' } };
   const YAZI = { R: { t: 'sağa git', c: 'sag' }, L: { t: 'sola git', c: 'sol' }, U: { t: 'yukarı git', c: 'yukari' }, D: { t: 'aşağı git', c: 'asagi' } };
   const YON = { R: 'right', L: 'left', U: 'up', D: 'down' };
   const basla = { t: '▶', c: 'basla' };
   const kodroBasla = { t: 'KODRO çalıştığında', c: 'basla' };
   const orbiBasla = { t: 'ORBİ çalıştığında', c: 'basla' };
   const tekrarla = (n, ic) => ({ t: `tekrarla [${n}] kere`, c: 'tekrar', ic });
-  const tekrarOk = (n, ic) => ({ t: `🔁 [${n}] kez`, c: 'tekrar', ic }); // 1. sınıfın oklu tekrar bloğu
+  const tekrarOk = (n, ic) => ({ t: `${typeof tekrarSimgesi === 'string' ? `<img class="ab-ok" src="${tekrarSimgesi}" alt="">` : '🔁'} [${n}] kez`, c: 'tekrar', ic }); // 1. sınıfın oklu tekrar bloğu
   const olay = (t, ic) => ({ t, c: 'olay', ic });
+  const TOPLA = { t: `<img class="ab-ok" src="${Kodro.toplaSimgesi || ''}" alt="">`, c: 'al' };
+  const SEPET = (tur) => ({ t: `<img class="ab-ok genis" src="${Kodro.sepetSimgesi ? Kodro.sepetSimgesi(tur) : ''}" alt="">`, c: 'al' });
   const oklar = (yol) => yol.split('').map((h) => OK[h]);
   const yazili = (yol) => yol.split('').map((h) => YAZI[h]);
 
@@ -206,6 +210,90 @@ window.Kodro = window.Kodro || {};
       ],
     },
     // ------------------------------------------------ 1. sınıf Ünite 3
+    // ------------------------------------------------ Okul öncesi Ünite 8
+    oo8: {
+      baslik: 'Uzay yolu',
+      sahneler: [
+        {
+          tema: 'uzayyolu', kim: 'kodro', basla: { x: 1, y: 1, facing: 'right' }, karolar: [[1, 1], [2, 1], [4, 1], [5, 1], [2, 0], [3, 0], [4, 0]], kirik: [[3, 1]],
+          nesne: [{ x: 2, y: 1, ad: 'kristal', sayi: 1, yigin: true }, { x: 5, y: 1, ad: 'gem_ruby', sayi: 1, yigin: true }],
+          soz: 'Kırık panel yolu kesiyor! Üstünden dolaş: yukarı, sağa, sağa, aşağı. Her taşın kendi sepeti var: sepetin köşesindeki resme bak.',
+          kod: [basla, OK.R, SEPET('kristal'), OK.U, OK.R, OK.R, OK.D, OK.R, SEPET('gem_ruby')],
+          async oyna(s) {
+            const adim = [['right'], ['topla'], ['up'], ['right'], ['right'], ['down'], ['right'], ['topla']];
+            for (let i = 0; i < adim.length; i++) { s.yan(i + 1); if (adim[i][0] === 'topla') await s.topla(); else await s.git(adim[i][0]); }
+            s.yan([]); s.poz('celebrate'); await s.bekle(1300);
+          },
+        },
+        {
+          tema: 'uzayyolu', kim: 'orbi', basla: { x: 1, y: 1, facing: 'right' }, karolar: [[1, 1], [2, 1], [3, 1]], kirik: [[2, 2]],
+          nesne: [{ x: 2, y: 1, ad: 'gem_sapphire', sayi: 3, yigin: true }],
+          soz: 'Burada üç mavi taş var. Mavi taş sepetini tekrar bloğuna koy, üç seç. Kırmızı sepet mavi taşı almaz!',
+          kod: [basla, OK.R, tekrarOk(3, [SEPET('gem_sapphire')])],
+          async oyna(s) { s.yan(1); await s.git('right'); for (let i = 0; i < 3; i++) { s.yan(2); s.rozet(`${i + 1}`); await s.bekle(300); s.yan(3); await s.topla(); } s.yan([]); s.rozet(''); s.poz('celebrate'); await s.bekle(1300); },
+        },
+      ],
+    },
+    // ------------------------------------------------ Okul öncesi Ünite 7
+    oo7: {
+      baslik: 'Topla',
+      sahneler: [
+        {
+          tema: 'guverte', kim: 'kodro', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 3, y: 1, ad: 'kristal', sayi: 1, yigin: true }],
+          soz: 'KODRO kristalin üstüne geldi. Ama bak, kristal hâlâ orada! Üstüne gelmek yetmez.',
+          kod: [basla, ...oklar('RR')],
+          async oyna(s) { await yuru(s, 'RR'); s.poz('thinking'); s.rozet('?'); await s.bekle(1200); s.rozet(''); },
+        },
+        {
+          tema: 'guverte', kim: 'kodro', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 3, y: 1, ad: 'kristal', sayi: 1, yigin: true }],
+          soz: 'Sepetli bloğu tak. KODRO kristali alır, sepetine koyar!',
+          kod: [basla, ...oklar('RR'), TOPLA],
+          async oyna(s) { s.yan(1); await s.git('right'); s.yan(2); await s.git('right'); s.yan(3); await s.topla(); s.yan([]); s.poz('celebrate'); await s.bekle(1300); },
+        },
+        {
+          tema: 'nebula', kim: 'orbi', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 2, y: 1, ad: 'gem_peridot', sayi: 3, yigin: true }],
+          soz: 'Bu karoda üç taş var. Say: bir, iki, üç! Topla bloğunu tekrar bloğuna koy, üç seç.',
+          kod: [basla, OK.R, tekrarOk(3, [TOPLA])],
+          async oyna(s) { s.yan(1); await s.git('right'); for (let i = 0; i < 3; i++) { s.yan(2); s.rozet(`${i + 1}`); await s.bekle(300); s.yan(3); await s.topla(); } s.yan([]); s.rozet(''); s.poz('celebrate'); await s.bekle(1300); },
+        },
+      ],
+    },
+    // ------------------------------------------------ Okul öncesi Ünite 6
+    oo6: {
+      baslik: 'Göl yolu',
+      sahneler: [
+        {
+          tema: 'gol', kim: 'kodro', basla: { x: 0, y: 2, facing: 'right' }, karolar: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2]], nesne: [{ x: 5, y: 2, ad: 'kristal' }],
+          soz: 'Gölün üstünde karolar var. Yalnız karoların üstünden yürü. Suya basarsan düşersin!',
+          kod: [basla, ...oklar('RRRRR')],
+          oyna: (s) => yuru(s, 'RRRRR'),
+        },
+        {
+          tema: 'gol', kim: 'orbi', basla: { x: 0, y: 2, facing: 'right' }, karolar: [[0, 2], [1, 2], [3, 2], [4, 2], [1, 1], [2, 1], [3, 1]], kirik: [[2, 2]], nesne: [{ x: 4, y: 2, ad: 'kristal' }],
+          soz: 'Bu karo kırık! Ona basma. Yukarıdan dolaş: yukarı, sağa, sağa, aşağı.',
+          kod: [basla, ...oklar('RURRDR')],
+          oyna: (s) => yuru(s, 'RURRDR'),
+        },
+      ],
+    },
+    // ------------------------------------------------ Okul öncesi Ünite 5
+    oo5: {
+      baslik: 'Tekrar et',
+      sahneler: [
+        {
+          tema: 'col', kim: 'kodro', basla: { x: 1, y: 1, facing: 'right' }, nesne: [{ x: 4, y: 1, ad: 'kristal' }],
+          soz: 'Bu pembe blok tekrar bloğu. İçine bir ok koy, sayıyı seç. Ok o kadar çalışır!',
+          kod: [basla, tekrarOk(3, [OK.R])],
+          async oyna(s) { for (let i = 0; i < 3; i++) { s.yan(1); s.rozet(`${i + 1}`); await s.bekle(300); s.yan(2); await s.git('right'); } s.yan([]); s.rozet(''); s.poz('celebrate'); await s.bekle(1300); },
+        },
+        {
+          tema: 'uzay', kim: 'orbi', basla: { x: 1, y: 1, facing: 'down' }, nesne: [{ x: 1, y: 2, ad: 'kristal' }, { x: 1, y: 4, ad: 'kristal' }],
+          soz: 'Aşağı oku dört kere tekrarla. Yoldaki bütün kristalleri toplarsın!',
+          kod: [basla, tekrarOk(4, [OK.D])],
+          async oyna(s) { for (let i = 0; i < 3; i++) { s.yan(1); s.rozet(`${i + 1}`); await s.bekle(300); s.yan(2); await s.git('down'); } s.yan([]); s.rozet(''); s.poz('celebrate'); await s.bekle(1300); },
+        },
+      ],
+    },
     b3: {
       baslik: 'Tekrarla',
       sahneler: [

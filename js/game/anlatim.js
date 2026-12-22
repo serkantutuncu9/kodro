@@ -8,7 +8,7 @@ window.Kodro = window.Kodro || {};
 (function () {
   const HUCRE = 64, EN = 7, BOY = 4;
   const ANAHTAR = 'kodro_anlatim_v1';
-  const RENK = { hareket: '#4a9e84', donus: '#4c78a8', tekrar: '#9a55ad', kosul: '#b5653f', sensor: '#a08a3c', ciz: '#4a9e84', fonksiyon: '#7d4fc4', degisken: '#c2527e', topla: '#a08a3c', basla: '#a5734f', olay: '#c8862e', sag: '#3f9fd8', sol: '#9a6fd6', yukari: '#3fae68', asagi: '#ef8a3c', lazer: '#7d4fc4' };
+  const RENK = { hareket: '#4a9e84', donus: '#4c78a8', tekrar: '#9a55ad', kosul: '#b5653f', sensor: '#a08a3c', ciz: '#4a9e84', fonksiyon: '#7d4fc4', degisken: '#c2527e', topla: '#a08a3c', basla: '#a5734f', olay: '#c8862e', sag: '#3f9fd8', sol: '#9a6fd6', yukari: '#3fae68', asagi: '#ef8a3c', lazer: '#7d4fc4', al: '#e8a020' };
   // Okul öncesi ve 1. sınıf: anlatım cümleleri sesli okunur
   const kucukMu = (ders) => ((Kodro.sinifi && Kodro.sinifi(ders)) || {}).grade <= 1;
   const oku = (ders, metin) => { if (kucukMu(ders) && Kodro.sesliOku) Kodro.sesliOku(metin); };
@@ -57,14 +57,21 @@ window.Kodro = window.Kodro || {};
     const cizerMi = sahne.tema === 'metal' || sahne.tema === 'kagit';
     const metrik = { cellPx: HUCRE, offsetX: 0, offsetY: 0 };
 
+    alan.classList.toggle('su-zemin', sahne.tema === 'gol');
+    alan.classList.toggle('uzay-zemin', sahne.tema === 'uzayyolu');
     if (karoMu(sahne.tema)) {
       for (let y = 0; y < BOY; y++) for (let x = 0; x < EN; x++) {
         const dolu = [...(sahne.duvar || []), ...(sahne.nesne || []).map((n) => [n.x, n.y])].some((d) => d[0] === x && d[1] === y);
-        ekle('hucre', `left:${x * HUCRE + 1}px;top:${y * HUCRE + 1}px`).style.backgroundImage = Kodro.Karo.zemin(sahne.tema, x, y, !dolu);
+        const has = (l) => (l || []).some((d) => d[0] === x && d[1] === y);
+        // Göl sahnesi: listelenen karolar dışı su, "kirik" listesi kırık karo
+        const yz = Kodro.Karo.yuzen(sahne.tema);
+        const resim = yz && has(sahne.kirik) ? Kodro.Karo.kirik(x, y, sahne.tema) : yz && !has(sahne.karolar) ? (sahne.tema === 'gol' ? Kodro.Karo.su(x, y) : Kodro.Karo.bosluk(x, y)) : Kodro.Karo.zemin(sahne.tema, x, y, !dolu);
+        ekle('hucre', `left:${x * HUCRE + 1}px;top:${y * HUCRE + 1}px`).style.backgroundImage = resim;
       }
-      alan.style.background = Kodro.Karo.ara(sahne.tema);
+      if (Kodro.Karo.yuzen(sahne.tema)) alan.style.background = ''; else alan.style.background = Kodro.Karo.ara(sahne.tema);
       (sahne.duvar || []).forEach(([x, y]) => { ekle('nesne', `left:${x * HUCRE}px;top:${y * HUCRE}px`).style.backgroundImage = Kodro.Karo.engel(sahne.tema, x, y, false).resim; });
       (sahne.nesne || []).forEach((n) => {
+        if (n.yigin) { const el = ekle('nesne yigin-kutu', `left:${n.x * HUCRE}px;top:${n.y * HUCRE}px`); Kodro.Karo.yiginCiz(el, n.ad, n.sayi); nesneler[`${n.x},${n.y}`] = { ...n, el }; return; }
         nesneler[`${n.x},${n.y}`] = { ...n, el: ekle('nesne', `left:${n.x * HUCRE}px;top:${n.y * HUCRE}px;background-image:url(./assets/items/${n.ad}.svg)`, n.sayi ? `<b>${n.sayi}</b>` : '') };
       });
     } else if (cizerMi) {
@@ -115,6 +122,7 @@ window.Kodro = window.Kodro || {};
         kukla.render(st, metrik, { moveMs: ms });
         Kodro.Sound.step(sahne.kim, ms);
         await bekle(ms + 130);
+        Object.values(nesneler).forEach((q) => q.yigin && q.el.classList.toggle('ustunde', q.x === st.x && q.y === st.y));
         const n = nesneler[`${st.x},${st.y}`];
         if (n && !n.sayi && !n.alindi) { n.alindi = true; n.el.classList.add('gitti'); kukla.collect(); Kodro.Sound.collect(); await bekle(420); }
         return true;
@@ -126,7 +134,7 @@ window.Kodro = window.Kodro || {};
       async topla() {
         canli();
         const n = nesneler[`${st.x},${st.y}`];
-        n.sayi--; n.el.querySelector('b').textContent = n.sayi; kukla.collect(); Kodro.Sound.collect();
+        n.sayi--; if (n.yigin) Kodro.Karo.yiginAl(n.el, alan); else n.el.querySelector('b').textContent = n.sayi; kukla.collect(); Kodro.Sound.collect();
         if (!n.sayi) n.el.classList.add('gitti');
         await bekle(650);
       },

@@ -18,6 +18,36 @@ const simge = (ic) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http
 const okSimgesi = (aci) => simge(`<path transform="rotate(${aci} 30 30)" d="M7 23H30V10L53 30 30 50V37H7Z" fill="#fff" stroke="#16223f" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>`);
 // Küçükler için tekrar simgesi: birbirini kovalayan iki ok (dönen çember)
 const tekrarSimgesi = simge('<g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M14 27A17 17 0 0 1 44 20"/><path d="M46 33A17 17 0 0 1 16 40"/></g><path d="M38 9L50 21 35 25Z" fill="#fff"/><path d="M22 51L10 39 25 35Z" fill="#fff"/>');
+// Küçükler için "topla" sepeti: KODRO'nun yüzünü taşıyan toplama kapsülü
+// (vizör, mavi gözler, parlayan ağız şeridi). tur verilirse sağ üstte o
+// nesnenin resmi rozet olarak durur: hangi sepetin neyi topladığı görünür.
+const sepetCiz = (tur) => {
+  const K = '#16223f';
+  const govde = `<ellipse cx="32" cy="60" rx="21" ry="3.2" fill="#000" opacity=".22"/>`
+    + `<path d="M9 27H55L50.5 52Q49.5 58 43.5 58H20.5Q14.5 58 13.5 52Z" fill="url(#sg)" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"/>`
+    + `<path d="M13 31H51L49.6 38H14.4Z" fill="#ffffff" opacity=".55"/>`
+    + `<path d="M8 31Q1.5 33.5 4 40.5Q5.5 44 10.5 44" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`
+    + `<path d="M56 31Q62.5 33.5 60 40.5Q58.5 44 53.5 44" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`
+    + `<rect x="21" y="39" width="22" height="11" rx="5.5" fill="${K}"/>`
+    + `<ellipse cx="27.5" cy="44.5" rx="2.6" ry="3" fill="#5fe3ff"/><ellipse cx="36.5" cy="44.5" rx="2.6" ry="3" fill="#5fe3ff"/>`
+    + `<circle cx="28.3" cy="43.4" r=".9" fill="#fff"/><circle cx="37.3" cy="43.4" r=".9" fill="#fff"/>`
+    + `<rect x="6" y="20" width="52" height="10" rx="5" fill="#f4f8fe" stroke="${K}" stroke-width="2.6"/>`
+    + `<rect x="11" y="23.2" width="42" height="3.6" rx="1.8" fill="#35c8ff"/><rect x="11" y="23.2" width="16" height="3.6" rx="1.8" fill="#bff3ff"/>`
+    + `<circle cx="50" cy="53" r="1.7" fill="#ff9a3c"/>`;
+  const rozet = tur && Kodro.nesneSvg && Kodro.nesneSvg[tur]
+    ? `<circle cx="64" cy="17" r="15.5" fill="#fff" stroke="${K}" stroke-width="2.4"/>`
+      + Kodro.nesneSvg[tur].replace('<svg ', '<svg x="52" y="5" width="24" height="24" ')
+    : `<path d="M32 3L34.6 9.4 41 12 34.6 14.6 32 21 29.4 14.6 23 12 29.4 9.4Z" fill="#fff" stroke="${K}" stroke-opacity=".4" stroke-width="1.4"/>`;
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tur ? 80 : 64} 64" width="${tur ? 160 : 128}" height="128"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d8ee"/></linearGradient></defs>${govde}${rozet}</svg>`)}`;
+};
+const toplaSimgesi = sepetCiz();
+Kodro.toplaSimgesi = toplaSimgesi;
+Kodro.sepetSimgesi = (tur) => sepetCiz(tur);
+// Ünite 8: her nesnenin kendi sepeti (blok adı: topla_<nesne>)
+const SEPET_TURLERI = ['kristal', 'gem_ruby', 'gem_sapphire', 'gem_peridot', 'gem_diamond', 'cip'];
+Kodro.sepetTurleri = SEPET_TURLERI;
+const NESNE_ADI = { kristal: 'kristal', gem_ruby: 'kırmızı taş', gem_sapphire: 'mavi taş', gem_peridot: 'yeşil taş', gem_diamond: 'elmas', cip: 'çip' };
+Kodro.nesneAdi = NESNE_ADI;
 const baslaSimgesi = simge('<path d="M18 10L48 30 18 50Z" fill="#fff" stroke="#16223f" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>');
 
 function registerCustomBlocks() {
@@ -32,6 +62,33 @@ function registerCustomBlocks() {
         this.setNextStatement(true, null);
         this.setColour(renk);
         this.setTooltip(yazi);
+      },
+    };
+  });
+
+  // Okul öncesi "topla": karakterin durduğu karodaki nesnelerden BİRİNİ alır
+  Blockly.Blocks['topla_ok'] = {
+    init: function () {
+      const g = this.appendDummyInput(), b = ikonlu ? 40 : 22;
+      g.appendField(new Blockly.FieldImage(toplaSimgesi, b, b, 'topla'));
+      if (ikonlu) g.appendField(new Blockly.FieldLabel('\u00a0\u00a0\u00a0')); else g.appendField('topla');
+      this.setPreviousStatement(true, null);
+      this.setNextStatement(true, null);
+      this.setColour('#e8a020');
+      this.setTooltip('Üstünde durduğun karodaki nesnelerden birini toplar');
+    },
+  };
+
+  SEPET_TURLERI.forEach((tur) => {
+    Blockly.Blocks[`topla_${tur}`] = {
+      init: function () {
+        const g = this.appendDummyInput(), b = ikonlu ? 48 : 24;
+        g.appendField(new Blockly.FieldImage(sepetCiz(tur), b * 1.25, b, `${NESNE_ADI[tur]} topla`));
+        if (ikonlu) g.appendField(new Blockly.FieldLabel('\u00a0')); else g.appendField(`${NESNE_ADI[tur]} topla`);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour('#e8a020');
+        this.setTooltip(`Üstünde durduğun karodan bir ${NESNE_ADI[tur]} toplar`);
       },
     };
   });
@@ -679,6 +736,16 @@ function registerCustomBlocks() {
     : "program.push({type:'sola_don'});\n";
   gen.forBlock['kodro_basla'] = (block) => gen.statementToCode(block, 'DO');
   gen.forBlock['orbi_basla'] = (block) => gen.statementToCode(block, 'DO');
+  gen.forBlock['topla_ok'] = () => Kodro._interpretedMode
+    ? "yield {result: engine.collect(1), cmd: {type:'topla'}};\n"
+    : "program.push({type:'topla'});\n";
+  Blockly.Python.forBlock['topla_ok'] = () => 'collect()\n';
+  SEPET_TURLERI.forEach((tur) => {
+    gen.forBlock[`topla_${tur}`] = () => Kodro._interpretedMode
+      ? `yield {result: engine.collect(1, '${tur}'), cmd: {type:'topla', tur:'${tur}'}};\n`
+      : `program.push({type:'topla', tur:'${tur}'});\n`;
+    Blockly.Python.forBlock[`topla_${tur}`] = () => `collect('${tur}')\n`;
+  });
   gen.forBlock['tekrar_ok'] = (block) => `for (let i = 0; i < ${Number(block.getFieldValue('N')) || 0}; i++) {\n${gen.statementToCode(block, 'DO')}}\n`;
   gen.forBlock['tekrarla'] = (block) => {
     const times = gen.valueToCode(block, 'TIMES', gen.ORDER_NONE) || '0';

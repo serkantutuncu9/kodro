@@ -12,7 +12,7 @@ const cubuk = (n, toplam) => `<div class="cubuk" role="img" aria-label="${toplam
 const KRISTAL = 'items/kristal.svg';
 const SAHNE = {
   oo1: { resim: ['kedi', 'tavsan'] }, oo2: { resim: ['robot', 'penguen'] },
-  oo3: { d: 'nebula', k: 'orbi/guiding', n: KRISTAL }, oo4: { d: 'sonbahar', k: 'kodro/yuruyor', n: KRISTAL },
+  oo3: { d: 'nebula', k: 'orbi/guiding', n: KRISTAL }, oo4: { d: 'sonbahar', k: 'kodro/yuruyor', n: KRISTAL }, oo5: { d: 'reaktor', k: 'orbi/guiding', n: KRISTAL }, oo6: { d: 'gol', k: 'kodro/yuruyor', n: KRISTAL }, oo7: { d: 'guverte', k: 'orbi/guiding', n: KRISTAL }, oo8: { d: 'uzayyolu', k: 'kodro/yuruyor', n: KRISTAL },
   b1: { d: 'cayir', k: 'kodro/yuruyor', n: KRISTAL }, b2: { d: 'laboratuvar', k: 'kodro/idle_front', n: KRISTAL }, b3: { d: 'uzay', k: 'orbi/guiding', n: KRISTAL },
   ders1: { d: 'cayir', k: 'kodro/yuruyor', n: KRISTAL }, ders2: { d: 'uzay', k: 'orbi/guiding', n: 'items/gem_sapphire.svg' },
   ders3: { cizgi: '30,82 30,36 72,36 72,66 116,66 116,24', k: 'orbi/idle_front' }, ders4: { d: 'guverte', k: 'kodro/yuruyor', n: 'items/cip.svg' },

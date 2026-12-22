@@ -117,7 +117,7 @@ const TOOLBOX_CATEGORIES = [
   { name: 'Hareket', colour: '160', types: ['ileri_git', 'geri_git', 'ileri_ciz', 'ileri_atla'] },
   { name: 'Dönüş', colour: '210', types: ['saga_don', 'sola_don', 'saga_don_derece', 'sola_don_derece'] },
   { name: 'Tekrar', colour: '290', types: ['tekrar_ok', 'tekrarla', 'surekli_tekrarla', 'olana_kadar_tekrarla', 'iken_tekrarla'] },
-  { name: 'Sensörler', colour: '45', types: ['mesafe', 'hedefe_mesafe', 'nesne_sayisi', 'sensor_duvar', 'sensor_sag_duvar', 'sensor_sol_duvar', 'sensor_cukur', 'sensor_hedef', 'nesne_topla'] },
+  { name: 'Sensörler', colour: '45', types: ['mesafe', 'hedefe_mesafe', 'nesne_sayisi', 'sensor_duvar', 'sensor_sag_duvar', 'sensor_sol_duvar', 'sensor_cukur', 'sensor_hedef', 'nesne_topla', 'topla_ok'] },
   // "Karşılaştırma" ayrı bir kategori DEĞİL artık — sayi_karsilastir ve
   // sayi_degeri, math_arithmetic/math_number ile birlikte tek bir
   // "Matematik" kategorisinde toplandı (hepsi zaten "sayılarla ilgili
@@ -214,7 +214,9 @@ function buildToolboxXml(allowedBlocks) {
   const sadeFonk = allowedBlocks.includes('fonksiyonlar_sade');
   const wantsProcedures = allowedBlocks.includes('fonksiyonlar') || sadeFonk;
 
-  if (allowedBlocks.length <= TOOLBOX_CATEGORY_THRESHOLD && !wantsVariables && !wantsProcedures) {
+  // Okul öncesi / 1. sınıf: hep düz liste (kategori yazısını okuyamazlar)
+  const minikMi = Kodro.minikBlok && allowedBlocks.every((b) => Object.values(Kodro.minikBlok).includes(b));
+  if ((minikMi || allowedBlocks.length <= TOOLBOX_CATEGORY_THRESHOLD) && !wantsVariables && !wantsProcedures) {
     const blocks = allowedBlocks.map(blockXml).join('');
     return `<xml xmlns="https://developers.google.com/blockly/xml">${blocks}</xml>`;
   }

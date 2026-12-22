@@ -94,9 +94,8 @@ try {
 
 // Kahraman bölümündeki sayılar, hazır sınıflardan hesaplanır
 const hazir = Kodro.grades.filter((g) => g.ready);
-const uniteSay = hazir.reduce((t, g) => t + g.lessonIds.length, 0);
-const bolumSay = hazir.reduce((t, g) => t + g.lessonIds.reduce((u, id) => u + Kodro.lessons[id].order.length, 0), 0);
-document.getElementById('hp-sayilar').innerHTML = [[hazir.length, 'sınıf seviyesi'], [uniteSay, 'ünite'], [bolumSay, 'bölüm'], [18, 'fare ve klavye oyunu']].map(([n, a]) => `<span><b>${n}</b>${a}</span>`).join('');
+// Sayılar sürekli değiştiği için rakam yerine kapsayıcı başlıklar
+document.getElementById('hp-sayilar').innerHTML = [['🎒', 'Her yaşa kendi yolu'], ['🧩', 'Adım adım üniteler'], ['🔊', 'Sesli yönergeler'], ['🖱️', 'Fare ve Klavye Okulu'], ['🏅', 'Öğrenciye sertifika']].map(([i, a]) => `<span><b>${i}</b>${a}</span>`).join('');
 
 // Ders kartlarındaki sahneler oyunla aynı karoları kullanıyor (js/game/tiles.js).
 const karoUrl = (css) => css.slice(5, -2); // url("…") → …

@@ -59,6 +59,13 @@
     reaktor: { ad: 'Reaktör', a: ['#6a7090', '#525777'], b: ['#5e6484', '#484d6c'], dip: '#262a42', ara: '#181b2d',
       sus: [vida('#9aa1c2') + l('M16 47H84', '#f08a24', 5) + l('M16 45.5H84', '#ffd27a', 1.6), vida('#9aa1c2') + serit(20, 66, 60), `<circle cx="50" cy="47" r="22" fill="#3c415e"/><circle cx="50" cy="47" r="14" fill="#f08a24" opacity=".85"/><circle cx="50" cy="47" r="7" fill="#ffe08a"/>`, vida('#9aa1c2') + [30, 42, 54, 66].map((x) => `<rect x="${x}" y="26" width="6" height="42" rx="3" fill="#373b57"/>`).join(''), l('M50 8V40L28 60V84M50 40L74 60V84', '#7b82a8', 4) + c(50, 40, 5, '#f08a24')],
       engel: ['varil', 'cekirdek', 'kutu', 'dolap', 'sunucu'], blok: 'panel2', tas: ['#a8afce', '#646b8f', '#343854'] },
+    // Uzay yolu: boşlukta yüzen yol panelleri (okul öncesi Ünite 8)
+    uzayyolu: { ad: 'Uzay Yolu', a: ['#a9b9d9', '#7f93bd'], b: ['#9fb0d2', '#7689b3'], dip: '#2c3a66', ara: '#0b1033',
+      sus: ['', '', '', ''], engel: ['goktasi', 'uydu'], blok: ['goktasi', 'goktasi2'], tas: ['#8c93ad', '#555c78', '#2b304a'] },
+    // Göl: sağlam karolar buz-taşı, arası ve boş hücreler su (okul öncesi Ünite 6)
+    gol: { ad: 'Göl', a: ['#f4fafe', '#d9eaf6'], b: ['#eaf4fb', '#cfe3f1'], dip: '#86abc8', ara: '#2f8fd0',
+      sus: ['', '', '', ''],
+      engel: ['buz', 'kaya'], blok: 'buzduvar', tas: ['#f4f9ff', '#a9c0dc', '#6280a6'] },
   };
 
   // ---------------------------------------------------------------- engeller
@@ -133,10 +140,121 @@
   const karma = (x, y, t = 0) => (kar1(kar1(kar1(x + 11) + y * 7919 + 3) + t * 104729) >>> 0) / 4294967296;
 
   function zeminSvg(dunya, sus, tek) {
+    if (dunya === 'gol') return buzSvg(sus, tek);
+    if (dunya === 'uzayyolu') return panelSvg(sus, tek);
     const d = DUNYA[dunya];
     const [a, b] = tek ? d.b : d.a;
     return svg(`<rect width="100" height="100" rx="9" fill="${d.dip}"/><rect width="100" height="93" rx="9" fill="url(#g)"/><path d="M7 3.500H93" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".4"/>${sus >= 0 ? d.sus[sus] : ''}`, lg('g', a, b));
   }
+
+  // ---------------------------------------------------------------- göl: buz karo, kırık buz, su süsleri
+  // Buz karosu: yan yüzü görünen kalın bir buz levhası. Üst yüzde derinlik
+  // lekeleri, içte donmuş kabarcıklar, kenarda kırağı ve parlak çizgiler.
+  const BUZ_IC = [
+    [[30, 34, 2.4], [36, 42, 1.5], [70, 62, 2], [64, 70, 1.3]],
+    [[66, 28, 2.2], [24, 66, 1.8], [30, 72, 1.2]],
+    [[50, 46, 2.6], [56, 54, 1.4], [26, 28, 1.4]],
+    [[72, 36, 1.8], [28, 58, 2.4], [34, 50, 1.3], [76, 70, 1.4]],
+  ];
+  const kabarcik = (l2) => l2.map(([x, y, r]) => c(x, y, r, 'none', `stroke="#ffffff" stroke-width="1.2" opacity=".85"`) + c(x - r * 0.35, y - r * 0.35, r * 0.3, '#fff')).join('');
+  const kiragi = (x, y, r, a) => `<g transform="translate(${x} ${y}) rotate(${a})" opacity=".75">${l(`M0 0L${r} 0M${r * 0.4} 0L${r * 0.6} -${r * 0.25}M${r * 0.4} 0L${r * 0.6} ${r * 0.25}M${r * 0.7} 0L${r * 0.85} -${r * 0.18}M${r * 0.7} 0L${r * 0.85} ${r * 0.18}`, '#ffffff', 1.4)}</g>`;
+  const buzYuz = (tek) => tek ? ['#f2faff', '#d3ebfa', '#b6dbf3'] : ['#f8fdff', '#dcf0fc', '#bfe0f5'];
+  const buzSvg = (sus, tek) => { const [a, b, d2] = buzYuz(tek), v = sus < 0 ? (tek ? 2 : 0) : sus % 4;
+    return svg(
+      `<rect x="1" y="4" width="98" height="95" rx="11" fill="url(#y)"/>`
+      + `<rect x="1" y="1" width="98" height="88" rx="11" fill="url(#g)"/>`
+      + p(['M12 22Q30 12 48 20T84 18Q90 40 80 58Q60 70 40 62T14 70Q6 46 12 22Z', 'M20 60Q36 50 58 58T86 52Q88 74 70 80Q44 86 22 80Z', 'M30 16Q52 8 76 20Q84 44 66 52Q44 58 30 44Q20 30 30 16Z', 'M14 30Q32 24 44 36T70 34Q82 50 74 72Q48 82 24 72Q10 56 14 30Z'][v], d2, 'opacity=".45"')
+      + kabarcik(BUZ_IC[v])
+      + `<rect x="5" y="4.5" width="90" height="80" rx="8" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".8"/>`
+      + l('M14 12Q30 8 46 10', '#ffffff', 4, 'opacity=".95"') + l('M12 22L28 10', '#ffffff', 2.4, 'opacity=".7"')
+      + l('M60 78L84 64', '#ffffff', 2.6, 'opacity=".55"')
+      + [kiragi(88, 14, 9, 135), kiragi(10, 80, 9, -45), kiragi(90, 78, 8, -135), kiragi(12, 12, 8, 45)][v]
+      + `<rect x="1" y="1" width="98" height="98" rx="11" fill="none" stroke="#5f93bd" stroke-width="2" opacity=".55"/>`,
+      lg('g', a, b, '0 0 1 1') + lg('y', '#9cc8e6', '#4f86b5')); };
+  // Kırık buz: levha dört parçaya bölünmüş, parçalar birbirinden kaymış;
+  // aralardan koyu su görünüyor, bir köşe kopup suya düşmüş.
+  const kirikSvg = (tek) => { const [a, b] = buzYuz(tek);
+    const parca = (d, f, dx, dy, o = 1) => `<g transform="translate(${dx} ${dy})"><path d="${d}" fill="${f}" opacity="${o}" stroke="#7fb2d6" stroke-width="1.6" stroke-linejoin="round"/></g>`;
+    return svg(
+      `<rect width="100" height="100" rx="11" fill="url(#s)"/>`
+      + l('M10 70Q18 66 26 70', '#ffffff', 2, 'opacity=".4"') + l('M74 88Q82 84 90 88', '#ffffff', 2, 'opacity=".4"')
+      // gölgeler (parçaların altındaki kalınlık)
+      + parca('M4 6H46L42 30L52 44L34 58L6 52Z', '#4f86b5', -1, 4) + parca('M52 4H94V40L74 50L52 44L42 30Z', '#4f86b5', 2, 4)
+      + parca('M6 58L34 62L50 50L56 74L44 94H10Q4 94 4 86Z', '#4f86b5', -2, 5) + parca('M60 52L78 56L94 48V64L72 80L60 74Z', '#4f86b5', 2, 5)
+      // üst yüzler
+      + parca('M4 6H46L42 30L52 44L34 58L6 52Z', 'url(#g)', -1, 0) + parca('M52 4H94V40L74 50L52 44L42 30Z', 'url(#g)', 2, 0)
+      + parca('M6 58L34 62L50 50L56 74L44 94H10Q4 94 4 86Z', 'url(#g)', -2, 1) + parca('M60 52L78 56L94 48V64L72 80L60 74Z', 'url(#g)', 2, 1)
+      // kopan küçük parça suda
+      + `<g transform="translate(74 84) rotate(-14)"><path d="M-8 -3L4 -6L9 2L-2 6Z" fill="#4f86b5"/><path d="M-8 -5L4 -8L9 0L-2 4Z" fill="#e8f6ff" stroke="#7fb2d6" stroke-width="1.2"/></g>`
+      // çatlak kenarı parıltısı ve ince saç çatlakları
+      + l('M10 14L24 24L20 40M60 14L72 24L86 20M14 72L26 80M66 60L80 58', '#5b98c6', 1.6, 'opacity=".85"')
+      + l('M12 12L22 10M58 10L72 8', '#ffffff', 3, 'opacity=".9"')
+      + c(24, 36, 2, 'none', 'stroke="#fff" stroke-width="1.2"') + c(70, 28, 1.6, 'none', 'stroke="#fff" stroke-width="1.2"')
+      // ünlem gibi uyarı çentiği yok: çocuk parçalanmış görüntüden anlar
+      , lg('g', a, b, '0 0 1 1') + lg('s', '#1f6fb0', '#164f86')); };
+  // Su hücresi süsleri (arka planı yok: altındaki hareketli su görünür)
+  const nilufer = (x, y, k, a, cicekli) => `<g transform="translate(${x} ${y}) scale(${k}) rotate(${a})">`
+    + `<circle cx="1.5" cy="3" r="15.5" fill="#0b3d6b" opacity=".22"/>`
+    + `<path d="M0 0L14 -5A15 15 0 1 0 14 5Z" fill="url(#n)" stroke="#2c7a3a" stroke-width="1.6" stroke-linejoin="round"/>`
+    + l('M0 0L-11 -8M0 0L-14 2M0 0L-8 11M0 0L4 12M0 0L5 -12', '#3f9a4a', 1.2, 'opacity=".8"')
+    + l('M-9 -9Q-2 -14 6 -12', '#c8f3a8', 1.8, 'opacity=".8"')
+    + (cicekli ? `<g transform="translate(-3 -1) rotate(${-a})">${[0, 60, 120, 180, 240, 300].map((r) => `<path d="M0 0Q-3 -6 0 -10Q3 -6 0 0Z" fill="#ffc2dc" stroke="#e57aa8" stroke-width=".8" transform="rotate(${r})"/>`).join('')}${[30, 150, 270].map((r) => `<path d="M0 0Q-2 -4 0 -7Q2 -4 0 0Z" fill="#fff0f6" transform="rotate(${r})"/>`).join('')}<circle r="2.2" fill="#ffd44a"/></g>` : '')
+    + `</g>`;
+  const SU = [
+    () => '',
+    () => nilufer(48, 54, 1.9, 30, false),
+    () => nilufer(52, 50, 1.9, 200, true),
+    () => `<g transform="translate(52 52) rotate(18)"><ellipse cx="1" cy="5" rx="17" ry="9" fill="#0b3d6b" opacity=".25"/><path d="M-16 -2L-6 -9L12 -7L18 1L8 8L-10 7Z" fill="#9fcbe8"/><path d="M-16 -5L-6 -12L12 -10L18 -2L8 5L-10 4Z" fill="#ecf8ff" stroke="#7fb2d6" stroke-width="1.4" stroke-linejoin="round"/>${l('M-8 -8L6 -9', '#fff', 2.2)}</g>`,
+    () => nilufer(34, 40, 1.2, 120, false) + nilufer(66, 66, 1.4, 300, true),
+  ];
+  const suSvg = (v) => svg(SU[v](), `<linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fdc6a"/><stop offset="1" stop-color="#3fa24c"/></linearGradient>`);
+
+  // ---------------------------------------------------------------- uzay yolu
+  // Yol paneli: kalın metal levha, iki yanında parlayan mavi şerit ışıklar,
+  // köşelerde perçin; dört farklı orta desen (ok çizgisi değil: yön vermesin).
+  const PANEL_DESEN = [
+    () => [30, 50, 70].map((x) => `<rect x="${x - 7}" y="38" width="14" height="14" rx="3" fill="#6b7fa8" opacity=".55"/>`).join(''),
+    () => [34, 41, 48, 55].map((y) => `<rect x="26" y="${y}" width="48" height="3.4" rx="1.7" fill="#5d7099" opacity=".75"/>`).join(''),
+    () => p('M50 28L64 36V52L50 60L36 52V36Z', 'none', 'stroke="#647aa5" stroke-width="3" opacity=".8"') + c(50, 44, 5, '#5ff0ff', 'opacity=".55"'),
+    () => `<rect x="24" y="30" width="52" height="28" rx="6" fill="#7085ae" opacity=".45"/>` + l('M30 44H70', '#9fb2d6', 2.4, 'opacity=".8"'),
+  ];
+  const panelSvg = (sus, tek) => { const v = sus < 0 ? (tek ? 1 : 0) : sus % 4, [a, b] = tek ? DUNYA.uzayyolu.b : DUNYA.uzayyolu.a;
+    return svg(
+      `<rect x="1" y="5" width="98" height="94" rx="12" fill="url(#y)"/>`
+      + `<rect x="1" y="1" width="98" height="88" rx="12" fill="url(#g)"/>`
+      + `<rect x="5" y="5" width="90" height="80" rx="9" fill="none" stroke="#d9e4f7" stroke-width="2" opacity=".7"/>`
+      + PANEL_DESEN[v]()
+      + `<rect x="9" y="12" width="5" height="66" rx="2.5" fill="#5ff0ff"/><rect x="86" y="12" width="5" height="66" rx="2.5" fill="#5ff0ff"/>`
+      + `<rect x="7" y="10" width="9" height="70" rx="4.5" fill="#5ff0ff" opacity=".22"/><rect x="84" y="10" width="9" height="70" rx="4.5" fill="#5ff0ff" opacity=".22"/>`
+      + [[22, 12], [78, 12], [22, 78], [78, 78]].map(([x, y]) => c(x, y, 2.6, '#e8eef9') + c(x + 0.6, y + 0.8, 1.2, '#4d5f88')).join('')
+      + l('M22 7H60', '#ffffff', 2.4, 'opacity=".55"')
+      + `<rect x="1" y="1" width="98" height="98" rx="12" fill="none" stroke="#16223f" stroke-width="2.4" opacity=".7"/>`,
+      lg('g', a, b, '0 0 1 1') + lg('y', '#3a4a7a', '#1c2648')); };
+  // Kırık panel: levha ikiye ayrılmış, parçalar eğilmiş; aradaki yarıktan
+  // yıldızlar görünüyor, kopuk kablolar sarkıyor, kıvılcımlar ve uyarı şeridi.
+  const kirikPanelSvg = (tek) => { const [a, b] = tek ? DUNYA.uzayyolu.b : DUNYA.uzayyolu.a;
+    const yildizlar = [[46, 22], [54, 46], [44, 66], [58, 80], [50, 34]].map(([x, y], i) => c(x, y, i % 2 ? 1.2 : 1.8, '#fff', 'opacity=".9"')).join('');
+    return svg(
+      `<rect width="100" height="100" rx="12" fill="url(#s)"/>` + yildizlar
+      // sol parça (gölge + yüz)
+      + `<g transform="rotate(-4 20 50)">${p('M2 6H44L38 26L46 40L34 58L42 74L36 96H8Q2 96 2 88Z', '#1c2648', 'transform="translate(0 4)"')}${p('M2 2H44L38 22L46 36L34 54L42 70L36 92H8Q2 92 2 84Z', 'url(#g)', 'stroke="#16223f" stroke-width="2.2" stroke-linejoin="round"')}<rect x="8" y="10" width="5" height="70" rx="2.5" fill="#5ff0ff" opacity=".35"/></g>`
+      // sağ parça
+      + `<g transform="rotate(5 80 50)">${p('M58 8H98V90Q98 98 90 98H60L66 80L56 62L66 46L56 30Z', '#1c2648', 'transform="translate(0 4)"')}${p('M58 4H98V86Q98 94 90 94H60L66 76L56 58L66 42L56 26Z', 'url(#g)', 'stroke="#16223f" stroke-width="2.2" stroke-linejoin="round"')}`
+      + `<g clip-path="url(#k)"><rect x="56" y="4" width="42" height="12" fill="#ffc83d"/>${[0, 1, 2, 3, 4].map((i) => `<path d="M${62 + i * 10} 4h6l-10 12h-6Z" fill="#16223f"/>`).join('')}</g></g>`
+      // kopuk kablolar ve kıvılcımlar
+      + l('M40 40Q50 50 46 62', '#ff6a3d', 3) + l('M44 44Q56 52 52 66', '#ffc83d', 2.6) + c(46, 62, 2.6, '#ff6a3d') + c(52, 66, 2.4, '#ffc83d')
+      + `<g transform="translate(48 66)">${yildiz(0, 0, 7, '#fff3b0')}${yildiz(0, 0, 3.4, '#fff')}</g>`
+      + `<g transform="translate(40 40)">${yildiz(0, 0, 4.4, '#ffd96a')}</g>`,
+      lg('g', a, b, '0 0 1 1') + `<radialGradient id="s" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#2a1f5e"/><stop offset="1" stop-color="#080b24"/></radialGradient><clipPath id="k"><path d="M58 4H98V16H58Z"/></clipPath>`); };
+  // Boşluk süsleri (arka planı yok: altındaki kayan yıldız alanı görünür)
+  const BOSLUK = [
+    () => '',
+    () => `<g transform="translate(50 50) rotate(-18)"><ellipse rx="26" ry="7" fill="none" stroke="#ffd9a8" stroke-width="4" opacity=".75"/><circle r="15" fill="url(#p1)"/><path d="M-26 0A26 7 0 0 0 26 0" fill="none" stroke="#ffe3b8" stroke-width="4"/></g>`,
+    () => `<g transform="translate(52 50) rotate(30)">${p('M-14 -4Q-12 -14 0 -13Q13 -12 14 -2Q15 10 2 12Q-12 13 -14 -4Z', '#7a6f8f', 'stroke="#3d3552" stroke-width="2"')}${c(-4, -3, 3.4, '#5b5170')}${c(6, 4, 2.4, '#5b5170')}</g>`,
+    () => `<g transform="translate(50 50) rotate(-30)"><rect x="-6" y="-6" width="12" height="12" rx="2" fill="#e8eef9" stroke="#16223f" stroke-width="1.6"/><rect x="-24" y="-5" width="15" height="10" fill="#3f7fd8" stroke="#16223f" stroke-width="1.4"/><rect x="9" y="-5" width="15" height="10" fill="#3f7fd8" stroke="#16223f" stroke-width="1.4"/>${c(0, -10, 2, '#ff6a3d')}</g>`,
+    () => `<g transform="translate(46 46) rotate(35)"><path d="M0 -2L-34 -1L-34 1L0 2Z" fill="#bfe6ff" opacity=".5"/>${c(0, 0, 4.4, '#fff')}${c(0, 0, 8, '#9fdcff', 'opacity=".35"')}</g>`,
+  ];
+  const boslukSvg = (v) => svg(BOSLUK[v](), `<radialGradient id="p1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb3c8"/><stop offset="1" stop-color="#c2447a"/></radialGradient>`);
 
   const Karo = {
     dunyalar: DUNYA,
@@ -151,7 +269,7 @@
     // bos: üstünde nesne/engel/hedef yok mu? Süs sadece boş karolara, üçte birine konur.
     zemin(dunya, x, y, bos) {
       const tek = (x + y) % 2;
-      const sus = bos && karma(x, y) < 0.36 ? Math.floor(karma(x, y, 7) * DUNYA[dunya].sus.length) : -1;
+      const sus = dunya === 'gol' || dunya === 'uzayyolu' ? Math.floor(karma(x, y, 7) * 4) : bos && karma(x, y) < 0.36 ? Math.floor(karma(x, y, 7) * DUNYA[dunya].sus.length) : -1;
       return uri(`z|${dunya}|${sus}|${tek}`, () => zeminSvg(dunya, sus, tek));
     },
     // yogun: labirent gibi çok engelli seviye — çoğu tek tip duvar bloğu olsun ki yol okunabilsin.
@@ -170,11 +288,49 @@
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 216"><rect width="216" height="216" fill="${DUNYA[dunya].ara}"/>${ic}</svg>`;
       });
     },
+    su: (x, y) => { const r = karma(x, y, 5), v = r < 0.6 ? 0 : r < 0.72 ? 1 : r < 0.84 ? 2 : r < 0.92 ? 3 : 4; return v ? uri(`s|${v}`, () => suSvg(v)) : 'none'; },
+    kirik: (x, y, dunya = 'gol') => { const t = (x + y) % 2; return dunya === 'uzayyolu' ? uri(`ku|${t}`, () => kirikPanelSvg(t)) : uri(`k|${t}`, () => kirikSvg(t)); },
+    bosluk: (x, y) => { const r = karma(x, y, 5), v = r < 0.8 ? 0 : r < 0.86 ? 1 : r < 0.92 ? 2 : r < 0.95 ? 3 : 4; return v ? uri(`b|${v}`, () => boslukSvg(v)) : 'none'; },
+    // Hücreleri boşlukta yüzen dünyalar (su/uzay arka planı ızgaranın kendisinde)
+    yuzen: (dunya) => dunya === 'gol' || dunya === 'uzayyolu',
     engelAd: (ad, dunya) => uri(`e|${ad}|${dunya}`, () => ENGEL[ad](DUNYA[dunya])),
     cukur(dunya) { const ad = CUKUR[dunya] ? dunya : ['uzay', 'nebula', 'ay'].includes(dunya) ? 'karadelik' : 'kapak'; return uri(`c|${ad}`, CUKUR[ad]); },
     // dosya üretimi için ham SVG
     ham: { zemin: zeminSvg, engel: (ad, dunya) => ENGEL[ad](DUNYA[dunya]), cukur: (ad) => CUKUR[ad]() },
     engelAdlari: Object.keys(ENGEL),
+  };
+  // Okul öncesi yığını: karodaki nesneleri tek tek çizer (sayı rakamı yok,
+  // çocuk sayarak kaç tane olduğunu görür). Toplandıkça sondan biri uçar.
+  const YIGIN = {
+    1: [[22, 18, 56]],
+    2: [[8, 26, 48], [44, 20, 48]],
+    3: [[4, 38, 44], [52, 38, 44], [28, 4, 44]],
+    4: [[4, 44, 42], [54, 44, 42], [4, 4, 42], [54, 4, 42]],
+    5: [[2, 50, 38], [60, 50, 38], [31, 27, 38], [2, 4, 38], [60, 4, 38]],
+  };
+  Karo.yiginCiz = (el, ad, n) => {
+    el.querySelectorAll('.yigin-tane').forEach((t) => t.remove());
+    (YIGIN[Math.min(5, n)] || []).forEach(([x, y, w], i) => {
+      const t = document.createElement('span');
+      t.className = 'yigin-tane';
+      t.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${w}%;background-image:url(./assets/items/${ad}.svg);animation-delay:${i * 0.18}s`;
+      el.appendChild(t);
+    });
+  };
+  // kap: karakterin de üstünde kalan katman; taş oradan uçar ki görünsün
+  Karo.yiginAl = (el, kap, gecikme = 0) => {
+    const l = el.querySelectorAll('.yigin-tane:not(.alindi)'), t = l[l.length - 1];
+    if (!t) return;
+    t.classList.add('alindi');
+    const r = t.getBoundingClientRect(), k = kap && kap.getBoundingClientRect();
+    if (k) {
+      const u = document.createElement('span');
+      u.className = 'yigin-ucan';
+      u.style.cssText = `left:${r.left - k.left}px;top:${r.top - k.top}px;width:${r.width}px;height:${r.height}px;background-image:${t.style.backgroundImage};animation-delay:${gecikme}ms`;
+      kap.appendChild(u);
+      setTimeout(() => u.remove(), 900 + gecikme);
+    }
+    setTimeout(() => t.remove(), gecikme);
   };
   root.Kodro = root.Kodro || {};
   root.Kodro.Karo = Karo;
