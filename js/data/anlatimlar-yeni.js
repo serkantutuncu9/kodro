@@ -344,6 +344,12 @@ window.Kodro = window.Kodro || {};
           async oyna(s) { for (const [id, n, y] of [['tus_sag', 0, 'right'], ['tus_sag', 0, 'right'], ['tus_asagi', 2, 'down']]) { await s.tus(Kodro.Olay.tusResmi(id)); s.yan([n, n + 1]); await s.git(y); s.yan([]); } s.poz('celebrate'); await s.bekle(1300); },
         },
         {
+          tema: 'nebula', kim: 'orbi', basla: { x: 1, y: 2, facing: 'right' }, nesne: [{ x: 3, y: 2, ad: 'gem_peridot', sayi: 1, yigin: true }],
+          soz: 'Bir olayın içine birden çok blok takabilirsin. ORBİ’ye bir kere tıkla: sağa, sağa gider, taşı toplar, zıplar!',
+          kod: [OLAY('tik_orbi', 'orbi', [OK.R, OK.R, TOPLA, ZIPLA])],
+          async oyna(s) { await s.tikla(); s.yan([0, 1]); await s.git('right'); s.yan([0, 2]); await s.git('right'); s.yan([0, 3]); await s.topla(); s.yan([0, 4]); await s.zipla(); s.yan([]); s.poz('celebrate'); await s.bekle(1300); },
+        },
+        {
           tema: 'ay', kim: 'orbi', basla: { x: 2, y: 1, facing: 'right' }, nesne: [{ x: 3, y: 1, ad: 'gem_ruby', sayi: 2, yigin: true }],
           soz: 'Önce blokları tak, sonra Çalıştır’a bas. Şimdi sıra sende: tuşlara bas ve oyna!',
           kod: [OLAY('tus_sag', 'orbi', [OK.R]), '-', OLAY('tus_bosluk', 'orbi', [TOPLA])],
@@ -365,11 +371,11 @@ window.Kodro = window.Kodro || {};
           },
         },
         {
-          tema: 'sonbahar', kim: 'orbi', basla: { x: 0, y: 2, facing: 'right' }, nesne: [{ x: 2, y: 1, ad: 'kristal' }, { x: 4, y: 1, ad: 'kristal' }, { x: 6, y: 1, ad: 'kristal' }], duvar: [[1, 1], [3, 1], [5, 1]],
-          soz: 'Aynı hareket yeniden geliyor: sağ, sağ, yukarı, aşağı. Tekrar eden parçayı bulunca dört blok yeter!',
-          kod: [basla, tekrarOk(3, [OK.R, OK.R, OK.U, OK.D])],
+          tema: 'sonbahar', kim: 'orbi', basla: { x: 0, y: 2, facing: 'right' }, nesne: [2, 4, 6].map((x) => ({ x, y: 1, ad: 'gem_ruby', sayi: 2, yigin: true })), duvar: [[1, 1], [3, 1], [5, 1]],
+          soz: 'Her dalda iki taş var. Aynı hareket yeniden geliyor: sağ, sağ, yukarı, topla, topla, aşağı. Bu parçayı üç kere tekrarla!',
+          kod: [basla, tekrarOk(3, [OK.R, OK.R, OK.U, TOPLA, TOPLA, OK.D])],
           async oyna(s) {
-            for (let i = 0; i < 3; i++) { s.yan(1); s.rozet(`${i + 1}. kere`); await s.bekle(220); for (const [k, y] of [[2, 'right'], [3, 'right'], [4, 'up'], [5, 'down']]) { s.yan(k); await s.git(y); } }
+            for (let i = 0; i < 3; i++) { s.yan(1); s.rozet(`${i + 1}. kere`); await s.bekle(220); for (const [k, y] of [[2, 'right'], [3, 'right'], [4, 'up'], [5, 'topla'], [6, 'topla'], [7, 'down']]) { s.yan(k); if (y === 'topla') await s.topla(); else await s.git(y); } }
             s.yan([]); s.rozet(''); s.poz('celebrate'); await s.bekle(1300);
           },
         },
