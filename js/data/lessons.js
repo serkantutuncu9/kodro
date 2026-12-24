@@ -173,7 +173,7 @@ Kodro.lessons = {
     id: 'b1',
     title: Kodro.b1Title,
     shortTitle: 'İlk Kodlar',
-    description: 'Yazılı yön bloklarıyla ilk programlarını yaz, kristalleri topla.',
+    description: 'Oklu yön bloklarıyla ilk programlarını yaz, kristalleri topla.',
     levels: Kodro.b1Levels,
     order: Kodro.b1Order,
     grade: 1,
