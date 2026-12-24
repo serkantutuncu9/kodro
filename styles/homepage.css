@@ -940,3 +940,14 @@ body {
 .hp-sertifika-yazi span { font-size: 14px; color: #dcd6ff; line-height: 1.5; }
 .hp-sertifika-kart .hp-git { color: #2a1d5c; }
 @media (max-width: 900px) { .hp-sertifika-kart { grid-column: auto; flex-direction: column !important; text-align: center; } }
+
+/* Etkinlikler bölümü */
+.hp-etiket.yesil { background: #d6f3d0; color: #1f6b3f; }
+.hp-etk-izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.hp-etk-kart { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 28px; text-align: center; text-decoration: none; color: var(--navy); border-radius: 28px; background: #bfe9b0; box-shadow: 0 8px 0 #7fbf6a; transition: transform .15s; }
+.hp-etk-kart.kutup { background: #bfe5ff; box-shadow: 0 8px 0 #7db9e6; }
+.hp-etk-kart:hover { transform: translateY(-4px); }
+.hp-etk-ayilar { display: flex; align-items: flex-end; } .hp-etk-ayilar svg { width: 100px; } .hp-etk-ayilar svg:nth-child(2) { width: 130px; margin: 0 -10px; z-index: 1; }
+.hp-etk-hepsi { display: block; width: max-content; margin: 28px auto 0; font-weight: 700; font-size: 17px; color: var(--navy); }
+@media (max-width: 1180px) { .hp-etk-izgara { margin: 0 32px; } }
+@media (max-width: 760px) { .hp-etk-izgara { grid-template-columns: 1fr; margin: 0 20px; } }

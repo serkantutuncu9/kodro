@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kodro — Etkinlikler</title>
+<link rel="stylesheet" href="./styles/homepage.css?v=20261224d" />
+<link rel="stylesheet" href="./styles/etkinlik.css?v=20261224d" />
+</head>
+<body class="ana etk-sayfa">
+
+  <header class="hp-header">
+    <a class="hp-logo" href="./index.html" aria-label="Ana sayfaya dön">
+      <img src="./assets/branding/kodro-logo.svg" alt="Kodro" class="hp-logo-icon" />
+    </a>
+    <nav class="hp-nav">
+      <a href="./index.html#siniflar">Sınıflar</a>
+      <a href="./index.html#okullar">Fare ve Klavye</a>
+      <a href="./etkinlikler.html" aria-current="page">Etkinlikler</a>
+    </nav>
+    <a class="sinif-ana" href="./index.html">Ana Sayfa</a>
+  </header>
+
+  <main class="etk-liste" id="etk-liste">
+    <div class="etk-bant">
+      <div>
+        <h1>Etkinlikler</h1>
+        <p>Çarkı çevir, resimli soruları cevapla, hayal kur. Akıllı tahtada bütün sınıf birlikte de oynayabilir.</p>
+      </div>
+      <div class="etk-bant-kukla" aria-hidden="true"><img src="./assets/kodro/emotion_celebrate.svg" alt="" /><img src="./assets/orbi/guiding.svg" alt="" /></div>
+    </div>
+    <div class="etk-izgara" id="etk-izgara"></div>
+  </main>
+
+  <div class="etk-oyun" id="etk-oyun" hidden></div>
+
+  <footer class="hp-footer">
+    <p>Kodro — Türkiye'de çocuklar için geliştirilen özgün bir kodlama eğitim platformu.</p>
+  </footer>
+
+  <script src="./js/game/puppets.js?v=20261224d"></script>
+  <script src="./js/game/hayalet.js?v=20261224d"></script>
+  <script src="./js/data/ayi-resimleri.js?v=20261224d"></script>
+  <script src="./js/data/penguen-resimleri.js?v=20261224d"></script>
+  <script src="./js/data/etkinlikler.js?v=20261224d"></script>
+  <script src="./js/etkinlik-ses.js?v=20261224d"></script>
+  <script src="./js/etkinlik.js?v=20261224d"></script>
+</body>
+</html>

@@ -34,6 +34,8 @@ loginClose.addEventListener('click', () => { loginModal.hidden = true; });
 loginOk.addEventListener('click', () => { loginModal.hidden = true; });
 
 buildGradeCards();
+document.getElementById('etk-ayilar').innerHTML = ['kutup', 'boz', 'panda'].map(Kodro.AyiResim.portre).join('');
+document.getElementById('etk-penguenler').innerHTML = ['adelie', 'imparator', 'kaya'].map(Kodro.PenguenResim.portre).join('');
 
 // Görünüme giren [data-reveal] öğelerine yumuşak beliren animasyon ekle.
 // prefers-reduced-motion'ı CSS tarafında zaten karşılıyoruz; burada sadece

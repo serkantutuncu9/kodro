@@ -1,5 +1,5 @@
 // hayalet.js — küçük sınıflar için yardım eli: sıradaki hamleyi sahnede gösterir
-// (okuma gerektirmez). Koordinatlar ekran pikseli. tip: 'surukle' | 'tik'.
+// (sesli ve resimli). Koordinatlar ekran pikseli. tip: 'surukle' | 'tik'.
 // Kodro.sesliOku(metin): bilgisayarda Türkçe ses varsa metni okur.
 window.Kodro = window.Kodro || {};
 (function () {
@@ -26,7 +26,7 @@ window.Kodro = window.Kodro || {};
   // Çocuklara uygun ses: varsa kadın sesi ya da doğal (Natural) ses, biraz
   // ince ve yavaş. sira: önceki konuşmayı kesmeden arkasına ekle.
   const sesSec = (s) => s.find((v) => /emel|seda|filiz|yelda|female|kad[ıi]n/i.test(v.name)) || s.find((v) => /natural|online/i.test(v.name)) || s.find((v) => v.localService) || s[0];
-  Kodro.sesliOku = function (metin, sira) {
+  Kodro.sesliOku = function (metin, sira, olay) { // olay: { basla, bitti }
     if (!window.speechSynthesis) return false;
     if (!sira) speechSynthesis.cancel();
     const s = speechSynthesis.getVoices().filter((v) => /^tr/i.test(v.lang));
@@ -34,6 +34,7 @@ window.Kodro = window.Kodro || {};
     const u = new SpeechSynthesisUtterance(metin), ses = sesSec(s);
     u.voice = ses; u.lang = 'tr-TR'; u.rate = 0.9;
     u.pitch = /emel|seda|filiz|yelda|female|kad[ıi]n/i.test(ses.name) ? 1.1 : 1.3; // erkek sesi daha sıcak dursun
+    if (olay) { u.onstart = olay.basla || null; u.onend = olay.bitti || null; }
     speechSynthesis.speak(u);
     return true;
   };
