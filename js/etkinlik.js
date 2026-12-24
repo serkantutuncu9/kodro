@@ -11,7 +11,9 @@
     const R = Kodro[e.resimler], s = [...e.sorular.map((q) => q.simge), e.hayal && e.hayal.simge].filter(Boolean);
     return `<svg viewBox="-112 -112 224 224" aria-hidden="true">${carkIc(R, s, 100, [])}</svg>`;
   }
-  listeEl.innerHTML = Object.entries(Kodro.etkinlikler).map(([id, e]) => `
+  // Kendi sayfası olan etkinlik: Ülkeler
+  const ulkeler = `<a class="etk-kart genis" href="./ulkeler.html"><span class="etk-dunya" aria-hidden="true">${['tr', 'jp', 'br', 'za', 'ca', 'kr'].map((k) => `<img src="./assets/bayraklar/${k}.svg" alt="" />`).join('')}</span><span class="etk-kart-yazi"><b>Ülkeler</b><span>Bayrağı tanı, uçakla dünya haritasında oraya git, ülkeyi öğren. Üç seviye, süreli.</span><em><i>Herkes için</i><i>Bayraklar ve harita</i></em></span></a>`;
+  listeEl.innerHTML = ulkeler + Object.entries(Kodro.etkinlikler).map(([id, e]) => `
     <a class="etk-kart tema-${Kodro[e.resimler].tema.ad}" href="./etkinlikler.html?e=${id}">
       <span class="etk-kart-resim">${carkOnizleme(e)}<img src="./assets/kodro/guiding.svg" alt="" /></span>
       <span class="etk-kart-yazi"><b>${e.ad}</b><span>${e.tanit}</span><em><i>${e.grup}</i><i>${e.konu}</i></em></span>

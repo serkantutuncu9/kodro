@@ -944,6 +944,9 @@ body {
 /* Etkinlikler bölümü */
 .hp-etiket.yesil { background: #d6f3d0; color: #1f6b3f; }
 .hp-etk-izgara { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.hp-etk-dunya { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px 26px; padding: 22px 30px; border-radius: 28px; color: #fff; text-decoration: none; background: #2189c4; box-shadow: 0 8px 0 #0f659c; transition: transform .15s; } .hp-etk-dunya:hover { transform: translateY(-4px); }
+.hp-etk-dunya span { flex: 0 1 460px; display: flex; gap: 10px; order: 3; margin-left: auto; } .hp-etk-dunya img { flex: 1 1 0; min-width: 0; border-radius: 6px; box-shadow: 0 3px 0 rgba(8, 35, 58, .35); } .hp-etk-dunya b { font: 600 34px/1 'Baloo 2', 'Segoe UI', sans-serif; padding-top: 6px; } .hp-etk-dunya em { font-style: normal; font-weight: 700; font-size: 16px; }
+@media (max-width: 900px) { .hp-etk-dunya { flex-direction: column; text-align: center; } .hp-etk-dunya span { order: -1; margin: 0; flex: none; width: 100%; max-width: 420px; } }
 .hp-etk-kart { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 14px 18px; text-align: center; text-decoration: none; color: var(--navy); border-radius: 28px; background: #ffe08a; box-shadow: 0 8px 0 #e8b93a; transition: transform .15s; }
 .hp-etk-kart.kutup { background: #bfe5ff; box-shadow: 0 8px 0 #7db9e6; } .hp-etk-kart.ev { background: #ffd3dc; box-shadow: 0 8px 0 #eb98ab; } .hp-etk-kart.park { background: #d3efb4; box-shadow: 0 8px 0 #98ca6b; }
 .hp-etk-kart:hover { transform: translateY(-4px); }

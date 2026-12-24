@@ -57,6 +57,9 @@ Kodro.EtkinlikSes = (function () {
     // Park: ıslıkla çalınan neşeli bir yürüyüş
     park: { hiz: 118, salla: 0, bas: [[43, 50], [48, 55], [50, 57], [43, 50]], akor: [[59, 62], [60, 64], [60, 66], [59, 62]], tip: 'sine', ses: .06, islik: 1,
       ezgi: [[79, 0, 83, 0, 86, 0, 83, 0], [84, 0, 88, 86, 84, 0, 0, 0], [81, 0, 84, 0, 86, 0, 84, 81], [83, 0, 79, 0, 79, 0, 0, 0], [86, 86, 0, 83, 86, 0, 91, 0], [88, 0, 84, 0, 88, 0, 0, 0], [86, 84, 81, 0, 78, 0, 81, 0], [79, 0, 83, 79, 79, 0, 0, 0]] },
+    // Dünya turu (Ülkeler): yola çıkaran, açık havada bir gezi ezgisi
+    dunya: { hiz: 112, salla: 0, bas: [[48, 55], [43, 50], [45, 52], [41, 48]], akor: [[64, 67], [62, 67], [60, 64], [60, 65]], tip: 'triangle', ses: .055,
+      ezgi: [[72, 0, 76, 79, 0, 76, 0, 0], [74, 0, 79, 0, 83, 0, 79, 0], [76, 0, 81, 0, 79, 76, 72, 0], [77, 0, 76, 0, 72, 0, 0, 0], [84, 0, 0, 79, 0, 76, 79, 0], [83, 0, 79, 0, 74, 0, 0, 0], [81, 79, 76, 0, 72, 0, 76, 0], [77, 0, 74, 76, 72, 0, 0, 0]] },
   };
   function planlaEzgi(E) {
     const sek = 60 / E.hiz / 2;
@@ -102,6 +105,8 @@ Kodro.EtkinlikSes = (function () {
     dogru() { [72, 76, 79, 84].forEach((m, i) => marimba(m, i * .1, .2, ana)); gurultu(.6, 3000, 7000, .14, .3); [91, 96].forEach((m, i) => ton(hz(m), .5, 'sine', .42 + i * .1, .06)); },
     yanlis() { ton(hz(62), .2, 'sine', 0, .16, ana, hz(59)); ton(hz(57), .32, 'sine', .2, .16, ana, hz(53)); },
     bal() { ton(520, .14, 'sine', 0, .14, ana, 1100); ton(1400, .1, 'sine', .1, .06); },
+    ucak() { gurultu(2.2, 180, 900, .3); gurultu(1.4, 900, 240, .2, 1.4); },
+    igne() { ton(900, .16, 'sine', 0, .14, ana, 320); marimba(79, .15, .2, ana); marimba(86, .24, .16, ana); },
     birak() { ton(330, .1, 'sine', 0, .16, ana, 620); },
     alkis() { for (let i = 0; i < 46; i++) gurultu(.045, 1100 + Math.random() * 900, 2200 + Math.random() * 1600, .28 * (1 - i / 70), i * .05 + Math.random() * .04); },
     final() { [60, 64, 67, 72, 76, 79, 84].forEach((m, i) => marimba(m, i * .11, .18, ana)); [72, 76, 79, 84].forEach((m) => ton(hz(m), 1.4, 'triangle', .85, .07)); this.alkis(); },

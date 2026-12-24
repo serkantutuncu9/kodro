@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kodro — Ülkeler</title>
+<link rel="stylesheet" href="./styles/homepage.css?v=20261224k" />
+<link rel="stylesheet" href="./styles/ulkeler.css?v=20261224k" />
+</head>
+<body class="ulke-sayfa">
+  <canvas id="harita" aria-hidden="true"></canvas>
+  <div id="katman" aria-hidden="true"></div>
+
+  <header class="u-ust">
+    <a class="u-dugme" id="u-geri" href="./etkinlikler.html" aria-label="Etkinliklere dön"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="u-yol" id="u-yol" role="img" hidden></div>
+    <div class="u-sure" id="u-sure" role="timer" aria-label="Süre" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="8"/><path d="M12 9v4.500l3 2M9.500 2.500h5"/></svg><b>0:00</b></div>
+    <button type="button" class="u-dugme" id="u-ses" aria-label="Sesi kapat"></button>
+    <button type="button" class="u-dugme" id="u-tam" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </header>
+
+  <main id="sahne" aria-live="polite"></main>
+
+  <script src="./js/game/puppets.js?v=20261224k"></script>
+  <script src="./js/game/hayalet.js?v=20261224k"></script>
+  <script src="./js/data/ulkeler.js?v=20261224k"></script>
+  <script src="./js/data/bayraklar.js?v=20261224k"></script>
+  <script src="./js/data/dunya-haritasi.js?v=20261224k"></script>
+  <script src="./js/etkinlik-ses.js?v=20261224k"></script>
+  <script src="./js/dunya-harita.js?v=20261224k"></script>
+  <script src="./js/ulkeler-oyun.js?v=20261224k"></script>
+</body>
+</html>

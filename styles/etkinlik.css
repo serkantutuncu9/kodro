@@ -180,3 +180,8 @@ a.etk-kart:hover .etk-kart-resim > svg { transform: rotate(24deg); }
 [data-tema="ev"] .e-perde { background: rgba(255, 240, 224, .66); } [data-tema="park"] .e-perde { background: rgba(240, 250, 232, .6); }
 @media (max-width: 760px), (max-height: 480px) { [data-tema="ev"] .petekler i, [data-tema="park"] .petekler i { width: 16px; height: 16px; } .cevap-resim { flex: 1; aspect-ratio: auto; } .cevaplar { align-items: stretch; } }
 @media (max-width: 760px) { .cevaplar { align-items: center; } }
+
+/* Ülkeler kartı */
+.etk-kart.genis { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 34px; color: #fff; background: #2189c4; box-shadow: 0 8px 0 #0f659c; } .etk-kart.genis b { font-size: 40px; } .etk-kart.genis em i { color: var(--navy); }
+.etk-dunya { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .etk-dunya img { width: 100%; border-radius: 8px; box-shadow: 0 4px 0 rgba(8, 35, 58, .35); transition: transform .3s; } .etk-dunya img:nth-child(even) { transform: translateY(7px); } a.etk-kart:hover .etk-dunya img { transform: translateY(-3px); } a.etk-kart:hover .etk-dunya img:nth-child(even) { transform: translateY(3px); }
+@media (max-width: 860px) { .etk-kart.genis { grid-template-columns: 1fr; gap: 20px; } }
