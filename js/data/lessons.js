@@ -223,6 +223,33 @@ Kodro.lessons = {
     order: Kodro.b6Order,
     grade: 1,
   },
+  b7: {
+    id: 'b7',
+    title: Kodro.b7Title,
+    shortTitle: 'Topla ve Tekrarla',
+    description: 'Taşların üstüne git, sepetli blokla topla. Yığınları tekrar bloğuyla say ve topla.',
+    levels: Kodro.b7Levels,
+    order: Kodro.b7Order,
+    grade: 1,
+  },
+  b8: {
+    id: 'b8',
+    title: Kodro.b8Title,
+    shortTitle: 'Yol Ustası',
+    description: 'Yolda tekrar eden parçayı bul, basamaklarda, dallarda ve dağda taş yığınlarını topla.',
+    levels: Kodro.b8Levels,
+    order: Kodro.b8Order,
+    grade: 1,
+  },
+  b9: {
+    id: 'b9',
+    title: Kodro.b9Title,
+    shortTitle: 'Olaylar',
+    description: 'Tuşa basılınca ya da kuklaya tıklanınca ne olsun? Kumandanı kur, orkestra çal, kendi oyununu yap.',
+    levels: Kodro.b9Levels,
+    order: Kodro.b9Order,
+    grade: 1,
+  },
 };
 
 Kodro.activeLessonId = null;
@@ -243,7 +270,7 @@ Kodro.setActiveLesson('ders1'); // varsayılan başlangıç ünitesi
 // "ready" alanlarını güncellemek yeterli.
 Kodro.grades = [
   { grade: 0, sembol: '★', label: 'Okul Öncesi', yas: '5-6 yaş', tanit: 'Blokları takmayı öğren, oklarla yolunu kodla, tekrar bloğuyla kısalt. Görevler sesli ve resimli.', ready: true, lessonIds: ['oo1', 'oo2', 'oo3', 'oo4', 'oo5', 'oo6', 'oo7', 'oo8'] },
-  { grade: 1, label: '1. Sınıf', yas: '6-7 yaş', tanit: 'Büyük oklu bloklarla ilk programlarını yaz, engelleri aş, tekrar bloğunu keşfet, ORBİ ile şekiller çiz. Yönergeler sesli.', ready: true, lessonIds: ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'] },
+  { grade: 1, label: '1. Sınıf', yas: '6-7 yaş', tanit: 'Büyük oklu bloklarla ilk programlarını yaz, engelleri aş, tekrar bloğunu keşfet, ORBİ ile şekiller çiz, taşları say ve topla, tuşlarla kendi oyununu yap. Yönergeler sesli.', ready: true, lessonIds: ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'] },
   { grade: 2, label: '2. Sınıf', yas: '7-8 yaş', tanit: '', ready: false, lessonIds: [] },
   { grade: 3, label: '3. Sınıf', yas: '8-9 yaş', tanit: 'Algoritmadan fonksiyonlara: KODRO ve ORBİ ile on ünitelik kodlama yolculuğu: sonunda iki oyunu kendin kodlarsın.', ready: true, lessonIds: ['ders1', 'ders2', 'ders3', 'ders4', 'ders5', 'ders6', 'ders7', 'ders8', 'ders9', 'ders10'] },
   { grade: 4, label: '4. Sınıf', yas: '9-10 yaş', tanit: '', ready: false, lessonIds: [] },

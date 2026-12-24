@@ -943,11 +943,12 @@ body {
 
 /* Etkinlikler bölümü */
 .hp-etiket.yesil { background: #d6f3d0; color: #1f6b3f; }
-.hp-etk-izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.hp-etk-kart { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 28px; text-align: center; text-decoration: none; color: var(--navy); border-radius: 28px; background: #bfe9b0; box-shadow: 0 8px 0 #7fbf6a; transition: transform .15s; }
-.hp-etk-kart.kutup { background: #bfe5ff; box-shadow: 0 8px 0 #7db9e6; }
+.hp-etk-izgara { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.hp-etk-kart { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 14px 18px; text-align: center; text-decoration: none; color: var(--navy); border-radius: 28px; background: #ffe08a; box-shadow: 0 8px 0 #e8b93a; transition: transform .15s; }
+.hp-etk-kart.kutup { background: #bfe5ff; box-shadow: 0 8px 0 #7db9e6; } .hp-etk-kart.ev { background: #ffd3dc; box-shadow: 0 8px 0 #eb98ab; } .hp-etk-kart.park { background: #d3efb4; box-shadow: 0 8px 0 #98ca6b; }
 .hp-etk-kart:hover { transform: translateY(-4px); }
-.hp-etk-ayilar { display: flex; align-items: flex-end; } .hp-etk-ayilar svg { width: 100px; } .hp-etk-ayilar svg:nth-child(2) { width: 130px; margin: 0 -10px; z-index: 1; }
+.hp-etk-kart b { margin-top: 8px; font: 600 23px/1.2 'Baloo 2', 'Segoe UI', sans-serif; } .hp-etk-kart em { font-style: normal; font-weight: 700; font-size: 14px; }
+.hp-etk-ayilar { display: flex; align-items: flex-end; justify-content: center; } .hp-etk-ayilar svg { width: 34%; } .hp-etk-ayilar svg:nth-child(2) { width: 43%; margin: 0 -5%; z-index: 1; }
 .hp-etk-hepsi { display: block; width: max-content; margin: 28px auto 0; font-weight: 700; font-size: 17px; color: var(--navy); }
 @media (max-width: 1180px) { .hp-etk-izgara { margin: 0 32px; } }
-@media (max-width: 760px) { .hp-etk-izgara { grid-template-columns: 1fr; margin: 0 20px; } }
+@media (max-width: 900px) { .hp-etk-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 20px; gap: 18px 14px; } .hp-etk-kart b { font-size: 20px; } }

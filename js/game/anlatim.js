@@ -8,7 +8,7 @@ window.Kodro = window.Kodro || {};
 (function () {
   const HUCRE = 64, EN = 7, BOY = 4;
   const ANAHTAR = 'kodro_anlatim_v1';
-  const RENK = { hareket: '#4a9e84', donus: '#4c78a8', tekrar: '#9a55ad', kosul: '#b5653f', sensor: '#a08a3c', ciz: '#4a9e84', fonksiyon: '#7d4fc4', degisken: '#c2527e', topla: '#a08a3c', basla: '#a5734f', olay: '#c8862e', sag: '#3f9fd8', sol: '#9a6fd6', yukari: '#3fae68', asagi: '#ef8a3c', lazer: '#7d4fc4', al: '#e8a020', ciz: '#13a88f', atla: '#5f6f8f', boya: '#3a4262' };
+  const RENK = { hareket: '#4a9e84', donus: '#4c78a8', tekrar: '#9a55ad', kosul: '#b5653f', sensor: '#a08a3c', ciz: '#4a9e84', fonksiyon: '#7d4fc4', degisken: '#c2527e', topla: '#a08a3c', basla: '#a5734f', olay: '#c8862e', sag: '#3f9fd8', sol: '#9a6fd6', yukari: '#3fae68', asagi: '#ef8a3c', lazer: '#7d4fc4', al: '#e8a020', ciz: '#13a88f', atla: '#5f6f8f', boya: '#3a4262', zipla: '#e0559a', tik: '#c9487f' };
   // Okul öncesi ve 1. sınıf: anlatım cümleleri sesli okunur
   const kucukMu = (ders) => ((Kodro.sinifi && Kodro.sinifi(ders)) || {}).grade <= 1;
   const oku = (ders, metin) => { if (kucukMu(ders) && Kodro.sesliOku) Kodro.sesliOku(metin); };
@@ -152,6 +152,10 @@ window.Kodro = window.Kodro || {};
         await bekle(650);
       },
       sayi() { return nesneler[`${st.x},${st.y}`]?.sayi || 0; },
+      // --- olaylar (1. sınıf Ünite 9): basılan tuş, tıklayan el, zıplama
+      async tus(resim) { canli(); const e = ekle('anlatim-tus', '', `<img src="${resim}" alt="">`); Kodro.Sound.turn(); await bekle(620); e.remove(); },
+      async tikla() { canli(); const e = ekle('anlatim-tik', `left:${st.x * HUCRE + 34}px;top:${st.y * HUCRE + 26}px`, '<svg viewBox="0 0 120 150" width="44" height="55"><path d="M44 14Q46 2 58 2T72 14V62Q96 60 102 78L108 104Q108 124 98 132V148H40V134Q14 116 8 92 6 78 20 80L44 96Z" fill="#ffc83d" stroke="#16223f" stroke-width="6" stroke-linejoin="round"/></svg>'); await bekle(750); e.remove(); },
+      async zipla() { canli(); if (Kodro.Sound.cal) Kodro.Sound.cal('zipla'); kukla.el.animate([{ transform: 'none' }, { transform: 'translateY(-46px) scale(.97,1.04)', offset: 0.45 }, { transform: 'scale(1.1,.88)', offset: 0.85 }, { transform: 'none' }], { duration: 620 }); await bekle(700); },
       onuKapali() { const [dx, dy] = YON[st.facing]; return duvarMi(st.x + dx, st.y + dy); },
       // --- çizim
       async ciz(px, ms = 480) {

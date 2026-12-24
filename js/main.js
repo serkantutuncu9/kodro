@@ -421,9 +421,13 @@ function loadLevel(levelKey, useSaved = true) {
   if (kucukMu()) { sonHamle = Date.now(); setTimeout(() => { if (currentLevel.id === levelKey) Kodro.sesliOku(currentLevel.instruction); }, 700); }
   const oyunMu = currentLevel.mode === 'oyun';
   document.body.classList.toggle('oyun-modu', oyunMu);
-  if (oyunMu) { oyunKur(useSaved); return; }
+  if (oyunMu) { Kodro.OlayDers.kapat(); document.body.classList.remove('olay-modu'); oyunKur(useSaved); return; }
   Kodro.OyunSahne.gizle();
+  Kodro.OlayDers.kapat();
+  const olayMi = currentLevel.mode === 'olay'; // 1. sınıf Ünite 9 (js/olay.js)
+  document.body.classList.toggle('olay-modu', olayMi);
   if (yapbozMu) { yapbozKur(); return; }
+  if (olayMi) { Kodro.OlayDers.kur(useSaved ? savedSolutions.get(levelKey) : null); return; }
 
   const isDrawMode = currentLevel.mode === 'draw';
   gridEl.hidden = isDrawMode;
@@ -980,6 +984,7 @@ function programKazanirMi() {
   } catch (_) { return false; }
 }
 function siradakiHamle() {
+  if (currentLevel.mode === 'olay') return Kodro.OlayDers.hamle();
   if (!workspace || (executor && executor.isRunning) || workspace.isDragging() || !winModalEl.hidden || runBtn.style.display === 'none') return null;
   const calistir = { tip: 'tik', a: { x: runBtn.getBoundingClientRect().left + runBtn.offsetWidth / 2, y: runBtn.getBoundingClientRect().top + 24 } };
   if (currentLevel.mode === 'yapboz') {
@@ -1000,7 +1005,10 @@ function siradakiHamle() {
   const starter = getStarterBlock();
   if (starter.getInputTargetBlock('DO') && programKazanirMi()) return calistir;
   const f = programFarki(currentLevel.cozum, starter.getInput('DO').connection);
-  if (!f) return calistir;
+  return f ? farkHamlesi(f) : calistir;
+}
+// Programdaki ilk farkı düzelten hamle: sayıyı seç, fazla bloğu geri at ya da eksik bloğu tak
+function farkHamlesi(f) {
   if (f.say && f.say.type === 'tekrar_ok') { blokKutu(f.say); const r = f.say.getField('N').getSvgRoot().getBoundingClientRect(); return { tip: 'tik', a: { x: r.left + r.width / 2, y: r.top + r.height / 2, h: r.height }, sayi: true }; }
   if (f.say) return { tip: 'tik', a: blokKutu(f.say) };
   const kutu = workspace.getFlyout().getWorkspace().getTopBlocks(false);
@@ -1429,6 +1437,7 @@ speedSelectEl.addEventListener('change', () => {
 
 resetBtn.addEventListener('click', () => {
   if (currentLevel.mode === 'oyun') { Kodro.OyunSahne.goster(currentLevel.oyunTuru); return; }
+  if (currentLevel.mode === 'olay') { Kodro.OlayDers.sifirla(); return; }
   if (currentLevel.mode === 'yapboz') { loadLevel(currentLevel.id, false); return; }
   executor.pause();
   cancelPendingWinModal();
@@ -1484,6 +1493,7 @@ runBtn.addEventListener('click', () => {
   Kodro.Hayalet.sil();
   if (currentLevel.mode === 'yapboz') { yapbozKontrol(); return; }
   if (currentLevel.mode === 'oyun') { oyunCalistir(); return; }
+  if (currentLevel.mode === 'olay') { Kodro.OlayDers.calistir(); return; }
   if (executor.isRunning) {
     executor.pause();
     runBtn.textContent = '▶ Çalıştır';
@@ -1886,7 +1896,7 @@ function showWinModal() {
   const hasNext = idx < LEVEL_ORDER.length - 1;
 
   winModalEl.querySelector('#win-modal-avatar').src = `./assets/${getPuppetKey()}/emotion_celebrate.svg`;
-  winModalTitleEl.textContent = currentLevel.mode === 'oyun' ? 'Harika! Oyunun çalışıyor!' : currentLevel.mode === 'yapboz' ? 'Aferin! Resmi tamamladın!' : `Tebrikler! ${getPuppetName()} hedefe ulaştı!`;
+  winModalTitleEl.textContent = currentLevel.mode === 'oyun' ? 'Harika! Oyunun çalışıyor!' : currentLevel.mode === 'yapboz' ? 'Aferin! Resmi tamamladın!' : currentLevel.mode === 'olay' ? currentLevel.bitti || 'Tebrikler! Olayların çalışıyor!' : `Tebrikler! ${getPuppetName()} hedefe ulaştı!`;
   if (kucukMu()) Kodro.sesliOku(winModalTitleEl.textContent, true);
   winStatBlocksEl.textContent = blocksUsed;
   winStatTimeEl.textContent = elapsedText.replace(/ saniyede$/, ' sn').replace(' dakika ', ' dk ');

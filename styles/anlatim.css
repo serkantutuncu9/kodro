@@ -156,3 +156,9 @@
   .ab:has(.ab-ok) { padding: 5px 20px; }
   .anlatim-alt { position: sticky; bottom: 0; z-index: 3; padding: 6px 22px 10px; background: #f4f6fc; }
 }
+/* Olaylar anlatımı: basılan tuş ve tıklayan el */
+.anlatim-tus { position: absolute; left: 50%; bottom: 14px; z-index: 6; animation: anlatim-tus .62s ease-out both; }
+.anlatim-tus img { display: block; height: 58px; translate: -50% 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+@keyframes anlatim-tus { 0% { scale: .6; opacity: 0; } 30% { scale: 1.1; opacity: 1; } 55% { scale: .9; } 75%, 100% { scale: 1; } }
+.anlatim-tik { position: absolute; z-index: 6; animation: anlatim-tik .75s ease-in-out both; }
+@keyframes anlatim-tik { 0% { transform: translate(40px, 50px); opacity: 0; } 45% { transform: none; opacity: 1; } 65% { transform: scale(.8); } 85%, 100% { transform: none; } }

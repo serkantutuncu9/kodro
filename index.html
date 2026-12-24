@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Kodro — Çocuklar için Kodlama Platformu</title>
-<link rel="stylesheet" href="./styles/homepage.css?v=20261224d" />
+<link rel="stylesheet" href="./styles/homepage.css?v=20261224g" />
 </head>
 <body class="ana">
 
@@ -53,7 +53,7 @@
     <h2>Kodro’yu tanı</h2>
     <p class="hp-grades-sub">KODRO ve ORBİ seni bloklar, oklar ve kristallerle dolu dünyalarında gezdiriyor.</p>
     <button type="button" class="hp-video-kart" id="video-kart" aria-label="Tanıtım videosunu oynat">
-      <img src="./assets/branding/tanitim-kapak.jpg?v=20261224d" alt="" />
+      <img src="./assets/branding/tanitim-kapak.jpg?v=20261224g" alt="" />
       <span class="hp-oynat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
     </button>
   </section>
@@ -86,14 +86,10 @@
     <h2>Çarkı çevir, keşfet!</h2>
     <p class="hp-grades-sub">Sınıfta birlikte ya da evde tek başına: sesli ve resimli sorular, hayal kurmalar.</p>
     <div class="hp-etk-izgara">
-      <a class="hp-etk-kart" href="./etkinlikler.html?e=ayilar">
-        <span class="hp-etk-ayilar" id="etk-ayilar" aria-hidden="true"></span>
-        <span class="hp-fare-yazi"><b>Ayıları Tanıyalım</b><span>Ayılar nerede yaşar, ne yer? Sonunda kutup ayısını ormanda hayal et!</span><em>Okul Öncesi</em></span>
-      </a>
-      <a class="hp-etk-kart kutup" href="./etkinlikler.html?e=penguenler">
-        <span class="hp-etk-ayilar" id="etk-penguenler" aria-hidden="true"></span>
-        <span class="hp-fare-yazi"><b>Penguenleri Tanıyalım</b><span>Buzların sevimli dostları neden üşümez, kanatlarını ne için kullanır?</span><em>Okul Öncesi</em></span>
-      </a>
+      <a class="hp-etk-kart" href="./etkinlikler.html?e=ayilar"><span class="hp-etk-ayilar" data-etk="ayilar" aria-hidden="true"></span><b>Ayıları Tanıyalım</b><em>Okul Öncesi</em></a>
+      <a class="hp-etk-kart kutup" href="./etkinlikler.html?e=penguenler"><span class="hp-etk-ayilar" data-etk="penguenler" aria-hidden="true"></span><b>Penguenleri Tanıyalım</b><em>Okul Öncesi</em></a>
+      <a class="hp-etk-kart ev" href="./etkinlikler.html?e=kediler"><span class="hp-etk-ayilar" data-etk="kediler" aria-hidden="true"></span><b>Kedileri Tanıyalım</b><em>Okul Öncesi</em></a>
+      <a class="hp-etk-kart park" href="./etkinlikler.html?e=kopekler"><span class="hp-etk-ayilar" data-etk="kopekler" aria-hidden="true"></span><b>Köpekleri Tanıyalım</b><em>Okul Öncesi</em></a>
     </div>
     <a class="hp-etk-hepsi" href="./etkinlikler.html">Bütün etkinlikler →</a>
   </section>
@@ -102,8 +98,8 @@
     <div class="hp-video-modal-backdrop" id="video-modal-backdrop"></div>
     <div class="hp-video-modal-box" role="dialog" aria-label="Kodro tanıtım videosu">
       <button type="button" class="hp-video-modal-close" id="video-modal-close" aria-label="Kapat">✕</button>
-      <video id="intro-video" class="hp-video-modal-player" controls playsinline poster="./assets/branding/tanitim-kapak.jpg?v=20261224d">
-        <source src="./assets/branding/tanitim.mp4?v=20261224d" type="video/mp4" />
+      <video id="intro-video" class="hp-video-modal-player" controls playsinline poster="./assets/branding/tanitim-kapak.jpg?v=20261224g">
+        <source src="./assets/branding/tanitim.mp4?v=20261224g" type="video/mp4" />
         Tarayıcınız video oynatmayı desteklemiyor.
       </video>
       <button type="button" class="hp-ses-ac" id="ses-ac" hidden>🔊 Sesi aç</button>
@@ -284,21 +280,22 @@
     <p class="kucuk">Kodro — Türkiye'de çocuklar için geliştirilen özgün bir kodlama eğitim platformu.</p>
   </footer>
 
-  <script src="./js/data/levels.js?v=20261224d"></script>
-  <script src="./js/data/levels-ders2.js?v=20261224d"></script>
-  <script src="./js/data/levels-ders3.js?v=20261224d"></script>
-  <script src="./js/data/levels-ders4.js?v=20261224d"></script>
-  <script src="./js/data/levels-ders5.js?v=20261224d"></script>
-  <script src="./js/data/levels-ders6.js?v=20261224d"></script>
-  <script src="./js/data/levels-ders7.js?v=20261224d"></script>
-  <script src="./js/data/levels-ders8.js?v=20261224d"></script>
-  <script src="./js/data/levels-minik.js?v=20261224d"></script>
-  <script src="./js/data/levels-oyun.js?v=20261224d"></script>
-  <script src="./js/data/lessons.js?v=20261224d"></script>
-  <script src="./js/core/progress.js?v=20261224d"></script>
-  <script src="./js/game/tiles.js?v=20261224d"></script>
-  <script src="./js/data/ayi-resimleri.js?v=20261224d"></script>
-  <script src="./js/data/penguen-resimleri.js?v=20261224d"></script>
-  <script src="./js/homepage.js?v=20261224d"></script>
+  <script src="./js/data/levels.js?v=20261224g"></script>
+  <script src="./js/data/levels-ders2.js?v=20261224g"></script>
+  <script src="./js/data/levels-ders3.js?v=20261224g"></script>
+  <script src="./js/data/levels-ders4.js?v=20261224g"></script>
+  <script src="./js/data/levels-ders5.js?v=20261224g"></script>
+  <script src="./js/data/levels-ders6.js?v=20261224g"></script>
+  <script src="./js/data/levels-ders7.js?v=20261224g"></script>
+  <script src="./js/data/levels-ders8.js?v=20261224g"></script>
+  <script src="./js/data/levels-minik.js?v=20261224g"></script>
+  <script src="./js/data/levels-oyun.js?v=20261224g"></script>
+  <script src="./js/data/lessons.js?v=20261224g"></script>
+  <script src="./js/core/progress.js?v=20261224g"></script>
+  <script src="./js/game/tiles.js?v=20261224g"></script>
+  <script src="./js/data/ayi-resimleri.js?v=20261224g"></script>
+  <script src="./js/data/penguen-resimleri.js?v=20261224g"></script>
+  <script src="./js/data/evcil-resimleri.js?v=20261224g"></script>
+  <script src="./js/homepage.js?v=20261224g"></script>
 </body>
 </html>

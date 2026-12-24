@@ -1,0 +1,58 @@
+/* olay.css — 1. sınıf Ünite 9: olaylar (js/olay.js) */
+.olay-modu #step-btn, .olay-modu .coding-toolbar-blocks { display: none !important; }
+.olay-kilitli #run-btn { display: none !important; }
+.olay-kukla { position: absolute; z-index: 3; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); touch-action: manipulation; transition: opacity .35s ease; }
+.olay-kukla .puppet-flip, .olay-kukla svg.pp { width: 100%; height: 100%; }
+.olay-canli .olay-kukla { cursor: pointer; }
+.olay-canli .olay-kukla:hover { filter: drop-shadow(0 0 7px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+.olay-kukla.gizli { pointer-events: none; }
+.olay-kukla.gizli .puppet-flip { animation: olay-gizlen .5s ease-in both; }
+@keyframes olay-gizlen { 0% { scale: 1; rotate: 0deg; opacity: 1; } 40% { scale: 1.15; } 100% { scale: .05; rotate: 200deg; opacity: 0; } }
+.olay-kukla.olay-zip { animation: olay-zipla .62s cubic-bezier(.3,.6,.4,1); }
+@keyframes olay-zipla { 0%, 100% { translate: 0 0; scale: 1 1; } 12% { scale: 1.12 .86; } 45% { translate: 0 -72%; scale: .96 1.05; } 82% { translate: 0 0; scale: 1.1 .88; } }
+.olay-kukla.olay-dondur { animation: olay-don .76s ease-in-out; }
+@keyframes olay-don { 0% { transform: rotateY(0); } 50% { transform: rotateY(360deg) translateY(-10%); } 100% { transform: rotateY(720deg); } }
+.olay-kukla.olay-ritim { animation: olay-ritim .3s ease-out; }
+@keyframes olay-ritim { 40% { scale: 1.12 .9; } }
+.olay-balon { position: absolute; z-index: 30; pointer-events: none; translate: -50% -60%; padding: 4px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.3); animation: olay-balon .9s ease-out both; }
+@keyframes olay-balon { 0% { scale: .3; opacity: 0; } 25% { scale: 1.1; opacity: 1; } 70% { opacity: 1; } 100% { translate: -50% -150%; scale: .9; opacity: 0; } }
+
+/* Tuşlar: hem klavyeyi gösterir hem dokunulur */
+.olay-tuslar { flex: 0 0 auto; display: flex; justify-content: center; gap: 22px; padding: 2px; }
+.olay-tuslar[hidden] { display: none; }
+.olay-tuslar .grup { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 16px; background: #e6ecf9; }
+.olay-tuslar .yuz { height: 44px; }
+.olay-tuslar button { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; opacity: .55; transition: opacity .2s, transform .08s; }
+.olay-tuslar button img { display: block; height: 52px; }
+.olay-canli .olay-tuslar button { opacity: 1; }
+.olay-tuslar button.basili { transform: translateY(5px) scale(.95); filter: brightness(1.08) drop-shadow(0 0 8px #ffc83d); }
+.olay-tuslar button:focus-visible { outline: 3px solid #2563c9; outline-offset: 2px; border-radius: 12px; }
+
+/* Ezgi şeridi */
+.olay-ezgi { flex: 0 0 auto; display: flex; justify-content: center; gap: 10px; padding: 8px; border-radius: 16px; background: #1f2b63; }
+.olay-ezgi span { width: 54px; height: 54px; padding: 6px; border-radius: 14px; background: var(--c); border: 4px solid transparent; opacity: .55; box-sizing: border-box; transition: all .2s; }
+.olay-ezgi img { display: block; width: 100%; }
+.olay-ezgi .calindi { opacity: 1; border-color: #7be39a; }
+.olay-ezgi .sira { opacity: 1; border-color: #ffd23f; animation: olay-sira 1s ease-in-out infinite; }
+@keyframes olay-sira { 50% { transform: translateY(-4px); } }
+.olay-ezgi.salla { animation: kodro-shake .42s ease; }
+
+/* Kapı ve lamba */
+.olay-kapi { position: absolute; inset: 0; z-index: 2; display: flex; border-radius: 8px; overflow: hidden; border: 3px solid #16223f; box-sizing: border-box; }
+.olay-kapi i { flex: 1; background: linear-gradient(90deg, #ffb35c, #e8772e); border: 1px solid #16223f; transition: translate .6s cubic-bezier(.5,0,.3,1); position: relative; }
+.olay-kapi i::after { content: ''; position: absolute; top: 42%; width: 14%; height: 18%; border-radius: 3px; background: #16223f; }
+.olay-kapi i:first-child::after { right: 12%; } .olay-kapi i:last-child::after { left: 12%; }
+.olay-kapi.acik { border-color: rgba(22,34,63,.35); }
+.olay-kapi.acik i:first-child { translate: -92% 0; } .olay-kapi.acik i:last-child { translate: 92% 0; }
+.olay-lamba { position: absolute; inset: -12% 4% 4%; z-index: 2; cursor: pointer; background: center / contain no-repeat; touch-action: manipulation; }
+.olay-lamba { background-image: var(--lamba-yanik); filter: drop-shadow(0 0 12px #ffd84a); transition: filter .4s; }
+.gece .olay-lamba { background-image: var(--lamba-sonuk); filter: none; }
+/* Gece: karolar kararır, yıldızlar parlar */
+#game-grid .grid-cell { transition: box-shadow .6s ease; }
+#game-grid.gece .grid-cell { box-shadow: inset 0 0 0 200px rgba(6, 10, 48, .72); }
+.grid-cell.gunduz .yigin-tane { opacity: 0; transition: opacity .6s ease; }
+.gece .grid-cell.gunduz .yigin-tane { opacity: 1; filter: drop-shadow(0 0 9px #ffe27a); }
+.grid-cell.yeni .yigin-tane { animation: olay-gel .45s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes olay-gel { 0% { scale: 0; } }
+@media (max-height: 720px) { .olay-tuslar button img { height: 44px; } .olay-tuslar .grup { padding: 4px 10px; } .olay-ezgi span { width: 44px; height: 44px; } .olay-ezgi { padding: 5px; } }
+@media (prefers-reduced-motion: reduce) { .olay-ezgi .sira { animation: none; } }

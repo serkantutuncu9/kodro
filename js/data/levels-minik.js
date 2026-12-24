@@ -2,7 +2,8 @@
 // ekranda, aynı blok motoruyla çalışır; yalnız bölümler daha kısa:
 //   oo1–oo2  Blok yapbozu: resim parçası blokları sırayla tak (mode: 'yapboz')
 //   oo3–oo4  Ok blokları: yazı yok, yalnız yön okları
-//   b1–b3    Büyük oklu yön blokları ve oklu tekrar bloğu ("🔁 [3 ▾] kez")
+//   b9       Olaylar: tuşa basılınca / kuklaya tıklanınca (mode: 'olay', js/olay.js)
+//   b1–b8    Büyük oklu yön blokları ve oklu tekrar bloğu ("🔁 [3 ▾] kez")
 // Harita: K başlangıç, * kristal, # engel, . boş, ~ su, x kırık karo (ikisi de düşürür). Çözüm: R/L/U/D ya da
 // ['T', kaç, içi]; yardım eli ve hamle hedefi bu çözümden hesaplanır.
 window.Kodro = window.Kodro || {};
@@ -14,6 +15,8 @@ window.Kodro = window.Kodro || {};
   // 1. sınıf Ünite 5 (çizim): C çiz, A atla; k m y s = kırmızı, mavi, yeşil, sarı kalem
   const CIZ_RENK = { k: ['kirmizi', '#ff4d4f'], m: ['mavi', '#2f8cff'], y: ['yesil', '#22c55e'], s: ['sari', '#ffc400'] };
   Object.assign(BLOK, { C: 'ciz_ok', A: 'atla_ok' });
+  // 1. sınıf Ünite 9 (olaylar): olay-bloklari.js
+  Object.assign(BLOK, { Z: 'olay_zipla', N: 'olay_don', Q: 'olay_kapi', I: 'olay_isik', G: 'olay_gizlen', V: 'olay_gorun', 1: 'olay_davul', 2: 'olay_zil', 3: 'olay_duduk' });
   Object.entries(CIZ_RENK).forEach(([h, [ad]]) => { BLOK[h] = `renk_${ad}`; });
   const ac = (d) => (typeof d === 'string' ? d.split('').map((t) => ({ t })) : d.flatMap((q) => (typeof q === 'string' ? ac(q) : [{ t: 'T', n: q[1], ic: ac(q[2]) }])));
   const say = (l) => l.reduce((n, b) => n + 1 + (b.ic ? say(b.ic) : 0), 0);
@@ -278,6 +281,82 @@ window.Kodro = window.Kodro || {};
     CZ('Çift çizgi', 'İki uzun çizgi! Tekrar, atla, tekrar.', 'col', 'TRLDCA', ['K...', '....', '....'], [['T', 3, 'R'], 'A', ['T', 2, 'D'], 'C', ['T', 3, 'L']], { R: 1, L: 1, D: 1 }),
     CZ('Yukarı merdiven', 'Bu merdiven yukarı çıkıyor! Hangi iki ok?', 'uzay', 'TRUD', ['....', '....', '....', 'K...'], [['T', 3, 'RU']], { R: 1, U: 1, D: 1 }),
     CZ('Kale duvarı', 'Son görev! Kale duvarını tekrar bloğuyla çiz.', 'uzay', 'TRUD', ['.......', 'K......'], [['T', 3, 'URDR']], { R: 2, U: 1, D: 1 }),
+  ]);
+  // Topla ve tekrar (1. sınıf): rakam, o karodaki taş sayısı; tam o kadar toplanır
+  const YB = (t, i, k, d, nesne, p, h, c, s) => {
+    const l = yol(6, true, t, i, k, d, p, h, c, s, true);
+    return Object.assign(l, {
+      stackedItems: true, yigin: true, goal: { x: -1, y: -1 },
+      items: l.tumNesne.map((q) => ({ ...q, type: nesne })), collectGoal: l.tumNesne.reduce((a, q) => a + q.count, 0),
+      hints: ['Önce yolu say, sonra karodaki taşları say.', 'Topla bloğunu tekrar bloğunun içine koy, taş sayısını seç.', 'Ne eksik ne fazla: tam taş sayısı kadar topla.'],
+    });
+  };
+  unite('b7', 'Ünite 7: Topla ve Tekrarla', [
+    YB('Git ve topla', 'Tekrarla sola git. Taşın üstüne gelince sepetli bloğu tak!', 'kodro', 'sonbahar', 'gem_ruby', 'TRLP', ['*...K'], [['T', 4, 'L'], 'P'], { L: 1, R: 1 }),
+    YB('Dört taş', 'Bu karoda dört taş var! Topla bloğunu tekrar bloğuna koy.', 'kodro', 'sonbahar', 'gem_peridot', 'TRP', ['K4'], ['R', ['T', 4, 'P']], { P: 1 }),
+    YB('Yukarıdaki yığın', 'Yukarı çık, yığını topla! İki tekrar bloğu kullan.', 'orbi', 'ay', 'kristal', 'TUDP', ['3', '.', '.', '.', 'K'], [['T', 4, 'U'], ['T', 3, 'P']], { U: 1, D: 1, P: 1 }),
+    YB('Köşedeki yığın', 'Köşeyi dön! Yolu da taşları da tekrarla.', 'orbi', 'ay', 'gem_diamond', 'TRDP', ['K..', '##.', '##.', '##4'], [['T', 2, 'R'], ['T', 3, 'D'], ['T', 4, 'P']], { R: 1, D: 1, P: 1 }),
+    YB('Yolda iki yığın', 'Yolda iki yığın var. İkisini de say!', 'kodro', 'guverte', 'cip', 'TRP', ['K..2..5'], [['T', 3, 'R'], ['T', 2, 'P'], ['T', 3, 'R'], ['T', 5, 'P']], { R: 2, P: 2 }),
+    YB('Bir ok, bir tekrar', 'Hangi blok tek başına, hangisi tekrarla? Sen karar ver!', 'kodro', 'guverte', 'gem_sapphire', 'TRDP', ['K#', '3#', '.#', '.#', '.2'], ['D', ['T', 3, 'P'], ['T', 3, 'D'], 'R', ['T', 2, 'P']], { D: 2, R: 1, P: 2 }),
+    YB('İkişer ikişer', 'Her karoda iki taş var! Üç bloğu birlikte tekrarla.', 'orbi', 'cayir', 'gem_ruby', 'TRP', ['K2222'], [['T', 4, 'RPP']], { R: 1, P: 2 }),
+    YB('Sağda ve solda', 'Bir yığın sağda, bir yığın solda! Önce sağa git.', 'orbi', 'cayir', 'gem_peridot', 'TRLP', ['2...K..4'], [['T', 3, 'R'], ['T', 4, 'P'], ['T', 7, 'L'], ['T', 2, 'P']], { R: 1, L: 1, P: 2 }),
+    YB('Aralıklı taşlar', 'Taşlar aralıklı duruyor. Yürü, yürü, topla!', 'kodro', 'laboratuvar', 'gem_diamond', 'TDP', ['K', '.', '*', '.', '*', '.', '*'], [['T', 3, 'DDP']], { D: 2, P: 1 }),
+    YB('Son görev', 'Son görev! Üç yığını sırayla topla.', 'orbi', 'laboratuvar', 'kristal', 'TURDP', ['3..2', '.##.', 'K##5'], [['T', 2, 'U'], ['T', 3, 'P'], ['T', 3, 'R'], ['T', 2, 'P'], ['T', 2, 'D'], ['T', 5, 'P']], { U: 1, R: 1, D: 1, P: 3 }),
+  ]);
+  // Ünite 8: zor yollar; yol da yığınlar da tekrar ister
+  unite('b8', 'Ünite 8: Yol Ustası', [
+    YB('Büyük basamaklar', 'Basamaklar büyük! İn, sonra yığını topla.', 'kodro', 'reaktor', 'gem_ruby', 'TRDP', ['K..##', '##.##', '##...', '####.', '####3'], [['T', 2, 'RRDD'], ['T', 3, 'P']], { R: 2, D: 2, P: 1 }),
+    YB('Sola tırman', 'Her basamakta iki taş var! Tırman ve topla, hepsini tekrarla.', 'kodro', 'reaktor', 'gem_sapphire', 'TRLUP', ['2######', '..2####', '##..2##', '####..K'], [['T', 3, 'LLUPP']], { L: 2, R: 1, U: 1, P: 2 }),
+    YB('İn ve tırman', 'Aşağıdaki yığını al, sonra basamakları tırman!', 'orbi', 'nebula', 'kristal', 'TRUDP', ['K##2', '.#..', '...#', '4.##'], [['T', 3, 'D'], ['T', 4, 'P'], ['T', 3, 'RU'], ['T', 2, 'P']], { D: 1, R: 1, U: 1, P: 2 }),
+    BT('Uzun kıvrım', 'Yol dört parça! Her parçaya bir tekrar bloğu.', 'orbi', 'nebula', 'TRDL', ['K...##', '###..#', '####..', '#####.', '#*....'], [['T', 3, 'R'], ['T', 2, 'DR'], ['T', 2, 'D'], ['T', 4, 'L']], { R: 2, D: 2, L: 1 }),
+    YB('Dallardaki taşlar', 'Dala çık, iki taşı al, geri in! Aynı hareketi tekrarla.', 'kodro', 'sonbahar', 'gem_peridot', 'TRUDP', ['##2#2#2', 'K......'], [['T', 3, 'RRUPPD']], { R: 2, U: 1, D: 1, P: 2 }),
+    YB('Git, dön, in', 'Uçtaki yığını al, geri dön, aşağı in!', 'kodro', 'sonbahar', 'gem_ruby', 'TRLDP', ['K.....4', '###.###', '###.###', '###3###'], [['T', 6, 'R'], ['T', 4, 'P'], ['T', 3, 'L'], ['T', 3, 'D'], ['T', 3, 'P']], { R: 1, L: 1, D: 1, P: 2 }),
+    YB('Ok ucu', 'Sağa doğru in, yığını al, sonra sola doğru in!', 'orbi', 'uzay', 'gem_diamond', 'TRLDP', ['K###', '..##', '#..#', '##.5', '##..', '#..#', '2.##'], [['T', 3, 'DR'], ['T', 5, 'P'], ['T', 3, 'DL'], ['T', 2, 'P']], { R: 1, L: 1, D: 2, P: 2 }),
+    YB('Dağı aş', 'Dağın her basamağında bir taş var! Çıkarken de inerken de topla.', 'orbi', 'uzay', 'kristal', 'TRUDP', ['##.*.##', '#.*#*.#', '.*###*.', 'K#####*'], [['T', 3, 'URP'], ['T', 3, 'RDP']], { R: 2, U: 1, D: 1, P: 2 }),
+    YB('Vadiden geç', 'Vadiye in, yürürken topla, sonra yukarı çık!', 'kodro', 'col', 'cip', 'TRUDP', ['K#####.*', '.#####.#', '..###..#', '#.###.##', '#..***##'], [['T', 2, 'DDR'], ['T', 3, 'RP'], ['T', 2, 'UUR'], 'P'], { R: 3, D: 2, U: 2, P: 2 }),
+    YB('Son görev', 'Son görev! Tırman, topla, in, sola dön, yine topla!', 'orbi', 'col', 'gem_peridot', 'TRLUDP', ['##..3', '##.#.', '...#.', '.###.', 'K#5..'], [['T', 2, 'UURR'], ['T', 3, 'P'], ['T', 4, 'D'], ['T', 2, 'L'], ['T', 5, 'P']], { R: 2, U: 2, D: 1, L: 1, P: 2 }),
+  ]);
+  // Olaylar: başlık bloğu (tuş ya da tıklama) olunca içindeki bloklar çalışır.
+  // kod: [olay, işi yapan, çözüm, hazır gelen blok]. Haritada K KODRO, O ORBİ,
+  // | kapı, l lamba, rakam ve * KODRO'nun, + ORBİ'nin taşı.
+  const ON_RENK = Object.fromEntries(Object.entries(CIZ_RENK).map(([h, [, r]]) => [h, r]));
+  const OL = (title, instruction, o) => {
+    const n = Math.max(o.boy || 5, o.harita.length, ...o.harita.map((r) => r.length)), kx = Math.floor((n - Math.max(...o.harita.map((r) => r.length))) / 2), ky = Math.floor((n - o.harita.length) / 2);
+    const kuklalar = {}, obstacles = [], items = [], ozel = [];
+    o.harita.forEach((s, y0) => s.split('').forEach((q, x0) => {
+      const p = { x: x0 + kx, y: y0 + ky };
+      if (q === 'K') kuklalar.kodro = p;
+      if (q === 'O') kuklalar.orbi = p;
+      if (q === '#') obstacles.push({ ...p, type: 'wall' });
+      if (q === '|') ozel.push({ ...p, tur: 'kapi' });
+      if (q === 'l') ozel.push({ ...p, tur: 'lamba' });
+      if (/[*+1-9]/.test(q)) items.push({ ...p, id: `k${items.length}`, type: q === '+' && o.nesne2 ? o.nesne2 : o.nesne || 'kristal', count: /[1-9]/.test(q) ? Number(q) : 1, kim: q === '+' ? 'orbi' : 'kodro', gece: !!o.gece });
+    }));
+    const l = {
+      mode: 'olay', title, instruction, character: o.kim || 'kodro', dunya: o.dunya, theme: 'grass', gridSize: n, kuklalar, obstacles, ozel, items, start: kuklalar[o.kim || 'kodro'],
+      goal: { x: -1, y: -1 }, stackedItems: true, yigin: true, collectGoal: o.rastgele || items.reduce((a, q) => a + q.count, 0) || undefined,
+      olaylar: o.kod.map(([id, kim, coz, hazir]) => ({ id, kim, cozum: ac(coz), hazir: hazir ? ac(hazir) : [] })),
+      allowedBlocks: (o.palet || '').split('').filter(Boolean).map((t) => BLOK[t]), enCok: o.stok ? Object.fromEntries(Object.entries(o.stok).map(([t, k]) => [BLOK[t], k])) : undefined,
+      kilitli: !!o.kilitli, oto: !!o.oto, geriDon: !!o.geriDon, sirali: o.sirali, ezgi: o.ezgi, rastgele: o.rastgele, nesne: o.nesne, renkler: ON_RENK, oyna: o.oyna, bitti: o.bitti,
+      ikonlu: true, hints: o.ipucu || ['Sarı eli izle!', 'Üstteki resme bak: hangi tuş, hangi kukla? İçine doğru bloğu tak.'],
+    };
+    if (o.ciz) l.cizim = { hedef: cizimHedefi({ start: kuklalar.orbi, cozum: ac(o.ciz) }), renkli: true, ilkRenk: ILK_RENK };
+    return l;
+  };
+  unite('b9', 'Ünite 9: Olaylar', [
+    OL('Dokun, zıplasın', 'KODRO’ya tıklayınca zıplasın! Zıpla bloğunu içine tak.', { dunya: 'cayir', harita: ['K'], palet: 'ZN', kod: [['tik_kodro', 'kodro', 'Z']], sirali: ['tik_kodro'], oyna: 'Şimdi KODRO’ya tıkla!' }),
+    OL('Kim ne yapsın?', 'KODRO’ya tıklayınca zıplasın, ORBİ’ye tıklayınca dönsün!', { dunya: 'laboratuvar', harita: ['K..O'], palet: 'ZN', kod: [['tik_kodro', 'kodro', 'Z'], ['tik_orbi', 'orbi', 'N']], sirali: ['tik_kodro', 'tik_orbi'], oyna: 'Önce KODRO’ya, sonra ORBİ’ye tıkla!' }),
+    OL('Gece gündüz', 'Yıldızlar gece çıkar! Lambaya tıklayınca gece olsun, ORBİ’ye tıklayınca üç adım yukarı çıksın.', { kim: 'orbi', dunya: 'nebula', harita: ['...+', '.l.+', '....', '...O'], nesne: 'yildiz', gece: true, oto: true, geriDon: true, palet: 'IUZ', kod: [['tik_lamba', 'lamba', 'I'], ['tik_orbi', 'orbi', 'UUU']], oyna: 'Lambaya tıkla, sonra ORBİ’ye tıkla!' }),
+    OL('Kapıyı aç', 'Kapı kapalı! KODRO’ya tıklayınca kapı açılsın, ORBİ’ye tıklayınca kristale gitsin.', { kim: 'orbi', dunya: 'guverte', harita: ['O.|.+', '.....', '..K..'], nesne: 'kristal', oto: true, geriDon: true, palet: 'QRD', kod: [['tik_kodro', 'kodro', 'Q'], ['tik_orbi', 'orbi', 'RRRR']], oyna: 'Önce KODRO kapıyı açsın, sonra ORBİ’ye tıkla!' }),
+    OL('Saklambaç', 'ORBİ’ye tıklayınca gizlensin. Boşluk tuşuna basınca görünsün!', { kim: 'orbi', dunya: 'sonbahar', harita: ['#.O.#', '.....', '..K..'], palet: 'GVZ', kod: [['tik_orbi', 'orbi', 'G'], ['tus_bosluk', 'orbi', 'V']], sirali: ['tik_orbi', 'tus_bosluk'], oyna: 'ORBİ’ye tıkla! Kaybolunca boşluk tuşuna bas.' }),
+    OL('Olay dedektifi', 'Kodlar hazır! Onları oku. KODRO iki kristali de alsın diye önce hangi tuş?', { dunya: 'uzay', harita: ['K.*', '...', '..*'], boy: 4, oto: true, kilitli: true, kod: [['tus_a', 'kodro', 'DD', 'DD'], ['tik_kodro', 'kodro', 'Z', 'Z'], ['tus_bosluk', 'kodro', 'RR', 'RR'], ['tus_d', 'kodro', 'LL', 'LL']], ipucu: ['Kristal hangi yönde? O okları taşıyan bloğu bul.', 'Bloğun üstündeki tuşa bas.'], oyna: 'Kodları oku, doğru tuşa bas!' }),
+    OL('Kendi kumandan', 'Klavyeyi kumanda yap! Her ok tuşuna doğru yönü tak.', { dunya: 'col', harita: ['..*..', '.....', '*.K.*', '.....', '..*..'], oto: true, palet: 'RLUD', kod: [['tus_sag', 'kodro', 'R'], ['tus_sol', 'kodro', 'L'], ['tus_yukari', 'kodro', 'U'], ['tus_asagi', 'kodro', 'D']], oyna: 'Kumandan hazır! Ok tuşlarıyla dört kristali de topla.' }),
+    OL('Ters kumanda', 'Bu kumanda karışmış! Yanlış blokları bul, yerlerini düzelt.', { kim: 'orbi', dunya: 'reaktor', harita: ['O.#..', '#.#.+', '#...#', '+.#..'], nesne: 'gem_ruby', oto: true, palet: 'RLUD', kod: [['tus_sag', 'orbi', 'R', 'L'], ['tus_sol', 'orbi', 'L', 'R'], ['tus_yukari', 'orbi', 'U', 'U'], ['tus_asagi', 'orbi', 'D', 'D']], oyna: 'Dene bakalım: ok tuşlarıyla iki taşı da topla!', ipucu: ['Tuştaki ok ile bloktaki ok aynı yöne bakmalı.', 'Sağ ve sol tuşlara dikkat et!'] }),
+    OL('Topla tuşu', 'Oklarla yürü, boşluk tuşuyla topla! Karoda kaç taş varsa o kadar bas.', { dunya: 'ay', harita: ['K.2..', '.#.#.', '..3.1'], nesne: 'gem_sapphire', palet: 'RDP', kod: [['tus_sag', 'kodro', 'R'], ['tus_asagi', 'kodro', 'D'], ['tus_bosluk', 'kodro', 'P']], oyna: 'Taşın üstüne git, boşluk tuşuna taş sayısı kadar bas!' }),
+    OL('Çizim tableti', 'Ok tuşları hazır. 1 tuşu kırmızı, 2 tuşu mavi yapsın! Sonra renkli merdiveni çiz.', { kim: 'orbi', dunya: 'laboratuvar', harita: ['O..', '...', '...'], boy: 4, ciz: 'kRmDkRmD', palet: 'kmy', kod: [['tus_sag', 'orbi', 'R', 'R'], ['tus_asagi', 'orbi', 'D', 'D'], ['tus_1', 'orbi', 'k'], ['tus_2', 'orbi', 'm']], oyna: 'Rengi seç, çiz! Kırmızı çizgiye kırmızı, mavi çizgiye mavi.', ipucu: ['1 tuşuna kırmızı damlayı, 2 tuşuna mavi damlayı tak.', 'Önce renk tuşuna bas, sonra ok tuşuna.'] }),
+    OL('Robot orkestrası', '1 davul, 2 zil, 3 düdük çalsın! Sonra üstteki ezgiyi çal.', { dunya: 'guverte', harita: ['K.O'], palet: '123', ezgi: '11231', kod: [['tus_1', 'kodro', '1'], ['tus_2', 'orbi', '2'], ['tus_3', 'kodro', '3']], oyna: 'Üstteki resimleri sırayla çal!' }),
+    OL('İki kişilik oyun', 'Arkadaşınla oyna! KODRO ok tuşlarıyla, ORBİ A ve D tuşlarıyla yürüsün.', { dunya: 'cayir', harita: ['*.K.*', '.....', '.....', '+.O.+'], nesne: 'gem_ruby', nesne2: 'gem_sapphire', oto: true, palet: 'RL', kod: [['tus_sol', 'kodro', 'L'], ['tus_sag', 'kodro', 'R'], ['tus_a', 'orbi', 'L'], ['tus_d', 'orbi', 'R']], oyna: 'Kırmızı taşlar KODRO’nun, mavi taşlar ORBİ’nin. Topla!' }),
+    OL('Kendi oyunum', 'Son görev! Kendi oyununu yap: dört yön tuşu, bir topla tuşu.', { dunya: 'uzay', harita: ['......', '.#..#.', '......', '..K...', '.#..#.', '......'], nesne: 'yildiz', rastgele: 5, palet: 'RLUDP', kod: [['tus_yukari', 'kodro', 'U'], ['tus_asagi', 'kodro', 'D'], ['tus_sol', 'kodro', 'L'], ['tus_sag', 'kodro', 'R'], ['tus_bosluk', 'kodro', 'P']], oyna: 'Oyunun hazır! Yıldızın üstüne git, boşluk tuşuyla topla. Beş yıldız!', bitti: 'Bu oyunu sen yaptın!' }),
   ]);
   Kodro.minikBlok = BLOK;
 })();

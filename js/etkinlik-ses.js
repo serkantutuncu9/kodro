@@ -49,11 +49,31 @@ Kodro.EtkinlikSes = (function () {
       vurus++; sonraki += sek;
     }
   }
+  // Genel çalıcı: bas (iki nota), akor vuruşları ve ezgi; salla: ikinci sekizliği geciktirir (swing)
+  const EZGILER = {
+    // Ev: yumuşak, sallanan bir caz yürüyüşü
+    ev: { hiz: 104, salla: .33, bas: [[48, 52], [45, 48], [50, 53], [43, 47]], akor: [[64, 67], [60, 64], [65, 69], [62, 65]], tip: 'triangle', ses: .07,
+      ezgi: [[0, 76, 0, 79, 81, 0, 79, 0], [76, 0, 72, 0, 74, 76, 0, 0], [0, 77, 0, 81, 84, 0, 81, 0], [79, 0, 74, 0, 77, 74, 0, 0], [84, 0, 83, 84, 0, 79, 0, 76], [0, 72, 0, 76, 81, 0, 0, 0], [77, 0, 81, 0, 77, 74, 0, 77], [79, 77, 74, 71, 72, 0, 0, 0]] },
+    // Park: ıslıkla çalınan neşeli bir yürüyüş
+    park: { hiz: 118, salla: 0, bas: [[43, 50], [48, 55], [50, 57], [43, 50]], akor: [[59, 62], [60, 64], [60, 66], [59, 62]], tip: 'sine', ses: .06, islik: 1,
+      ezgi: [[79, 0, 83, 0, 86, 0, 83, 0], [84, 0, 88, 86, 84, 0, 0, 0], [81, 0, 84, 0, 86, 0, 84, 81], [83, 0, 79, 0, 79, 0, 0, 0], [86, 86, 0, 83, 86, 0, 91, 0], [88, 0, 84, 0, 88, 0, 0, 0], [86, 84, 81, 0, 78, 0, 81, 0], [79, 0, 83, 79, 79, 0, 0, 0]] },
+  };
+  function planlaEzgi(E) {
+    const sek = 60 / E.hiz / 2;
+    while (sonraki < c.currentTime + .4) {
+      const o = Math.floor(vurus / 8) % 8, v = vurus % 8, g = Math.max(0, sonraki - c.currentTime) + (v % 2 ? sek * E.salla : 0), n = E.ezgi[o][v];
+      if (v === 0 || v === 4) ton(hz(E.bas[o % 4][v / 4]), .34, 'triangle', g, .11, muzik);
+      if (v === 2 || v === 6) E.akor[o % 4].forEach((m) => ton(hz(m), .12, 'sine', g, .04, muzik));
+      if (n) { if (E.islik) ton(hz(n), .24, 'sine', g, E.ses, muzik, hz(n) * 1.012); else marimba(n, g, E.ses, muzik); }
+      if (v % 2 === 1 && !n) gurultu(.03, 5200, 7000, .05, g, muzik);
+      vurus++; sonraki += sek;
+    }
+  }
   let tema = 'orman';
   function planla() {
     const konusuyor = window.speechSynthesis && speechSynthesis.speaking;
     muzik.gain.setTargetAtTime(konusuyor ? .12 : .5, c.currentTime, .15);
-    if (tema === 'kutup') planlaKutup(); else planlaOrman();
+    if (EZGILER[tema]) planlaEzgi(EZGILER[tema]); else if (tema === 'kutup') planlaKutup(); else planlaOrman();
   }
   function planlaOrman() {
     const sek = 60 / 96 / 2; // sekizlik

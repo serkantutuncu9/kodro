@@ -142,5 +142,18 @@ Kodro.Sound = (function () {
     tone(1318.5, 0.12, 'triangle', delaySec + 0.06, 0.14);
   }
 
-  return { unlock, step, turn, logoSting, laser, crash, fall, win, collect };
+  // 1. sınıf Ünite 9 (olaylar): çalgılar ve sahne sesleri
+  const SES = {
+    davul: () => { tone(150, 0.16, 'sine', 0, 0.55); tone(82, 0.3, 'sine', 0.02, 0.55); whoosh(0.07, 900, 300, 0.5); },
+    zil: () => { tone(1568, 0.7, 'sine', 0, 0.2); tone(2350, 0.5, 'sine', 0, 0.1); tone(3136, 0.3, 'sine', 0, 0.06); },
+    duduk: () => { [0, 0.07, 0.14, 0.21].forEach((g, i) => tone(i % 2 ? 1175 : 1047, 0.1, 'square', g, 0.07)); },
+    zipla: () => { tone(330, 0.1, 'triangle', 0, 0.2); tone(520, 0.12, 'triangle', 0.08, 0.2); tone(180, 0.08, 'triangle', 0.5, 0.25); },
+    kapi: () => { whoosh(0.5, 260, 900, 0.5); tone(880, 0.12, 'triangle', 0.48, 0.12); },
+    gece: () => { tone(660, 0.3, 'sine', 0, 0.12); tone(494, 0.45, 'sine', 0.18, 0.12); },
+    gunduz: () => { tone(494, 0.2, 'sine', 0, 0.12); tone(740, 0.4, 'sine', 0.15, 0.12); },
+    gizlen: () => { whoosh(0.4, 1800, 300, 0.5); }, gorun: () => { whoosh(0.35, 300, 1800, 0.45); tone(988, 0.25, 'triangle', 0.3, 0.13); },
+  };
+  function cal(ad) { if (SES[ad]) SES[ad](); }
+
+  return { cal, unlock, step, turn, logoSting, laser, crash, fall, win, collect };
 })();

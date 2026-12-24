@@ -13,7 +13,7 @@ const KRISTAL = 'items/kristal.svg';
 const SAHNE = {
   oo1: { resim: ['kedi', 'tavsan'] }, oo2: { resim: ['robot', 'penguen'] },
   oo3: { d: 'nebula', k: 'orbi/guiding', n: KRISTAL }, oo4: { d: 'sonbahar', k: 'kodro/yuruyor', n: KRISTAL }, oo5: { d: 'reaktor', k: 'orbi/guiding', n: KRISTAL }, oo6: { d: 'gol', k: 'kodro/yuruyor', n: KRISTAL }, oo7: { d: 'guverte', k: 'orbi/guiding', n: KRISTAL }, oo8: { d: 'uzayyolu', k: 'kodro/yuruyor', n: KRISTAL },
-  b1: { d: 'cayir', k: 'kodro/yuruyor', n: KRISTAL }, b2: { d: 'laboratuvar', k: 'kodro/idle_front', n: KRISTAL }, b3: { d: 'col', k: 'orbi/guiding', n: KRISTAL }, b4: { d: 'reaktor', k: 'kodro/yuruyor', n: KRISTAL }, b5: { d: 'nebula', k: 'orbi/guiding', n: KRISTAL }, b6: { d: 'uzay', k: 'orbi/guiding', n: KRISTAL },
+  b1: { d: 'cayir', k: 'kodro/yuruyor', n: KRISTAL }, b2: { d: 'laboratuvar', k: 'kodro/idle_front', n: KRISTAL }, b3: { d: 'col', k: 'orbi/guiding', n: KRISTAL }, b4: { d: 'reaktor', k: 'kodro/yuruyor', n: KRISTAL }, b5: { d: 'nebula', k: 'orbi/guiding', n: KRISTAL }, b6: { d: 'uzay', k: 'orbi/guiding', n: KRISTAL }, b7: { d: 'sonbahar', k: 'kodro/yuruyor', n: KRISTAL }, b8: { d: 'reaktor', k: 'orbi/guiding', n: KRISTAL }, b9: { d: 'uzay', k: 'kodro/emotion_celebrate', n: KRISTAL },
   ders1: { d: 'cayir', k: 'kodro/yuruyor', n: KRISTAL }, ders2: { d: 'uzay', k: 'orbi/guiding', n: 'items/gem_sapphire.svg' },
   ders3: { cizgi: '30,82 30,36 72,36 72,66 116,66 116,24', k: 'orbi/idle_front' }, ders4: { d: 'guverte', k: 'kodro/yuruyor', n: 'items/cip.svg' },
   ders5: { d: 'col', k: 'kodro/idle_front', n: 'items/gem_ruby.svg' }, ders6: { d: 'reaktor', k: 'kodro/yuruyor', n: 'items/fan.svg' },
