@@ -8,7 +8,7 @@ window.Kodro = window.Kodro || {};
 (function () {
   const HUCRE = 64, EN = 7, BOY = 4;
   const ANAHTAR = 'kodro_anlatim_v1';
-  const RENK = { hareket: '#4a9e84', donus: '#4c78a8', tekrar: '#9a55ad', kosul: '#b5653f', sensor: '#a08a3c', ciz: '#4a9e84', fonksiyon: '#7d4fc4', degisken: '#c2527e', topla: '#a08a3c', basla: '#a5734f', olay: '#c8862e', sag: '#3f9fd8', sol: '#9a6fd6', yukari: '#3fae68', asagi: '#ef8a3c', lazer: '#7d4fc4', al: '#e8a020' };
+  const RENK = { hareket: '#4a9e84', donus: '#4c78a8', tekrar: '#9a55ad', kosul: '#b5653f', sensor: '#a08a3c', ciz: '#4a9e84', fonksiyon: '#7d4fc4', degisken: '#c2527e', topla: '#a08a3c', basla: '#a5734f', olay: '#c8862e', sag: '#3f9fd8', sol: '#9a6fd6', yukari: '#3fae68', asagi: '#ef8a3c', lazer: '#7d4fc4', al: '#e8a020', ciz: '#13a88f', atla: '#5f6f8f', boya: '#3a4262' };
   // Okul öncesi ve 1. sınıf: anlatım cümleleri sesli okunur
   const kucukMu = (ders) => ((Kodro.sinifi && Kodro.sinifi(ders)) || {}).grade <= 1;
   const oku = (ders, metin) => { if (kucukMu(ders) && Kodro.sesliOku) Kodro.sesliOku(metin); };
@@ -106,8 +106,20 @@ window.Kodro = window.Kodro || {};
     const ilerle = (px) => { const r = (st.heading * Math.PI) / 180; return { x: st.x + px * Math.sin(r), y: st.y - px * Math.cos(r) }; };
     const duvarMi = (x, y) => (sahne.duvar || []).some((d) => d[0] === x && d[1] === y) || x < 0 || y < 0 || x >= EN || y >= BOY;
 
+    // 1. sınıf çizim sahnesi: hedef kesik çizgi, ORBİ kalem açıkken iz bırakır
+    let cizimKat = null, kalem = true, kalemRenk = '#2f8cff';
+    if (sahne.cizgi) {
+      const NS = 'http://www.w3.org/2000/svg', m = (v) => v * HUCRE + HUCRE / 2;
+      cizimKat = document.createElementNS(NS, 'svg');
+      cizimKat.setAttribute('class', 'anlatim-cizim'); cizimKat.setAttribute('viewBox', `0 0 ${EN * HUCRE} ${BOY * HUCRE}`);
+      alan.appendChild(cizimKat);
+      const cizgi = (x1, y1, x2, y2, stil) => { const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', m(x1)); l.setAttribute('y1', m(y1)); l.setAttribute('x2', m(x2)); l.setAttribute('y2', m(y2)); l.setAttribute('style', stil); cizimKat.appendChild(l); return l; };
+      sahne.cizgi.forEach(([x1, y1, x2, y2, r]) => { cizgi(x1, y1, x2, y2, 'stroke:rgba(12,18,48,.5);stroke-width:12'); cizgi(x1, y1, x2, y2, `stroke:${r || '#fff'};stroke-width:7;stroke-dasharray:9 8`); });
+      cizimKat._ciz = (x1, y1, x2, y2, ms) => { const l = cizgi(x1, y1, x2, y2, `stroke:${kalemRenk};stroke-width:10;filter:drop-shadow(0 0 5px ${kalemRenk})`); l.style.strokeDasharray = `${HUCRE} ${HUCRE}`; l.style.strokeDashoffset = HUCRE; l.style.transition = `stroke-dashoffset ${ms}ms linear`; requestAnimationFrame(() => requestAnimationFrame(() => { l.style.strokeDashoffset = 0; })); };
+    }
     const api = {
       bekle,
+      async kalem(acik) { canli(); kalem = acik; Kodro.Sound.turn(); kukla.nod && kukla.nod(); await bekle(450); },
       yan(no) { canli(); kod.querySelectorAll('.yanan').forEach((e) => e.classList.remove('yanan')); [].concat(no).forEach((n) => { const e = kod.querySelector(`[data-no="${n}"]`); if (e) e.classList.add('yanan'); }); },
       soz(t) { canli(); kok.querySelector('.anlatim-soz p').textContent = t; oku(acik && acik.ders, t); },
       rozet(t, tur = '') { canli(); if (rozet) rozet.remove(); rozet = t ? ekle(`anlatim-rozet zip ${tur}`, '', t) : null; },
@@ -118,6 +130,7 @@ window.Kodro = window.Kodro || {};
         canli();
         const [dx, dy] = YON[st.facing];
         if (duvarMi(st.x + dx, st.y + dy)) { kukla.render(st, metrik); kukla.bump(); Kodro.Sound.crash(); await bekle(600); return false; }
+        if (cizimKat && kalem) cizimKat._ciz(st.x, st.y, st.x + dx, st.y + dy, ms);
         st.x += dx; st.y += dy;
         kukla.render(st, metrik, { moveMs: ms });
         Kodro.Sound.step(sahne.kim, ms);
@@ -154,7 +167,7 @@ window.Kodro = window.Kodro || {};
       async don(derece, ms = 320) { canli(); await kaydir({ heading: st.heading + derece }, ms, () => kalemKoy(st.x, st.y, st.heading, false)); },
       async atla(px, ms = 380) { canli(); await kaydir(ilerle(px), ms, (s) => kalemKoy(st.x, st.y, st.heading, false, s)); },
       temizleCizim(yeni) { canli(); cizim.innerHTML = ''; Object.assign(st, yeni); kalemKoy(st.x, st.y, st.heading, false); },
-      renk(r) { st.renk = r; },
+      renk(r) { st.renk = r; kalemRenk = r; if (cizimKat) { canli(); Kodro.Sound.turn(); if (kukla.nod) kukla.nod(); return bekle(450); } },  // 1. sınıf çiziminde de kalem rengi
       // --- serbest sahne
       buyuk(html, zemin) { canli(); let b = alan.querySelector('.anlatim-buyuk'); if (!b) b = ekle('anlatim-buyuk'); b.innerHTML = html; if (zemin) b.style.background = zemin; return b; },
       kuklaHtml(kim, poz) { return `<div class="kukla">${Kodro.puppetSVG(kim, 'down', poz)}</div>`; },

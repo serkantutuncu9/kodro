@@ -142,3 +142,17 @@
 .ab:has(.ab-ok) { padding: 7px 22px; border-radius: 9px; font-size: 18px; }
 .ab::after { content: ''; position: absolute; left: 11px; bottom: -5px; width: 18px; height: 6px; background: var(--c); border-radius: 0 0 5px 5px; }
 .ab-c > .ab::after { left: 22px; }
+.anlatim-cizim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.anlatim-cizim line { stroke-linecap: round; }
+/* Kısa ekranlar (tarayıcı çubuklarıyla ~650 px kalan okul dizüstüleri): anlatım kaydırmadan sığsın, düğmeler hep görünsün */
+@media (max-height: 720px) {
+  .anlatim-ust { padding: 7px 18px; }
+  .anlatim-soz { padding: 8px 22px 4px; }
+  .anlatim-soz img { width: 60px; height: 60px; }
+  .anlatim-soz p { min-height: 48px; padding: 7px 16px; font-size: 17px; line-height: 1.3; }
+  .anlatim-kod { padding: 8px 14px; }
+  .ab .ab-ok { width: 30px; height: 30px; }
+  .ab .ab-ok.genis { width: 40px; }
+  .ab:has(.ab-ok) { padding: 5px 20px; }
+  .anlatim-alt { position: sticky; bottom: 0; z-index: 3; padding: 6px 22px 10px; background: #f4f6fc; }
+}

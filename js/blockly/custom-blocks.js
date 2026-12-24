@@ -48,6 +48,14 @@ const SEPET_TURLERI = ['kristal', 'gem_ruby', 'gem_sapphire', 'gem_peridot', 'ge
 Kodro.sepetTurleri = SEPET_TURLERI;
 const NESNE_ADI = { kristal: 'kristal', gem_ruby: 'kırmızı taş', gem_sapphire: 'mavi taş', gem_peridot: 'yeşil taş', gem_diamond: 'elmas', cip: 'çip' };
 Kodro.nesneAdi = NESNE_ADI;
+// 1. sınıf çizim (ORBİ): çiz = kalem ve arkasında düz çizgi, atla = kesik
+// çizgili zıplama yayı, renk = yalnız renkli bir boya damlası. Yazı yok.
+const cizSimgesi = simge('<path d="M7 51H38" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g transform="rotate(-42 38 30)"><rect x="25" y="23" width="27" height="13" rx="3" fill="#fff" stroke="#16223f" stroke-opacity=".4" stroke-width="2.4"/><rect x="45" y="23" width="7" height="13" rx="2" fill="#ff9ab8"/><path d="M25 23L13 29.5 25 36Z" fill="#ffd9a0" stroke="#16223f" stroke-opacity=".4" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 29.5L18 26.8V32.2Z" fill="#16223f"/></g>');
+const atlaSimgesi = simge('<path d="M8 50Q29 0 49 42" fill="none" stroke="#fff" stroke-width="5.5" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M40 39L52 47 54 33Z" fill="#fff"/><circle cx="8" cy="51" r="4" fill="#fff"/>');
+const RENKLER = { kirmizi: ['#ff4d4f', 'kırmızı'], mavi: ['#2f8cff', 'mavi'], yesil: ['#22c55e', 'yeşil'], sari: ['#ffc400', 'sarı'] };
+Kodro.cizimRenkleri = RENKLER;
+const renkSimgesi = (r) => simge(`<path d="M30 5C30 5 11 28 11 38a19 19 0 0 0 38 0C49 28 30 5 30 5Z" fill="${r}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M20 37a10 10 0 0 0 6 10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".75"/>`);
+Kodro.cizSimgesi = cizSimgesi; Kodro.atlaSimgesi = atlaSimgesi; Kodro.renkSimgesi = renkSimgesi;
 const baslaSimgesi = simge('<path d="M18 10L48 30 18 50Z" fill="#fff" stroke="#16223f" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>');
 
 function registerCustomBlocks() {
@@ -65,6 +73,24 @@ function registerCustomBlocks() {
       },
     };
   });
+
+  // 1. sınıf çizim blokları: çiz / atla (sonraki oklar çizer ya da çizmez) ve renkler
+  const ikonBlok = (ad, resim, yazi, renk, ipucu) => {
+    Blockly.Blocks[ad] = {
+      init: function () {
+        const g = this.appendDummyInput(), b = ikonlu ? 40 : 22;
+        g.appendField(new Blockly.FieldImage(resim, b, b, yazi));
+        if (ikonlu) g.appendField(new Blockly.FieldLabel('\u00a0\u00a0\u00a0')); else g.appendField(yazi);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour(renk);
+        this.setTooltip(ipucu);
+      },
+    };
+  };
+  ikonBlok('ciz_ok', cizSimgesi, 'çiz', '#13a88f', 'Bundan sonraki oklar çizgi çizer');
+  ikonBlok('atla_ok', atlaSimgesi, 'atla', '#5f6f8f', 'Bundan sonraki oklar çizmeden gider');
+  Object.entries(RENKLER).forEach(([k, [r, ad]]) => ikonBlok(`renk_${k}`, renkSimgesi(r), ad, '#3a4262', `Kalemin rengi ${ad} olur`));
 
   // Okul öncesi "topla": karakterin durduğu karodaki nesnelerden BİRİNİ alır
   Blockly.Blocks['topla_ok'] = {
@@ -724,6 +750,14 @@ function registerCustomBlocks() {
   Object.entries(YON_BLOKLARI).forEach(([ad, [yon]]) => {
     gen.forBlock[ad] = () => `program.push({type:'git_yon', value:'${yon}'});\n`;
     Blockly.Python.forBlock[ad] = () => `move${yon[0].toUpperCase()}${yon.slice(1)}()\n`;
+  });
+  gen.forBlock['ciz_ok'] = () => "program.push({type:'kalem', acik:true});\n";
+  gen.forBlock['atla_ok'] = () => "program.push({type:'kalem', acik:false});\n";
+  Blockly.Python.forBlock['ciz_ok'] = () => 'penDown()\n';
+  Blockly.Python.forBlock['atla_ok'] = () => 'penUp()\n';
+  Object.entries(RENKLER).forEach(([k, [r]]) => {
+    gen.forBlock[`renk_${k}`] = () => `program.push({type:'renk', renk:'${r}'});\n`;
+    Blockly.Python.forBlock[`renk_${k}`] = () => `setColor('${k}')\n`;
   });
   gen.forBlock['geri_git'] = () => Kodro._interpretedMode
     ? "yield {result: engine.moveBackward(), cmd: {type:'geri_git'}};\n"

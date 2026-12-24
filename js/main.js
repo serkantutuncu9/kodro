@@ -460,6 +460,7 @@ function loadLevel(levelKey, useSaved = true) {
     buildGrid(currentLevel);
     sizeGridToFit();
     renderCharacter(engine.getState());
+    cizimHazirla();
 
     // respawnMs olan seviyelerde, toplanan bir eşyanın ekranda ne zaman
     // tekrar belireceği program yürütmesinden BAĞIMSIZ (gerçek saat) —
@@ -535,7 +536,9 @@ function loadLevel(levelKey, useSaved = true) {
       }
 
       if (cmd && (cmd.type === 'saga_don' || cmd.type === 'sola_don')) Kodro.Sound.turn();
+      if (cmd && (cmd.type === 'kalem' || cmd.type === 'renk')) { Kodro.Sound.turn(); if (character) character.nod(); cizimKalemGoster(); return; }
       renderCharacter(state, { moveMs: stepMotionMs(), reverse: !!cmd && cmd.type === 'geri_git' });
+      if (currentLevel.cizim && result && result.cizgi) cizimEkle(result.cizgi, stepMotionMs());
       if (currentLevel.yigin) yiginUstu(state.x, state.y, character ? character.untilArrival() : 0);
       if (result && (result.itemCollected || (cmd && (cmd.type === 'nesne_topla' || cmd.type === 'topla') && result.success))) character.collect();
       if (result && result.itemCollected) {
@@ -606,6 +609,80 @@ function refreshRespawnableItems() {
     cell.classList.toggle('collected', stillHidden);
   });
 }
+
+// ---------------------------------------------------------------------------
+// 1. sınıf çizim (Ünite 5): ızgaranın üstünde bir SVG katmanı. Hedef şekil
+// kesik çizgiyle, ORBİ'nin çizdiği çizgiler parlayan renkle görünür. Çizgiler
+// karo ortalarından geçer; konumlar her çizimde hücrelerden ölçülür (yeniden
+// boyutlanınca da doğru kalsın diye).
+let cizimSvg = null;
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function cizimHazirla() {
+  if (cizimSvg) { cizimSvg.remove(); cizimSvg = null; }
+  if (!currentLevel || !currentLevel.cizim) return;
+  cizimSvg = document.createElementNS(SVG_NS, 'svg');
+  cizimSvg.setAttribute('class', 'cizim-katman');
+  gridWrapperEl.appendChild(cizimSvg);
+  cizimCiz();
+}
+function cizimMerkez(x, y) {
+  const c = gridEl.children[y * currentLevel.gridSize + x], r = c.getBoundingClientRect(), w = gridWrapperEl.getBoundingClientRect();
+  return { x: r.left - w.left + r.width / 2, y: r.top - w.top + r.height / 2, k: r.width };
+}
+function cizimCizgi(p, sinif, renk, gen) {
+  const a = cizimMerkez(p.x1, p.y1), b = cizimMerkez(p.x2, p.y2), l = document.createElementNS(SVG_NS, 'line');
+  l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', b.x); l.setAttribute('y2', b.y);
+  l.setAttribute('class', sinif); l.style.stroke = renk; l.style.strokeWidth = `${a.k * gen}px`;
+  l.dataset.anahtar = Kodro.GridEngine.parcaAnahtar(p);
+  return l;
+}
+function cizimCiz() {
+  if (!cizimSvg) return;
+  cizimSvg.innerHTML = '';
+  const { hedef, renkli } = currentLevel.cizim, k = cizimMerkez(0, 0).k;
+  const g = (ad) => { const e = document.createElementNS(SVG_NS, 'g'); e.setAttribute('class', ad); cizimSvg.appendChild(e); return e; };
+  const hg = g('cizim-hedef'), ng = g('cizim-nokta'); g('cizim-cizilen');
+  hedef.forEach((p) => {
+    hg.appendChild(cizimCizgi(p, 'hedef-alt', 'rgba(12,18,48,.55)', 0.2));
+    const l = cizimCizgi(p, 'hedef', renkli ? p.renk : '#ffffff', 0.12);
+    l.style.strokeDasharray = `${k * 0.14} ${k * 0.12}`;
+    hg.appendChild(l);
+  });
+  // Köşe ve uç noktaları: çocuk kareleri sayabilsin
+  const noktalar = new Set(); hedef.forEach((p) => { noktalar.add(`${p.x1},${p.y1}`); noktalar.add(`${p.x2},${p.y2}`); });
+  noktalar.forEach((n) => { const [x, y] = n.split(',').map(Number), m = cizimMerkez(x, y), c = document.createElementNS(SVG_NS, 'circle'); c.setAttribute('cx', m.x); c.setAttribute('cy', m.y); c.setAttribute('r', k * 0.08); ng.appendChild(c); });
+  (engine && engine.cizgiler ? engine.cizgiler : []).forEach((p) => cizimEkle(p, 0));
+}
+function cizimEkle(p, ms) {
+  if (!cizimSvg) return;
+  const l = cizimCizgi(p, 'cizilen', p.renk, 0.17), uz = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value);
+  l.style.setProperty('--parilti', p.renk);
+  if (ms > 0) {
+    l.style.strokeDasharray = `${uz} ${uz}`; l.style.strokeDashoffset = `${uz}`;
+    l.style.transition = `stroke-dashoffset ${ms}ms linear`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { l.style.strokeDashoffset = '0'; }));
+  }
+  cizimSvg.querySelector('.cizim-cizilen').appendChild(l);
+  if (ms > 0 && Kodro.Sound.laser) Kodro.Sound.laser(Math.min(0.4, ms / 1000));
+}
+// Kalem ya da renk değişince ORBİ'nin üstünde küçük bir simge belirir
+function cizimKalemGoster() {
+  if (!engine || !engine.cizim) return;
+  const m = cizimMerkez(engine.x, engine.y), e = document.createElement('img');
+  e.className = 'cizim-kalem-ipucu';
+  e.src = engine.kalem ? Kodro.cizSimgesi : Kodro.atlaSimgesi;
+  if (engine.kalem && engine.renk) e.style.background = engine.renk;
+  e.style.left = `${m.x}px`; e.style.top = `${m.y - m.k * 0.7}px`; e.style.width = e.style.height = `${m.k * 0.5}px`;
+  gridWrapperEl.appendChild(e);
+  setTimeout(() => e.remove(), 900);
+}
+function cizimSonucGoster(f) {
+  if (!cizimSvg) return;
+  f.eksik.forEach((a) => cizimSvg.querySelectorAll(`.hedef[data-anahtar="${a}"]`).forEach((l) => l.classList.add('eksik')));
+  f.fazla.forEach((a) => cizimSvg.querySelectorAll(`.cizilen[data-anahtar="${a}"]`).forEach((l) => l.classList.add('hatali')));
+  f.renk.forEach((a) => cizimSvg.querySelectorAll(`.cizilen[data-anahtar="${a}"]`).forEach((l) => l.classList.add('renk-hatali')));
+}
+if (window.ResizeObserver) new ResizeObserver(() => { if (cizimSvg) requestAnimationFrame(cizimCiz); }).observe(gridEl);
 
 // Okul öncesi yığınları: karakterin durduğu karodaki taşlar ayak ucuna dizilir
 let yiginZaman = null;
@@ -906,10 +983,14 @@ function siradakiHamle() {
   if (!workspace || (executor && executor.isRunning) || workspace.isDragging() || !winModalEl.hidden || runBtn.style.display === 'none') return null;
   const calistir = { tip: 'tik', a: { x: runBtn.getBoundingClientRect().left + runBtn.offsetWidth / 2, y: runBtn.getBoundingClientRect().top + 24 } };
   if (currentLevel.mode === 'yapboz') {
-    if (yapbozTamamMi()) return calistir;
+    if (yapbozTamamMi()) return null; // resim tamam: bölüm kendiliğinden biter
     for (const [ad, n] of currentLevel.resimler) {
       const p = yapbozParcalari.filter((q) => q.ad === ad && !q.fazla).sort((a, b) => a.i - b.i);
-      for (let i = 1; i < n; i++) if (p[i - 1].blok.getNextBlock() !== p[i].blok) { const a = blokKutu(p[i].blok), s = ekranda(p[i - 1].blok.nextConnection); return { tip: 'surukle', a, b: { x: s.x + 26, y: s.y + a.dy } }; }
+      for (let i = 1; i < n; i++) if (p[i - 1].blok.getNextBlock() !== p[i].blok) {
+        // Üstteki parça ötekinin altına takılmışsa önce onu ayır (yoksa bütün kule birlikte sürüklenir)
+        const ust = p[i - 1].blok;
+        if (p[i].blok.getDescendants(false).includes(ust)) { const a = blokKutu(ust), s = ekranda(yapbozBosYer(ust)); return { tip: 'surukle', a, b: { x: s.x + 26, y: s.y + a.dy } }; }
+        const a = blokKutu(p[i].blok), s = ekranda(p[i - 1].blok.nextConnection); return { tip: 'surukle', a, b: { x: s.x + 26, y: s.y + a.dy } }; }
       const yabanci = p[0].blok.getPreviousBlock() ? p[0].blok : p[n - 1].blok.getNextBlock();
       if (yabanci) { const a = blokKutu(yabanci); const y = yapbozBosYer(yabanci), s = ekranda(y); return { tip: 'surukle', a, b: { x: s.x + 26, y: s.y + a.dy } }; }
     }
@@ -1065,9 +1146,11 @@ function oyunCalistir() {
 
 // ---------- Blok yapbozu (okul öncesi Ünite 1–2) ----------
 // Parçalar gerçek Blockly blokları: dolguları resmin kendi dilimi. Resim
-// doğru sırada takılınca Çalıştır onaylar ve sağdaki örnek canlanır.
+// doğru sırada takılınca bölüm kendiliğinden biter (Çalıştır düğmesi yok).
 let yapbozParcalari = [];
+let yapbozBitti = false, yapbozZaman = null;
 function yapbozKur() {
+  yapbozBitti = false; clearTimeout(yapbozZaman);
   engine = null; character = null; drawPuppet = null;
   if (drawScene) drawScene.stopBobbing();
   executor = { isRunning: false, destroy() {}, pause() {}, setSpeed() {} };
@@ -1108,14 +1191,18 @@ function yapbozKur() {
   Blockly.Events.enable();
   yapbozParcalari = sira;
   workspace.addChangeListener((e) => {
-    runBtn.classList.toggle('hazir', yapbozTamamMi());
     if (geriBildirimTimer && e.type === 'move') goreviGoster();
-    if (e.type === 'drag' && !e.isStart) yapbozAyir(workspace.getBlockById(e.blockId));
+    if (e.type !== 'drag') return;
+    if (e.isStart) { clearTimeout(yapbozZaman); if (solveStartTime === null) solveStartTime = Date.now(); return; }
+    yapbozAyir(workspace.getBlockById(e.blockId));
+    // Parça yerine otursun, sonra bak: tamamsa kutla, hepsi yanlış takıldıysa uyar
+    clearTimeout(yapbozZaman);
+    yapbozZaman = setTimeout(yapbozBak, 350);
   });
   codingToolbarTitleEl.textContent = 'Kodlama Alanı';
   codingToolbarTitleEl.classList.remove('count-ok', 'count-over');
-  setStatus('Blokları tak, sonra "Çalıştır"a bas');
-  runBtn.textContent = '▶ Çalıştır'; runBtn.classList.remove('hazir');
+  setStatus('Blokları tak, resmi tamamla');
+  runBtn.classList.remove('hazir');
   setControlsState('idle');
 }
 // Bir yığın ötekinin üstüne binmesin: sığdığı ilk boş yere kayar
@@ -1136,13 +1223,27 @@ function yapbozAyir(blok) {
     b.moveBy(y.x - s.x, y.y - s.y);
   });
 }
-function yapbozTamamMi() {
-  return currentLevel.resimler.every(([ad, n]) => yapbozParcalari.some((p) => {
+function yapbozResimTamam([ad, n]) {
+  return yapbozParcalari.some((p) => {
     if (p.ad !== ad || p.i !== 0 || p.fazla || p.blok.getPreviousBlock()) return false;
     let b = p.blok;
     for (let i = 0; i < n; i++) { const q = b && yapbozParcalari.find((s) => s.blok === b); if (!q || q.ad !== ad || q.i !== i || q.fazla) return false; b = b.getNextBlock(); }
     return !b;
-  }));
+  });
+}
+const yapbozTamamMi = () => currentLevel.resimler.every(yapbozResimTamam);
+function yapbozBak() {
+  if (currentLevel.mode !== 'yapboz' || !workspace || workspace.isDragging()) return;
+  // Birden çok resim varsa biten resim hemen canlanır
+  currentLevel.resimler.forEach((r) => {
+    const o = yapbozEl.querySelector(`[data-ad="${r[0]}"]`), tamam = yapbozResimTamam(r);
+    if (tamam && !o.classList.contains('canli') && !yapbozTamamMi()) Kodro.Sound.collect();
+    o.classList.toggle('canli', tamam);
+  });
+  if (yapbozTamamMi()) { if (!yapbozBitti) { yapbozBitti = true; yapbozKontrol(); } return; }
+  yapbozBitti = false;
+  const tekYabanci = (b) => !b.getNextBlock() && yapbozParcalari.some((p) => p.blok === b && p.fazla);
+  if (workspace.getTopBlocks(false).filter((b) => !tekYabanci(b)).length <= currentLevel.resimler.length) yapbozKontrol();
 }
 function yapbozKontrol() {
   if (winModalTimerId || !winModalEl.hidden) return;
@@ -1275,6 +1376,15 @@ function onProgramFinished(status, crashReason) {
     return;
   }
 
+  if (status === 'incomplete' && currentLevel.cizim) {
+    const f = engine.cizimFark();
+    if (crashReason === 'cizim-fazla') { setStatus('Şeklin dışına çizdin!'); soyle(`${name} kesik çizgi olmayan yere de çizdi. Orada zıplayan atla bloğunu kullan, ya da fazla oku çıkar.`); }
+    else if (crashReason === 'cizim-renk') { setStatus('Renk yanlış!'); soyle('Şekil tamam ama bazı çizgilerin rengi farklı. Kesik çizgilerin rengine bak, boya damlasıyla doğru rengi seç.'); }
+    else { setStatus('Şekil eksik!'); soyle(`Bazı kesik çizgiler hâlâ boş. Kareleri say: ${name} hepsinin üstünden geçmeli.`); }
+    cizimSonucGoster(f);
+    gorevKukla('sad');
+    return;
+  }
   if (status === 'incomplete') {
     // Yığınlı-nesne seviyesi: program çarpmadan bitti ama bazı nesneler
     // hâlâ orada duruyor — kazanmak için hepsinin toplanması gerekiyor.
@@ -1339,6 +1449,7 @@ resetBtn.addEventListener('click', () => {
     character.fadeIn();
     sizeGridToFit();
     renderCharacter(engine.getState());
+    cizimCiz();
   }
   const goalCellEl = gridEl.querySelector('.grid-cell.goal');
   if (goalCellEl) goalCellEl.classList.remove('collected');
@@ -1361,6 +1472,7 @@ function ensureFreshRun() {
   } else {
     character.fadeIn();
     renderCharacter(engine.getState());
+    cizimCiz();
     resetItemBadges();
     if (currentLevel.collectGoal) collectProgressCountEl.textContent = '0';
   }

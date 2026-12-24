@@ -48,6 +48,10 @@ class GridEngine {
     // bundan etkilenmiyor, sadece stackedItems=true olan seviyelerde devrede.
     this.stackedItems = levelConfig.stackedItems === true;
     this.tamSayi = levelConfig.yigin === true;
+    // 1. sınıf çizim: ORBİ karo karo ilerlerken kalem açıksa iz bırakır.
+    // cizim.hedef: [{x1,y1,x2,y2,renk}] — kazanma program bitince, çizilenle
+    // hedef karşılaştırılarak belirlenir (sıra ve yön önemli değil).
+    this.cizim = levelConfig.cizim || null;
     this.reset();
   }
 
@@ -68,6 +72,32 @@ class GridEngine {
     // — respawnMs ile birlikte kullanılıyor, "ne zaman tekrar hazır olacak"ı belirler.
     this.itemState = {};
     this.totalCollected = 0;
+    if (this.cizim) { this.kalem = true; this.renk = this.cizim.ilkRenk; this.cizgiler = []; }
+  }
+
+  kalemAyarla(acik) {
+    if (this.status !== 'running') return { success: false, reason: 'already-ended' };
+    this.kalem = acik;
+    return { success: true, kalem: acik };
+  }
+
+  renkAyarla(renk) {
+    if (this.status !== 'running') return { success: false, reason: 'already-ended' };
+    this.renk = renk;
+    return { success: true, renk };
+  }
+
+  // Çizgi parçasının yönsüz anahtarı: "1,2-2,2"
+  static parcaAnahtar(p) { const a = `${p.x1},${p.y1}`, b = `${p.x2},${p.y2}`; return a < b ? `${a}-${b}` : `${b}-${a}`; }
+
+  // Hedefle karşılaştır: eksik, fazla ve rengi yanlış parçalar
+  cizimFark() {
+    const hedef = new Map(this.cizim.hedef.map((p) => [GridEngine.parcaAnahtar(p), p.renk]));
+    const cizilen = new Map(); this.cizgiler.forEach((p) => cizilen.set(GridEngine.parcaAnahtar(p), p.renk));
+    const eksik = [...hedef.keys()].filter((k) => !cizilen.has(k));
+    const fazla = [...cizilen.keys()].filter((k) => !hedef.has(k));
+    const renk = this.cizim.renkli ? [...hedef.keys()].filter((k) => cizilen.has(k) && cizilen.get(k) !== hedef.get(k)) : [];
+    return { eksik, fazla, renk };
   }
 
   getObstacleAt(x, y) {
@@ -128,6 +158,8 @@ class GridEngine {
     }
 
     // Boş hücre veya çukur — Kodro hücreye giriyor.
+    let cizgi = null;
+    if (this.cizim && this.kalem) { cizgi = { x1: this.x, y1: this.y, x2: nx, y2: ny, renk: this.renk }; this.cizgiler.push(cizgi); }
     this.x = nx;
     this.y = ny;
 
@@ -167,7 +199,7 @@ class GridEngine {
     } else if (this.checkGoal()) {
       this.status = 'won';
     }
-    return { success: true, itemCollected };
+    return { success: true, itemCollected, cizgi };
   }
 
   // "N tane topla" — KODRO'nun ŞU AN bulunduğu hücredeki yığından N tane
@@ -216,7 +248,14 @@ class GridEngine {
   }
 
   onProgramComplete() {
-    if (this.status !== 'running' || !this.stackedItems) return;
+    if (this.status !== 'running') return;
+    if (this.cizim) {
+      const f = this.cizimFark();
+      if (!f.eksik.length && !f.fazla.length && !f.renk.length) this.status = 'won';
+      else { this.status = 'incomplete'; this.crashReason = f.fazla.length ? 'cizim-fazla' : f.renk.length ? 'cizim-renk' : 'cizim-eksik'; }
+      return;
+    }
+    if (!this.stackedItems) return;
     const allCollected = this.items.every((it) => (this.itemCounts[it.id] ?? 0) <= 0);
     this.status = allCollected ? 'won' : 'incomplete';
   }

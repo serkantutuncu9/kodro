@@ -982,7 +982,7 @@ body {
 .yapboz-sahne.salla { animation: win-avatar-bounce 0.3s 2; }
 .yapboz-blok > .blocklyPathLight, .yapboz-blok > .blocklyPathDark { display: none; }
 .yapboz-blok > .blocklyPath { stroke: #16223f; stroke-width: 2.5px; }
-.yapboz-modu #step-btn, .yapboz-modu .coding-toolbar-blocks, .yapboz-modu #view-code-btn { display: none !important; }
+.yapboz-modu #run-btn, .yapboz-modu #step-btn, .yapboz-modu .coding-toolbar-blocks, .yapboz-modu #view-code-btn { display: none !important; }
 
 /* Okul öncesi: sayı ve kod metni göstermeden sade */
 [data-sinif='0'] #view-code-btn, [data-sinif='0'] .win-stat-line, [data-sinif='0'] #code-toggle-btn, [data-sinif='0'] .code-inline-wrap, [data-sinif='0'] #collect-progress { display: none !important; }
@@ -1161,3 +1161,16 @@ body {
 @keyframes kivilcim { 0%, 100% { opacity: 0; } 8% { opacity: 1; transform: scale(1.15); } 16% { opacity: .2; } 22% { opacity: .9; transform: scale(.8); } 30% { opacity: 0; } }
 #game-grid.dunya-uzayyolu .su-halka { border-color: rgba(150, 230, 255, .9); border-style: dashed; }
 .uzay-zemin .hucre { border-radius: 10px; }
+
+/* ---- 1. sınıf çizim katmanı ---- */
+.cizim-katman { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+.cizim-katman line { stroke-linecap: round; fill: none; }
+.cizim-katman .cizim-nokta circle { fill: #fff; stroke: rgba(12,18,48,.55); stroke-width: 2; }
+.cizim-katman .cizilen { filter: drop-shadow(0 0 5px var(--parilti)) drop-shadow(0 0 2px #fff); }
+.cizim-katman .hedef.eksik { animation: cizim-eksik .7s ease-in-out 4; stroke: #ffd23f !important; }
+@keyframes cizim-eksik { 50% { opacity: .2; } }
+.cizim-katman .cizilen.hatali { animation: cizim-hata .5s ease-in-out 5; stroke: #ff3b3b !important; }
+@keyframes cizim-hata { 50% { opacity: .25; } }
+.cizim-katman .cizilen.renk-hatali { animation: cizim-hata .5s ease-in-out 6; filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px #fff) drop-shadow(0 0 3px #fff); }
+.cizim-kalem-ipucu { position: absolute; z-index: 6; transform: translate(-50%, -50%); border-radius: 50%; background: #13a88f; padding: 4px; box-shadow: 0 3px 8px rgba(0,0,0,.3); pointer-events: none; animation: kalem-ipucu .9s ease-out forwards; }
+@keyframes kalem-ipucu { 0% { transform: translate(-50%, -20%) scale(.4); opacity: 0; } 25% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(-50%, -90%) scale(1); opacity: 0; } }

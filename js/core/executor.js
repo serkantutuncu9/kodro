@@ -94,6 +94,10 @@ class Executor {
     switch (cmd.type) {
       case 'ileri_git':
         return this.engine.moveForward();
+      case 'kalem':
+        return this.engine.kalemAyarla(cmd.acik);
+      case 'renk':
+        return this.engine.renkAyarla(cmd.renk);
       case 'topla':
         return this.engine.collect(1, cmd.tur);
       case 'git_yon':
