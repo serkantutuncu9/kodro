@@ -955,3 +955,6 @@ body {
 .hp-etk-hepsi { display: block; width: max-content; margin: 28px auto 0; font-weight: 700; font-size: 17px; color: var(--navy); }
 @media (max-width: 1180px) { .hp-etk-izgara { margin: 0 32px; } }
 @media (max-width: 900px) { .hp-etk-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 20px; gap: 18px 14px; } .hp-etk-kart b { font-size: 20px; } }
+/* Klavye Yarışı kartı (ana sayfa) */
+.hp-etk-dunya b { white-space: nowrap; }
+.hp-etk-dunya.klavye { background: #0f6a70; box-shadow: 0 8px 0 #0a4d53; } .hp-etk-dunya.klavye span { align-items: center; gap: 8px; } .hp-etk-dunya.klavye img { flex: 0 0 68px; height: 68px; border-radius: 0; box-shadow: none; } .hp-etk-dunya.klavye i { flex: 0 1 46px; display: grid; place-items: center; height: 44px; padding-top: 3px; box-sizing: border-box; border-radius: 10px; background: #fffaf0; box-shadow: 0 5px 0 #c9bea4; color: #16223f; font: 800 25px/1 'Baloo 2', 'Segoe UI', sans-serif; } .hp-etk-dunya.klavye i:nth-of-type(-n+2) { background: #ffc22e; box-shadow: 0 1px 0 #c98f0c; translate: 0 4px; }
