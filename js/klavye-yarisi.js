@@ -70,11 +70,10 @@
   // ---------------------------------------------------------------- giriş
   function giris() {
     dur(); document.querySelectorAll('.kfeti').forEach((k) => k.remove()); govde.dataset.ekran = 'giris'; $('ky-sure').hidden = $('ky-klavye').hidden = true;
-    if (!kod) yeniKod();
     const sec = (ad, deger, secili, ic) => `<label><input type="radio" name="${ad}" value="${deger}" ${String(secili) === String(deger) ? 'checked' : ''}><span>${ic}</span></label>`;
     sahne.innerHTML = `<form class="giris" autocomplete="off">
       <div class="giris-ad"><h1 aria-label="Klavye Yarışı">${[...'KLAVYE'].map((h) => tus(h)).join('')}<span>Yarışı</span></h1><p>Kelimeleri yaz, robotunu koştur. Her doğru harf bir metre!</p>
-        <div class="giris-robot" aria-hidden="true"><img src="${resim('kodro', 'yuruyor')}" alt=""><img src="${resim('orbi', 'yuruyor')}" alt=""></div></div>
+        <div class="katil"><label for="kod">Yarış kodunu buraya yaz</label><input id="kod" type="text" inputmode="numeric" maxlength="4" placeholder="0000" value="${ayar.mod === 'sinif' && kod ? kod : ''}" aria-describedby="kod-not"><small id="kod-not"></small></div></div>
       <fieldset class="modlar"><legend>Kiminle yarışacaksın?</legend>
         ${sec('mod', 'tek', ayar.mod, '<b>Tek başıma</b>Rekorunu geç')}${sec('mod', 'sira', ayar.mod, '<b>Sırayla</b>Aynı bilgisayarda, 2–6 kişi')}${sec('mod', 'sinif', ayar.mod, '<b>Bütün sınıf</b>Herkes kendi bilgisayarında')}</fieldset>
       <div class="kim"></div>
@@ -87,36 +86,40 @@
     const adKutu = (d, i, yer) => `<input class="ad" type="text" maxlength="12" value="${kacis(d)}" data-i="${i}" placeholder="${yer}" aria-label="${yer}" spellcheck="false">`;
     function kimCiz() {
       if (ayar.mod === 'sira') kim.innerHTML = `<div class="adlar">${ayar.adlar.map((a, i) => `<span class="yarisci" style="--r:${RENK[i]}"><img src="${resim(i % 2 ? 'orbi' : 'kodro', 'idle_front')}" alt="">${adKutu(a, i, `Yarışçı ${i + 1}`)}${ayar.adlar.length > 2 ? `<button type="button" data-sil="${i}" aria-label="${i + 1}. yarışçıyı çıkar">×</button>` : ''}</span>`).join('')}${ayar.adlar.length < 6 ? '<button type="button" class="ekle">+ Yarışçı ekle</button>' : ''}</div>`;
-      else kim.innerHTML = `<div class="tekli">${robotSec()}${adKutu(ayar.ad, -1, 'Adın')}${ayar.mod === 'sinif' ? `<label class="kod"><span>Yarış kodu</span><input id="kod" type="text" inputmode="numeric" maxlength="4" value="${kod}" aria-describedby="kod-not"></label><small id="kod-not">Öğretmen kodu tahtaya yazar. Aynı kodu giren herkese aynı kelimeler gelir.</small>` : ''}</div>`;
+      else kim.innerHTML = `<div class="tekli">${robotSec()}${adKutu(ayar.ad, -1, 'Adın')}${ayar.mod === 'sinif' ? '<button type="button" class="ikinci" id="kod-ver">Öğretmen: yeni kod ver</button><small>Aynı kodu yazan herkese aynı kelimeler gelir.</small>' : ''}</div>`;
     }
     const rekorCiz = () => { const r = rekorlar(); form.querySelector('.rekor').innerHTML = r.length ? `<b>Bu bilgisayarın en iyileri</b><ol>${r.slice(0, 3).map((x) => `<li><span>${kacis(x.ad)}</span> ${x.metre} m</li>`).join('')}</ol><button type="button" class="temizle">Temizle</button>` : '<b>Bu seviyede henüz rekor yok.</b>'; };
     const seviyeCiz = () => {
       const g = grup(ayar.seviye);
       form.querySelector('.seviyeler').innerHTML = `<legend>Kelimeler</legend><div class="gruplar">${[['genel', 'Genel'], ['ilkokul', 'İlkokul']].map(([k, ad]) => `<label><input type="radio" name="grup" value="${k}" ${k === g ? 'checked' : ''}><span>${ad}</span></label>`).join('')}</div>${SEVIYE.filter((x) => x[3] === g).map(([k, ad, o]) => sec('seviye', k, ayar.seviye, `<b>${ad}</b>${o}`)).join('')}`;
     };
-    seviyeCiz(); kimCiz(); rekorCiz();
+    const kodNot = (m) => { const q = $('kod'), v = q.value.length === 4; form.querySelector('.katil').classList.toggle('tamam', v && kodGecer(+q.value)); $('kod-not').textContent = m || (v && kodGecer(+q.value) ? 'Kod tamam! Adını yaz, yarışa başla.' : ayar.mod === 'sinif' ? 'Tahtadaki dört rakam' : 'Öğretmenin verdiyse'); };
+    const kodYaz = () => { $('kod').value = kod || ''; $('kod').classList.remove('hatali'); kodNot(); };
+    seviyeCiz(); kimCiz(); rekorCiz(); kodNot();
     form.addEventListener('input', (e) => {
       const t = e.target;
       if (t.classList.contains('ad')) { if (+t.dataset.i < 0) ayar.ad = t.value; else ayar.adlar[t.dataset.i] = t.value; }
       else if (t.id === 'kod') {
         t.value = t.value.replace(/\D/g, ''); const k = +t.value, tamam = kodGecer(k); t.classList.toggle('hatali', t.value.length === 4 && !tamam);
-        if (tamam) { kod = k; const c = kodCoz(k); ayar.seviye = c.seviye; ayar.sure = c.sure; seviyeCiz(); form.sure.value = String(c.sure); rekorCiz(); }
-      } else if (t.name === 'mod') { ayar.mod = t.value; kimCiz(); }
+        kod = tamam ? k : 0; kodNot(t.value.length === 4 && !tamam ? 'Bu kod yok. Tahtaya yeniden bak.' : '');
+        if (tamam) { ayar.mod = 'sinif'; form.mod.value = 'sinif'; kimCiz(); const c = kodCoz(k); ayar.seviye = c.seviye; ayar.sure = c.sure; seviyeCiz(); form.sure.value = String(c.sure); rekorCiz(); }
+      } else if (t.name === 'mod') { ayar.mod = t.value; kod = 0; kimCiz(); kodYaz(); }
       else if (t.name === 'robot') ayar.robot = t.value;
       else {
         if (t.name === 'grup') { const i = SEVIYE.findIndex((x) => x[0] === ayar.seviye); ayar.seviye = SEVIYE[(i + 4) % 8][0]; seviyeCiz(); form.querySelector('[name=grup]:checked').focus(); } else ayar.seviye = form.seviye.value;
-        ayar.sure = +form.sure.value; yeniKod(); const q = $('kod'); if (q) { q.value = kod; q.classList.remove('hatali'); } rekorCiz(); }
+        ayar.sure = +form.sure.value; if (kod) { yeniKod(); kodYaz(); kodNot('Kod değişti, yenisini tahtaya yaz.'); } rekorCiz(); }
       sakla();
     });
     form.addEventListener('click', (e) => {
       const s = e.target.closest('[data-sil]');
       if (s) { ayar.adlar.splice(+s.dataset.sil, 1); kimCiz(); sakla(); }
       else if (e.target.closest('.ekle')) { ayar.adlar.push(''); kimCiz(); sakla(); [...kim.querySelectorAll('.ad')].pop().focus(); }
+      else if (e.target.closest('#kod-ver')) { yeniKod(); kodYaz(); kodNot('Bu kodu tahtaya yaz.'); }
       else if (e.target.closest('.temizle')) { const h = al(REKOR, {}); delete h[rekorAnahtar(ayar.seviye, ayar.sure)]; koy(REKOR, h); rekorCiz(); }
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault(); const q = $('kod');
-      if (ayar.mod === 'sinif' && !kodGecer(+q.value)) { q.classList.add('hatali'); q.focus(); $('kod-not').textContent = 'Bu kod geçerli değil. Tahtadaki dört rakamı yeniden yaz.'; return; }
+      if (ayar.mod === 'sinif' && !kodGecer(+q.value)) { q.classList.add('hatali'); q.focus(); kodNot('Önce dört rakamlı kodu yaz.'); return; }
       Ses.baslat(); yarisKur();
     });
   }

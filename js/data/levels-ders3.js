@@ -215,6 +215,7 @@ Kodro.ders3Levels = {
   },
   'ders3-level9': {
     id: 'ders3-level9',
+    tekrarSinir: 360, // çember/360 kenar: üç basamak gerekli
     mode: 'draw',
     character: 'orbi',
     title: 'Renkli güneş patlaması',
@@ -273,6 +274,7 @@ Kodro.ders3Levels = {
   },
   'ders3-level11': {
     id: 'ders3-level11',
+    tekrarSinir: 360, // çember/360 kenar: üç basamak gerekli
     mode: 'draw',
     character: 'orbi',
     title: 'Çember',
@@ -296,6 +298,7 @@ Kodro.ders3Levels = {
   },
   'ders3-level12': {
     id: 'ders3-level12',
+    tekrarSinir: 360, // çember/360 kenar: üç basamak gerekli
     mode: 'draw',
     character: 'orbi',
     title: 'Bisiklet',
@@ -353,6 +356,7 @@ Kodro.ders3Levels = {
   },
   'ders3-level13': {
     id: 'ders3-level13',
+    tekrarSinir: 360, // çember/360 kenar: üç basamak gerekli
     mode: 'draw',
     character: 'orbi',
     title: 'Serbest çizim',

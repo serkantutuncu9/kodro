@@ -16,7 +16,7 @@ window.Kodro = window.Kodro || {};
   function oku(b) {
     const l = [];
     for (let q = b; q; q = q.getNextBlock()) {
-      if (q.type === 'tekrar_ok') { const ic = oku(q.getInputTargetBlock('DO')); for (let i = 0; i < Number(q.getFieldValue('N')); i++) l.push(...ic); } else l.push({ t: harf[q.type], blok: q });
+      if (q.type === 'tekrar_ok') { const ic = oku(q.getInputTargetBlock('DO')); for (let i = 0; i < Number(q.getFieldValue('N')) && l.length < 500; i++) l.push(...ic); } else l.push({ t: harf[q.type], blok: q });
     }
     return l;
   }

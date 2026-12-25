@@ -780,11 +780,11 @@ function registerCustomBlocks() {
       : `program.push({type:'topla', tur:'${tur}'});\n`;
     Blockly.Python.forBlock[`topla_${tur}`] = () => `collect('${tur}')\n`;
   });
-  gen.forBlock['tekrar_ok'] = (block) => `for (let i = 0; i < ${Number(block.getFieldValue('N')) || 0}; i++) {\n${gen.statementToCode(block, 'DO')}}\n`;
+  gen.forBlock['tekrar_ok'] = (block) => `for (let i = 0; i < ${Number(block.getFieldValue('N')) || 0}; i++) {\nKodro.donguTuru();\n${gen.statementToCode(block, 'DO')}}\n`;
   gen.forBlock['tekrarla'] = (block) => {
     const times = gen.valueToCode(block, 'TIMES', gen.ORDER_NONE) || '0';
     const statements = gen.statementToCode(block, 'DO');
-    return `for (let i = 0; i < (${times}); i++) {\n${statements}}\n`;
+    return `for (let i = 0, son = Kodro.tekrarSay(${times}); i < son; i++) {\nKodro.donguTuru();\n${statements}}\n`;
   };
 
   // Ders 4 — sensörler her zaman doğrudan engine'i sorguluyor (canlı durum).
@@ -854,13 +854,13 @@ function registerCustomBlocks() {
   gen.forBlock['olana_kadar_tekrarla'] = (block) => {
     const cond = gen.valueToCode(block, 'COND', gen.ORDER_NONE) || 'true';
     const doCode = gen.statementToCode(block, 'DO');
-    return `while (!(${cond})) {\n${doCode}}\n`;
+    return `while (!(${cond})) {\nKodro.donguTuru();\n${doCode}}\n`;
   };
 
   gen.forBlock['iken_tekrarla'] = (block) => {
     const cond = gen.valueToCode(block, 'COND', gen.ORDER_NONE) || 'false';
     const doCode = gen.statementToCode(block, 'DO');
-    return `while (${cond}) {\n${doCode}}\n`;
+    return `while (${cond}) {\nKodro.donguTuru();\n${doCode}}\n`;
   };
 
   // "sürekli tekrarla" — koşulsuz sonsuz döngü. Executor, engine.status
@@ -868,7 +868,7 @@ function registerCustomBlocks() {
   // bırakıyor, bu yüzden burada ayrıca bir çıkış koşulu YOK.
   gen.forBlock['surekli_tekrarla'] = (block) => {
     const doCode = gen.statementToCode(block, 'DO');
-    return `while (true) {\n${doCode}}\n`;
+    return `while (true) {\nKodro.donguTuru();\n${doCode}}\n`;
   };
 
   gen.forBlock['mesafe'] = () => [`(yield {result:{success:true},cmd:{type:'sensor_check',sensor:'mesafe'}}, engine.distanceAhead())`, gen.ORDER_COMMA];

@@ -491,6 +491,7 @@ function loadLevel(levelKey, useSaved = true) {
   );
   workspace.addChangeListener((event) => {
     refreshBlockActivation();
+    if (event && !event.isUiEvent) Kodro.tekrarlariSigdir(workspace);
     updateBlockCounter();
     runBtn.classList.toggle('hazir', countActiveBlocks() > 0);
     // Öğrenci düzeltmeye başladıysa görev yazısı geri gelsin
@@ -1521,8 +1522,11 @@ runBtn.addEventListener('click', () => {
   try {
     ensureFreshRun();
   } catch (err) {
-    console.error('Program üretilirken/derlenirken hata:', err);
     setControlsState('idle');
+    if (err.cokTekrar || err instanceof RangeError) { // iç içe dev döngü ya da kendini çağıran fonksiyon
+      setStatus('Program çok uzun'); soyle('Bu program çok fazla tekrar ediyor, o yüzden durdurdum. Tekrar sayılarını küçült ya da iç içe döngüleri azalt.'); gorevKukla('surprised'); return;
+    }
+    console.error('Program üretilirken/derlenirken hata:', err);
     setStatus('Kod çalıştırılamadı — bir hata oluştu');
     soyle('Programı çalıştırırken beklenmeyen bir hata oluştu. Bu genelde bir blok kombinasyonunun desteklenmediği anlamına gelir — lütfen bunu bildir.');
     gorevKukla('surprised');

@@ -402,6 +402,7 @@ function generateProgram(workspace) {
   // yöntemi (init + tüm üst blokları gez + finish, hepsini otomatik yapıyor).
   // workspaceToCode() init/finish adımlarını KENDİSİ hallediyor.
   const code = Blockly.JavaScript.workspaceToCode(workspace);
+  Kodro.donguSifirla(); // döngü koruması (sayi-siniri.js)
 
   if (Kodro._interpretedMode) {
     // FONKSİYON TANIMLARINI GENERATOR'A ÇEVİRME (bkz. custom-blocks.js'teki

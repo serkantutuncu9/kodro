@@ -168,8 +168,8 @@ class Executor {
       step = this.generatorInstance.next();
     } catch (e) {
       // Sessizce yutma: hem konsola yaz hem de ekrana hata olarak yansıt.
-      console.error('Program çalışırken hata:', e);
-      this.engine.status = 'error';
+      if (e && e.cokTekrar) this.engine.status = 'stuck'; // döngü koruması durdurdu
+      else { console.error('Program çalışırken hata:', e); this.engine.status = 'error'; }
       // Üretilen kodda beklenmeyen bir hata olursa (örn. sonsuz döngü
       // koruması) programı düzgünce sonlandır, sayfayı kilitlemesin.
       this.finish();

@@ -230,6 +230,7 @@ Kodro.ders7Levels = {
   // -----------------------------------------------------------------------
   'ders7-level7': {
     id: 'ders7-level7',
+    tekrarSinir: 360, // çember/360 kenar: üç basamak gerekli
     mode: 'draw',
     character: 'orbi',
     title: '360 Kenarlı Şekil',
@@ -257,6 +258,7 @@ Kodro.ders7Levels = {
   // -----------------------------------------------------------------------
   'ders7-level8': {
     id: 'ders7-level8',
+    tekrarSinir: 360, // çember/360 kenar: üç basamak gerekli
     mode: 'draw',
     character: 'orbi',
     title: 'Güneş Patlaması',
@@ -350,6 +352,7 @@ const S9_LOCKED_XML = `<xml xmlns="https://developers.google.com/blockly/xml">
 Object.assign(Kodro.ders7Levels, {
   'ders7-level9': {
     id: 'ders7-level9',
+    tekrarSinir: 360, // çember/360 kenar: üç basamak gerekli
     mode: 'draw',
     character: 'orbi',
     interpreted: true,
@@ -379,6 +382,7 @@ Object.assign(Kodro.ders7Levels, {
   // -----------------------------------------------------------------------
   'ders7-level10': {
     id: 'ders7-level10',
+    tekrarSinir: 360, // çember/360 kenar: üç basamak gerekli
     mode: 'draw',
     character: 'orbi',
     interpreted: true,
