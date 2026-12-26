@@ -13,8 +13,9 @@
   }
   // Kendi sayfası olan etkinlik: Ülkeler
   const ulkeler = `<a class="etk-kart genis" href="./ulkeler.html"><span class="etk-dunya" aria-hidden="true">${['tr', 'jp', 'br', 'za', 'ca', 'kr'].map((k) => `<img src="./assets/bayraklar/${k}.svg" alt="" />`).join('')}</span><span class="etk-kart-yazi"><b>Ülkeler</b><span>Bayrağı tanı, uçakla dünya haritasında oraya git, ülkeyi öğren. Üç seviye, süreli.</span><em><i>Herkes için</i><i>Bayraklar ve harita</i></em></span></a>`;
+  const turkiye = `<a class="etk-kart genis turkiye" href="./turkiye.html"><span class="etk-turkiye" aria-hidden="true">${['34-3', '20-3', '27-3'].map((k) => `<img src="./assets/turkiye/${k}.jpg" alt="" />`).join('')}</span><span class="etk-kart-yazi"><b>Türkiye</b><span>Fotoğraflara bak, hangi il olduğunu bul, otobüsle haritada oraya git. Bilemezsen sonraki ipucunu aç.</span><em><i>Herkes için</i><i>81 il ve harita</i></em></span></a>`;
   const klavye = `<a class="etk-kart genis klavye" href="./klavye-yarisi.html"><span class="etk-klavye" aria-hidden="true">${[...'KLAVYE'].map((h) => `<i>${h}</i>`).join('')}<img src="./assets/kodro/yuruyor.svg" alt="" /><img src="./assets/orbi/yuruyor.svg" alt="" /></span><span class="etk-kart-yazi"><b>Klavye Yarışı</b><span>Kelimeleri yaz, robotunu koştur. Tek başına, arkadaşlarınla sırayla ya da bütün sınıf aynı anda.</span><em><i>Genel ve İlkokul</i><i>Klavye hızı</i></em></span></a>`;
-  listeEl.innerHTML = ulkeler + klavye + Object.entries(Kodro.etkinlikler).map(([id, e]) => `
+  listeEl.innerHTML = ulkeler + turkiye + klavye + Object.entries(Kodro.etkinlikler).map(([id, e]) => `
     <a class="etk-kart tema-${Kodro[e.resimler].tema.ad}" href="./etkinlikler.html?e=${id}">
       <span class="etk-kart-resim">${carkOnizleme(e)}<img src="./assets/kodro/guiding.svg" alt="" /></span>
       <span class="etk-kart-yazi"><b>${e.ad}</b><span>${e.tanit}</span><em><i>${e.grup}</i><i>${e.konu}</i></em></span>

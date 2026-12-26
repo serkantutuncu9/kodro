@@ -56,7 +56,7 @@ class Executor {
     const stepsPerTick = Math.max(1, Math.round(tickDelay / this.stepDelayMs));
     this.timer = setInterval(() => {
       let shouldContinue = true;
-      for (let i = 0; i < stepsPerTick && shouldContinue; i++) {
+      for (let i = 0; i < stepsPerTick && shouldContinue && this.isRunning; i++) { // soru sorulunca (pause) aynı tikte devam etme
         shouldContinue = this.stepOnce();
       }
       if (!shouldContinue) this.pause();

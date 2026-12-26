@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kodro — Türkiye fotoğraflarının sahipleri</title>
+<link rel="stylesheet" href="./styles/homepage.css?v=20261226c" />
+<link rel="stylesheet" href="./styles/turkiye.css?v=20261226c" />
+</head>
+<body class="kaynak-sayfa">
+  <main><a class="kaynak-geri" href="./turkiye.html">Türkiye etkinliğine dön</a><h1>Fotoğrafların sahipleri</h1>
+  <p>Fotoğraflar Wikimedia Commons’tan, serbest lisanslarla alındı. Hepsi kırpıldı; ışığı ve rengi düzenlendi. Düzenlenen fotoğraflar da kendi lisanslarıyla paylaşılır. İl sınırları: Natural Earth.</p><ul id="liste"></ul></main>
+  <script src="./js/data/turkiye.js?v=20261226c"></script>
+  <script src="./js/data/turkiye-foto.js?v=20261226c"></script>
+  <script>
+    (function () {
+      const ul = document.getElementById('liste');
+      Kodro.iller.forEach((il) => il.ipucu.forEach((x, n) => {
+        const f = Kodro.turkiyeFoto[`${il.plaka}-${n + 1}`]; if (!f) return;
+        const li = document.createElement('li'), im = document.createElement('img'), d = document.createElement('div'), b = document.createElement('b'), a = document.createElement('a'), s = document.createElement('span');
+        im.src = `./assets/turkiye/${il.plaka}-${n + 1}.jpg`; im.alt = ''; im.loading = 'lazy'; b.textContent = `${il.ad}: ${x[1]}`;
+        a.href = 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f[0].replace(/ /g, '_')); a.textContent = f[0]; a.target = '_blank'; a.rel = 'noopener';
+        s.append(`${f[1]} · `); if (f[3]) { const l = document.createElement('a'); l.href = f[3]; l.textContent = f[2]; l.target = '_blank'; l.rel = 'noopener'; s.append(l); } else s.append(f[2]);
+        d.append(b, a, s); li.append(im, d); ul.append(li);
+      }));
+    })();
+  </script>
+</body>
+</html>

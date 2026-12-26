@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kodro — Türkiye</title>
+<link rel="stylesheet" href="./styles/homepage.css?v=20261226c" />
+<link rel="stylesheet" href="./styles/ulkeler.css?v=20261226c" />
+<link rel="stylesheet" href="./styles/turkiye.css?v=20261226c" />
+</head>
+<body class="ulke-sayfa turkiye-sayfa">
+  <canvas id="harita" aria-hidden="true"></canvas>
+  <div id="katman" aria-hidden="true"></div>
+
+  <header class="u-ust">
+    <a class="u-dugme" id="u-geri" href="./etkinlikler.html" aria-label="Etkinliklere dön"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="u-yol" id="u-yol" role="img" hidden></div>
+    <div class="u-sure" id="u-puan" role="status" aria-label="Puan" hidden><svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.900 6.300.7-4.700 4.300 1.300 6.300-5.600-3.200-5.600 3.200 1.300-6.300L3 9.600l6.300-.7Z" fill="currentColor"/></svg><b>0</b></div>
+    <button type="button" class="u-dugme" id="u-ses" aria-label="Sesi kapat"></button>
+    <button type="button" class="u-dugme" id="u-tam" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </header>
+
+  <main id="sahne" aria-live="polite"></main>
+
+  <script src="./js/game/hayalet.js?v=20261226c"></script>
+  <script src="./js/data/turkiye.js?v=20261226c"></script>
+  <script src="./js/data/turkiye-foto.js?v=20261226c"></script>
+  <script src="./js/data/turkiye-haritasi.js?v=20261226c"></script>
+  <script src="./js/etkinlik-ses.js?v=20261226c"></script>
+  <script src="./js/turkiye-harita.js?v=20261226c"></script>
+  <script src="./js/turkiye-oyun.js?v=20261226c"></script>
+</body>
+</html>
