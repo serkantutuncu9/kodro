@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kodro — Bilgi Yörüngesi</title>
+<link rel="stylesheet" href="./styles/homepage.css?v=20261228a" />
+<link rel="stylesheet" href="./styles/bilgi.css?v=20261228a" />
+</head>
+<body class="by" data-ekran="giris">
+  <header class="by-ust">
+    <a class="by-dugme" id="by-geri" href="./etkinlikler.html" aria-label="Etkinliklere dön"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <button type="button" class="by-dugme" id="by-ses" aria-label="Sesi kapat"></button>
+    <button type="button" class="by-dugme" id="by-tam" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </header>
+  <main id="sahne"></main>
+  <div class="by-duyuru" id="duyuru" aria-live="polite"></div>
+  <script src="./js/game/hayalet.js?v=20261228a"></script>
+  <script src="./js/etkinlik-ses.js?v=20261228a"></script>
+  <script src="./js/bilgi-yorungesi.js?v=20261228a"></script>
+</body>
+</html>

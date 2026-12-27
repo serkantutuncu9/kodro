@@ -972,3 +972,6 @@ body {
   .ana .hp-fare { grid-template-columns: minmax(0, 1fr); }
   .ana .hp-kart-alt { flex-wrap: wrap; gap: 6px; }
 }
+
+.hp-etk-dunya.bilgi { background: #13264d; box-shadow: 0 8px 0 #0a1630; } .hp-etk-dunya.bilgi span { align-items: center; gap: 7px; } .hp-etk-dunya.bilgi img { flex: 0 0 74px; width: 74px; height: 74px; border-radius: 0; box-shadow: none; } .hp-etk-dunya.bilgi i { flex: 0 1 42px; aspect-ratio: 1; display: grid; place-items: center; padding-top: 2px; box-sizing: border-box; border-radius: 50%; background: #2a4274; color: #dbe5fa; font: 800 21px/1 'Baloo 2', 'Segoe UI', sans-serif; } .hp-etk-dunya.bilgi i.d { background: #3fc46b; color: #0c1935; } .hp-etk-dunya.bilgi i.p { background: #ffe14a; color: #0c1935; } .hp-etk-dunya.bilgi i.s { flex-basis: 54px; background: #e8b04a; color: #0c1935; font-size: 27px; }
+@media (max-width: 900px) { .hp-etk-dunya.bilgi span { gap: 5px; justify-content: center; } .hp-etk-dunya.bilgi i, .hp-etk-dunya.bilgi i.s { flex: 0 0 34px; height: 34px; font-size: 17px; } .hp-etk-dunya.bilgi i:nth-of-type(1), .hp-etk-dunya.bilgi i:nth-of-type(8) { display: none; } .hp-etk-dunya.bilgi img { flex-basis: 60px; width: 60px; height: 60px; } }
