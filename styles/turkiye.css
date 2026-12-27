@@ -60,3 +60,5 @@
 /* Fotoğraf kaynakları sayfası */
 .kaynak-sayfa { margin: 0; background: #fffdf6; color: #1b2a4a; font: 500 16px/1.5 'Segoe UI', sans-serif; } .kaynak-sayfa main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 60px; } .kaynak-sayfa h1 { margin: 14px 0 6px; font: 800 40px/1.1 'Baloo 2', sans-serif; } .kaynak-sayfa p { max-width: 70ch; } .kaynak-geri { font-weight: 700; } .kaynak-sayfa a { color: #14607a; }
 .kaynak-sayfa ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px 24px; margin: 26px 0 0; padding: 0; list-style: none; } .kaynak-sayfa li { display: flex; gap: 12px; align-items: flex-start; } .kaynak-sayfa li img { flex: none; width: 96px; aspect-ratio: 1.5; object-fit: cover; border-radius: 8px; } .kaynak-sayfa li div { display: flex; flex-direction: column; min-width: 0; font-size: 13px; line-height: 1.35; } .kaynak-sayfa li b { font-size: 15px; } .kaynak-sayfa li a { overflow-wrap: anywhere; }
+
+.kaynak-sayfa li { min-width: 0; overflow-wrap: anywhere; } .kaynak-sayfa ul { grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); }

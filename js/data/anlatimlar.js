@@ -65,6 +65,26 @@ window.Kodro = window.Kodro || {};
           kod: [tekrarla(3, [sag, ileri, { t: 'sola dön', c: 'donus' }, ileri])],
           async oyna(s) { for (let i = 0; i < 3; i++) { s.yan(0); s.rozet(`${i + 1}. tur`); await s.bekle(250); s.yan(1); await s.sag(); s.yan(2); await s.ileri(480); s.yan(3); await s.sol(); s.yan(4); await s.ileri(480); } s.poz('celebrate'); await s.bekle(900); },
         },
+        {
+          tema: 'nebula', kim: 'orbi', basla: { x: 1, y: 0 }, nesne: [{ x: 4, y: 3, ad: 'gem_sapphire' }], duvar: [[5, 1], [2, 1], [3, 2], [5, 3]],
+          soz: 'Bak: 3 ileri, 1 dönüş, sonra yine 3 ileri, 1 dönüş. Aynı kalıp iki kere geliyor!',
+          kod: [tekrarla(2, [tekrarla(3, [ileri]), sag])],
+          async oyna(s) {
+            for (let k = 0; k < 2; k++) { s.yan(0); s.rozet(`${k + 1}. tur`); await s.bekle(500); for (let i = 0; i < 3; i++) { s.yan([1, 2]); await s.ileri(480); } if (k < 1) { s.yan(3); await s.sag(); } }
+            s.poz('celebrate'); s.soz('Tekrarla bloğunun içine bir tekrarla daha koyduk. Bütün yol 4 blok!'); await s.bekle(1300);
+          },
+        },
+        {
+          tema: 'ay', kim: 'orbi', basla: { x: 0, y: 0 }, nesne: [{ x: 4, y: 3, ad: 'gem_peridot' }], duvar: [[5, 1], [2, 1], [1, 2], [3, 3]], cizgi: [],
+          soz: 'HAMLE, kullandığın blok sayısıdır. Az blokla bitirmek ustalıktır! Kısa yolu birlikte çizelim.',
+          kod: [tekrarla(4, [ileri]), sag, tekrarla(3, [ileri])],
+          async oyna(s) {
+            await s.renk('#ff5d6c'); for (let i = 0; i < 4; i++) { s.yan([0, 1]); s.rozet('2 hamle'); await s.ileri(460); }
+            s.yan(2); s.rozet('3 hamle'); await s.sag();
+            await s.renk('#ffb020'); for (let i = 0; i < 3; i++) { s.yan([3, 4]); s.rozet('5 hamle'); await s.ileri(460); }
+            s.poz('celebrate'); s.soz('Bölümü çok blokla bitirirsen "Daha kısası var!" düğmesine bas: kısa yol böyle renkli çizilir.'); await s.bekle(1600);
+          },
+        },
       ],
     },
     // ------------------------------------------------------------- Ünite 3
@@ -97,10 +117,19 @@ window.Kodro = window.Kodro || {};
       baslik: 'Tekrarın çeşitleri',
       sahneler: [
         {
-          tema: 'guverte', kim: 'kodro', basla: { x: 0, y: 2 }, nesne: [{ x: 5, y: 2, ad: 'cip' }],
+          tema: 'guverte', kim: 'kodro', basla: { x: 0, y: 2 }, nesne: [{ x: 5, y: 2, ad: 'cip' }], duvar: [[2, 1], [4, 3], [6, 2]],
           soz: 'Kaç adım gideceğini bilmiyor musun? "Sürekli tekrarla" hedefe varana kadar durmaz.',
           kod: [{ t: 'sürekli tekrarla', c: 'tekrar', ic: [ileri] }],
           async oyna(s) { for (let i = 0; i < 5; i++) { s.yan([0, 1]); s.rozet('yine… ↻'); await s.ileri(560); } s.rozet('Buldu!', 'evet'); s.poz('celebrate'); await s.bekle(1000); },
+        },
+        {
+          tema: 'reaktor', kim: 'kodro', basla: { x: 1, y: 0 }, nesne: [{ x: 4, y: 0, ad: 'fan' }, { x: 4, y: 3, ad: 'kablo_mavi' }, { x: 1, y: 2, ad: 'cip' }], duvar: [[1, 1], [2, 2], [3, 1], [5, 0], [5, 3]],
+          soz: 'İstasyonu dolaşalım! Her kenarda 3 adım var. "Sürekli tekrarla"nın içine bir tekrarla daha koyabilirsin.',
+          kod: [{ t: 'sürekli tekrarla', c: 'tekrar', ic: [tekrarla(3, [ileri]), sag] }],
+          async oyna(s) {
+            for (let k = 0; k < 4; k++) { s.yan(0); s.rozet(`${k + 1}. kenar`); await s.bekle(300); for (let i = 0; i < (k < 3 ? 3 : 1); i++) { s.yan([1, 2]); await s.ileri(420); } if (k < 3) { s.yan(3); await s.sag(); } }
+            s.rozet('Buldu!', 'evet'); s.poz('celebrate'); await s.bekle(1000);
+          },
         },
         {
           tema: 'laboratuvar', kim: 'kodro', basla: { x: 1, y: 2 }, nesne: [{ x: 3, y: 2, ad: 'fan', sayi: 4 }],
@@ -143,10 +172,10 @@ window.Kodro = window.Kodro || {};
       sahneler: [
         {
           tema: 'reaktor', kim: 'kodro', basla: { x: 0, y: 2 }, nesne: [{ x: 2, y: 2, ad: 'kablo_sari', sayi: 2 }, { x: 5, y: 2, ad: 'kablo_yesil', sayi: 3 }],
-          soz: 'Yığınlar farklı sayıda. "Nesne sayısı 0\'dan büyük iken topla" dersen hepsinde işe yarar!',
-          kod: [{ t: 'nesne sayısı > [0] iken tekrarla', c: 'tekrar', ic: [topla] }],
+          soz: 'Yığınlar farklı sayıda. "Nesne sayısı 0 olana kadar tekrarla: nesne topla" dersen hepsinde işe yarar!',
+          kod: [{ t: 'nesne sayısı = [0] olana kadar tekrarla', c: 'tekrar', ic: [topla] }],
           async oyna(s) {
-            const yigin = async () => { while (s.sayi() > 0) { s.yan(0); s.rozet(`${s.sayi()} > 0 ✓`, 'evet'); await s.bekle(480); s.yan(1); await s.topla(); } s.yan(0); s.rozet('0 > 0 ✗ bitti', 'hayir'); await s.bekle(800); s.yan([]); };
+            const yigin = async () => { while (s.sayi() > 0) { s.yan(0); s.rozet(`${s.sayi()} kaldı, devam`, 'evet'); await s.bekle(480); s.yan(1); await s.topla(); } s.yan(0); s.rozet('0 kaldı, bitti!', 'evet'); await s.bekle(800); s.yan([]); };
             await s.ileri(); await s.ileri(); await yigin(); await s.ileri(); await s.ileri(); await s.ileri(); await yigin(); s.poz('celebrate'); await s.bekle(900);
           },
         },

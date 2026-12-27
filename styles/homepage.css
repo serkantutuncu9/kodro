@@ -960,3 +960,15 @@ body {
 .hp-etk-dunya.klavye { background: #0f6a70; box-shadow: 0 8px 0 #0a4d53; } .hp-etk-dunya.klavye span { align-items: center; gap: 8px; } .hp-etk-dunya.klavye img { flex: 0 0 68px; height: 68px; border-radius: 0; box-shadow: none; } .hp-etk-dunya.klavye i { flex: 0 1 46px; display: grid; place-items: center; height: 44px; padding-top: 3px; box-sizing: border-box; border-radius: 10px; background: #fffaf0; box-shadow: 0 5px 0 #c9bea4; color: #16223f; font: 800 25px/1 'Baloo 2', 'Segoe UI', sans-serif; } .hp-etk-dunya.klavye i:nth-of-type(-n+2) { background: #ffc22e; box-shadow: 0 1px 0 #c98f0c; translate: 0 4px; }
 
 .hp-etk-dunya.turkiye { background: #a3202f; box-shadow: 0 8px 0 #741420; } .hp-etk-dunya.turkiye span { align-items: center; } .hp-etk-dunya.turkiye img { width: 0; height: auto; aspect-ratio: 1.5; object-fit: cover; border: 3px solid #fff; box-sizing: border-box; } .hp-etk-dunya.turkiye img:nth-child(odd) { rotate: -3deg; } .hp-etk-dunya.turkiye img:nth-child(even) { rotate: 3deg; }
+
+/* Telefon: üst menü ikinci satıra iner, yana kaydırılır; sayfa yana taşmaz */
+@media (max-width: 720px) {
+  .ana .hp-header { flex-wrap: wrap; justify-content: space-between; gap: 10px 14px; }
+  .ana .hp-nav { order: 3; flex: 1 0 100%; min-width: 0; margin: 0 -20px; padding: 2px 20px 4px; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .ana .hp-nav::-webkit-scrollbar { display: none; }
+  .ana .hp-nav a { flex: none; padding: 8px 14px; border-radius: 99px; background: #eef1fb; white-space: nowrap; }
+  .ana .hp-lessons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ana .hp-ilk { grid-template-columns: minmax(0, 1fr); margin: 0 20px; }
+  .ana .hp-fare { grid-template-columns: minmax(0, 1fr); }
+  .ana .hp-kart-alt { flex-wrap: wrap; gap: 6px; }
+}

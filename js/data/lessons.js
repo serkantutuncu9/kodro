@@ -56,7 +56,7 @@ Kodro.lessons = {
     id: 'ders6',
     title: Kodro.ders6Title,
     shortTitle: 'Gelişmiş Koşullar',
-    description: 'Uzay istasyonunda yığın sayısını okuyup "nesne sayısı > 0 iken topla" gibi koşullar yaz. Mantık (ve/veya) ve sayısal karşılaştırmayı birleştir.',
+    description: 'Uzay istasyonunda yığın sayısını okuyup "nesne sayısı = 0 olana kadar topla" gibi koşullar yaz. Mantık (ve/veya) ve sayısal karşılaştırmayı birleştir.',
     levels: Kodro.ders6Levels,
     order: Kodro.ders6Order,
     grade: 3,

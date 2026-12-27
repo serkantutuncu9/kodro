@@ -56,8 +56,11 @@
 
   // ---------------------------------------------------------------- soru
   // Çeldiriciler: ikisi aynı bölgeden, aynı ipucunu taşıyan il birlikte çıkmaz
+  // Aynı ürünle anılan iller de birlikte çıkmaz (hamsi hem Trabzon hem Rize olabilir)
+  const BENZER = ['61 53 28 52 55 57 08 67 81', '28 52 61 54 81', '72 71 02 41', '78 67 71 31', '44 76', '23 45 39', '56 27 63', '79 10 09 48 35 45', '30 64 56', '43 11 50', '59 54', '05 51 32', '75 52 30 73 04', '12 53 48', '07 33 31 01', '12 16 41 25', '66 60 21', '01 63 09', '77 58 03', '20 16 74', '27 63 01 21', '65 06', '26 25 47'].map((s) => s.split(' '));
+  const benzer = (a, b) => BENZER.some((g) => g.includes(a.plaka) && g.includes(b.plaka));
   function siklar(il) {
-    const ek = (i) => i.ipucu.map((x) => x[0]), uyar = (l, x) => !l.some((y) => y === x || ek(y).some((e) => ek(x).includes(e))), l = [il], h = karistir(havuzu(O.seviye));
+    const ek = (i) => i.ipucu.map((x) => x[0]), uyar = (l, x) => !benzer(il, x) && !l.some((y) => y === x || ek(y).some((e) => ek(x).includes(e))), l = [il], h = karistir(havuzu(O.seviye));
     for (const x of h.filter((i) => i.bolge === il.bolge)) { if (l.length > 2) break; if (uyar(l, x)) l.push(x); }
     for (const x of h) { if (l.length > 3) break; if (uyar(l, x)) l.push(x); }
     return karistir(l);
