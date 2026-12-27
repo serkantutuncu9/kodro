@@ -41,7 +41,7 @@ Kodro.ders4Levels = {
     start: { x: 1, y: 4, facing: 'right' },
     goal: { x: 6, y: 4 },
     goalItemType: 'cip',
-    obstacles: [],
+    obstacles: [{ x: 3, y: 3, type: 'wall' }, { x: 5, y: 5, type: 'pit' }, { x: 7, y: 3, type: 'pit' }, { x: 2, y: 6, type: 'wall' }, { x: 6, y: 2, type: 'wall' }],
     items: [],
     allowedBlocks: ['ileri_git', 'saga_don', 'sola_don', 'surekli_tekrarla'],
   },
@@ -62,7 +62,7 @@ Kodro.ders4Levels = {
     start: { x: 1, y: 1, facing: 'right' },
     goal: { x: 1, y: 4 },
     goalItemType: 'kablo_yesil',
-    obstacles: [],
+    obstacles: [{ x: 1, y: 3, type: 'wall' }, { x: 2, y: 2, type: 'pit' }, { x: 3, y: 3, type: 'wall' }, { x: 5, y: 1, type: 'pit' }, { x: 4, y: 5, type: 'wall' }, { x: 6, y: 6, type: 'pit' }],
     items: [
       { x: 4, y: 1, type: 'cip', id: 'item1' },
       { x: 4, y: 4, type: 'fan', id: 'item2' },
@@ -86,7 +86,7 @@ Kodro.ders4Levels = {
     start: { x: 1, y: 1, facing: 'right' },
     goal: { x: 1, y: 5 },
     goalItemType: 'kablo_sari',
-    obstacles: [],
+    obstacles: [{ x: 1, y: 3, type: 'wall' }, { x: 3, y: 3, type: 'wall' }, { x: 2, y: 2, type: 'pit' }, { x: 4, y: 3, type: 'pit' }, { x: 6, y: 1, type: 'wall' }, { x: 5, y: 6, type: 'pit' }, { x: 2, y: 7, type: 'wall' }],
     items: [
       { x: 5, y: 1, type: 'cip', id: 'item1' },
       { x: 5, y: 5, type: 'fan', id: 'item2' },
@@ -110,7 +110,7 @@ Kodro.ders4Levels = {
     start: { x: 1, y: 1, facing: 'right' },
     goal: { x: 1, y: 3 },
     goalItemType: 'kablo_mavi',
-    obstacles: [],
+    obstacles: [{ x: 1, y: 2, type: 'wall' }, { x: 3, y: 2, type: 'pit' }, { x: 5, y: 2, type: 'wall' }, { x: 7, y: 1, type: 'pit' }, { x: 6, y: 4, type: 'wall' }, { x: 3, y: 5, type: 'pit' }],
     items: [
       { x: 6, y: 1, type: 'cip', id: 'item1' },
     ],
@@ -133,7 +133,7 @@ Kodro.ders4Levels = {
     start: { x: 1, y: 1, facing: 'right' },
     goal: { x: 1, y: 6 },
     goalItemType: 'kablo_kirmizi',
-    obstacles: [],
+    obstacles: [{ x: 1, y: 3, type: 'wall' }, { x: 3, y: 3, type: 'wall' }, { x: 4, y: 4, type: 'pit' }, { x: 2, y: 5, type: 'pit' }, { x: 5, y: 2, type: 'wall' }, { x: 7, y: 1, type: 'pit' }, { x: 6, y: 7, type: 'wall' }],
     items: [
       { x: 3, y: 1, type: 'cip', id: 'item1' },
       { x: 6, y: 3, type: 'fan', id: 'item2' },
@@ -156,7 +156,7 @@ Kodro.ders4Levels = {
     gridSize: 9,
     start: { x: 3, y: 5, facing: 'up' },
     goal: { x: -1, y: -1 },
-    obstacles: [],
+    obstacles: [{ x: 1, y: 1, type: 'wall' }, { x: 7, y: 3, type: 'pit' }, { x: 5, y: 7, type: 'wall' }, { x: 1, y: 6, type: 'pit' }, { x: 7, y: 7, type: 'wall' }],
     respawnMs: 3000,
     collectGoal: 30,
     items: [
@@ -211,7 +211,7 @@ Object.assign(Kodro.ders4Levels, {
     gridSize: 9,
     start: { x: 0, y: 4, facing: 'right' },
     goal: { x: -1, y: -1 },
-    obstacles: [],
+    obstacles: [{ x: 2, y: 3, type: 'wall' }, { x: 4, y: 5, type: 'pit' }, { x: 5, y: 3, type: 'wall' }, { x: 7, y: 4, type: 'wall' }, { x: 1, y: 6, type: 'pit' }],
     stackedItems: true,
     items: [
       { x: 3, y: 4, type: 'cip', id: 'stack1', count: 3 },
@@ -235,7 +235,7 @@ Object.assign(Kodro.ders4Levels, {
     gridSize: 9,
     start: { x: 1, y: 1, facing: 'right' },
     goal: { x: -1, y: -1 },
-    obstacles: [],
+    obstacles: [{ x: 3, y: 3, type: 'wall' }, { x: 2, y: 2, type: 'pit' }, { x: 4, y: 4, type: 'pit' }, { x: 6, y: 1, type: 'wall' }, { x: 5, y: 6, type: 'wall' }, { x: 1, y: 7, type: 'pit' }, { x: 7, y: 6, type: 'pit' }],
     stackedItems: true,
     items: [
       { x: 5, y: 1, type: 'fan', id: 'c1', count: 5 },
@@ -261,7 +261,7 @@ Object.assign(Kodro.ders4Levels, {
     gridSize: 9,
     start: { x: 0, y: 8, facing: 'up' },
     goal: { x: -1, y: -1 },
-    obstacles: [],
+    obstacles: [{ x: 0, y: 6, type: 'wall' }, { x: 2, y: 4, type: 'wall' }, { x: 4, y: 2, type: 'wall' }, { x: 6, y: 0, type: 'wall' }, { x: 3, y: 8, type: 'wall' }, { x: 5, y: 6, type: 'wall' }, { x: 7, y: 4, type: 'wall' }],
     stackedItems: true,
     items: [
       { x: 1, y: 8, type: 'kablo_yesil', id: 's0', count: 4 },

@@ -76,7 +76,7 @@ Kodro.ders6Levels = {
     items: [
       { x: 4, y: 4, id: 'yigin1', type: 'cip', count: 5 },
     ],
-    obstacles: [],
+    obstacles: [{ x: 5, y: 4, type: 'wall' }, { x: 2, y: 3, type: 'wall' }, { x: 3, y: 5, type: 'pit' }, { x: 6, y: 2, type: 'pit' }, { x: 1, y: 6, type: 'wall' }],
     allowedBlocks: [
       'ileri_git', 'saga_don', 'sola_don', 'tekrarla', 'surekli_tekrarla',
       'olana_kadar_tekrarla', 'nesne_topla', 'nesne_sayisi', 'sayi_degeri',
@@ -111,7 +111,7 @@ Kodro.ders6Levels = {
       { x: 3, y: 4, id: 'yigin1', type: 'cip', count: 3 },
       { x: 7, y: 4, id: 'yigin2', type: 'fan', count: 6 },
     ],
-    obstacles: [],
+    obstacles: [{ x: 8, y: 4, type: 'wall' }, { x: 2, y: 3, type: 'pit' }, { x: 5, y: 3, type: 'wall' }, { x: 4, y: 5, type: 'wall' }, { x: 6, y: 5, type: 'pit' }, { x: 1, y: 6, type: 'wall' }],
     allowedBlocks: [
       'ileri_git', 'saga_don', 'sola_don', 'tekrarla', 'surekli_tekrarla',
       'olana_kadar_tekrarla', 'nesne_topla', 'nesne_sayisi', 'sayi_degeri',
@@ -149,7 +149,7 @@ Kodro.ders6Levels = {
       { x: 1, y: 5, id: 'k3', type: 'kablo_yesil', count: 3 },
       { x: 1, y: 1, id: 'k4', type: 'kablo_sari',  count: 5 },
     ],
-    obstacles: [],
+    obstacles: [{ x: 3, y: 3, type: 'wall' }, { x: 2, y: 2, type: 'pit' }, { x: 4, y: 4, type: 'wall' }, { x: 6, y: 1, type: 'wall' }, { x: 5, y: 6, type: 'pit' }, { x: 1, y: 7, type: 'wall' }],
     allowedBlocks: [
       'ileri_git', 'saga_don', 'sola_don', 'tekrarla', 'surekli_tekrarla',
       'olana_kadar_tekrarla', 'nesne_topla', 'nesne_sayisi', 'sayi_degeri',
@@ -494,7 +494,7 @@ Object.assign(Kodro.ders6Levels, {
       { x: 5, y: 4, id: 's2', type: 'fan',        count: 5 },
       { x: 8, y: 4, id: 's3', type: 'kablo_mavi', count: 4 },
     ],
-    obstacles: [],
+    obstacles: [{ x: 1, y: 3, type: 'wall' }, { x: 3, y: 5, type: 'pit' }, { x: 4, y: 3, type: 'pit' }, { x: 6, y: 3, type: 'wall' }, { x: 7, y: 5, type: 'wall' }],
     allowedBlocks: [
       'ileri_git', 'saga_don', 'sola_don', 'tekrarla', 'surekli_tekrarla',
       'olana_kadar_tekrarla', 'nesne_topla', 'nesne_sayisi', 'sayi_degeri',
@@ -531,7 +531,7 @@ Object.assign(Kodro.ders6Levels, {
       { x: 6, y: 6, id: 's2', type: 'fan',         count: 6 },
       { x: 1, y: 6, id: 's3', type: 'kablo_yesil', count: 3 },
     ],
-    obstacles: [],
+    obstacles: [{ x: 7, y: 1, type: 'wall' }, { x: 6, y: 7, type: 'wall' }, { x: 3, y: 3, type: 'pit' }, { x: 4, y: 4, type: 'wall' }, { x: 2, y: 5, type: 'wall' }, { x: 1, y: 3, type: 'pit' }],
     allowedBlocks: [
       'ileri_git', 'saga_don', 'sola_don', 'tekrarla', 'surekli_tekrarla',
       'olana_kadar_tekrarla', 'nesne_topla', 'nesne_sayisi', 'sayi_degeri',

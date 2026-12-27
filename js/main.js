@@ -347,6 +347,8 @@ function countActiveBlocks() {
 // Sert bir sınır değil — sadece verimlilik göstergesi: hedefte ya da altındaysa
 // yeşil, üzerindeyse sarı. Sadece "başla" bloğuna bağlı (aktif) bloklar sayılır.
 function updateBlockCounter() {
+  const kisaDugme = document.getElementById('kisa-yol-dugme');
+  kisaDugme.hidden = true;
   if (!currentLevel.targetBlocks) {
     codingToolbarTitleEl.textContent = 'Kodlama Alanı';
     codingToolbarTitleEl.classList.remove('count-ok', 'count-over');
@@ -357,7 +359,18 @@ function updateBlockCounter() {
   codingToolbarTitleEl.textContent = `${used} / ${target} hamle`;
   codingToolbarTitleEl.classList.toggle('count-ok', used <= target);
   codingToolbarTitleEl.classList.toggle('count-over', used > target);
+  // Bölümü bitirip fazla hamle kullanan öğrenci kısa yolu sahnede görebilir
+  kisaDugme.hidden = !(currentLevel.enKisa && used > target && completedLevels.has(currentLevel.id));
 }
+
+function kisaYoluGoster() {
+  if (!currentLevel.enKisa || !completedLevels.has(currentLevel.id)) return;
+  cancelPendingWinModal();
+  winModalEl.hidden = true;
+  resetBtn.click();
+  Kodro.KisaYol.goster({ level: currentLevel, sarici: gridWrapperEl, olcu: computeGridMetrics, pano: document.getElementById('kisa-yol-pano'), oku: (m) => soyle(m, true) });
+}
+document.getElementById('kisa-yol-dugme').addEventListener('click', kisaYoluGoster);
 
 function setStatus(text) {
   statusEl.textContent = text;
@@ -369,6 +382,7 @@ function loadLevel(levelKey, useSaved = true) {
   // currentLevel'ına onFinish() üretebilir — yeni seviye yanlışlıkla
   // tamamlanmış sayılır.
   levelKey = acikSeviye(levelKey);
+  if (Kodro.KisaYol) Kodro.KisaYol.kapat();
   if (executor) executor.destroy();
   Kodro.Hayalet.sil();
   cancelPendingWinModal();
@@ -1346,6 +1360,7 @@ function onProgramFinished(status, crashReason) {
       savedSolutions.get(currentLevel.id)
     );
     updateLevelButtons(currentLevel.id);
+    updateBlockCounter();
     cancelPendingWinModal();
     winModalTimerId = setTimeout(showWinModal, WIN_MODAL_DELAY_MS);
     return;
@@ -1440,6 +1455,7 @@ resetBtn.addEventListener('click', () => {
   if (currentLevel.mode === 'oyun') { Kodro.OyunSahne.goster(currentLevel.oyunTuru); return; }
   if (currentLevel.mode === 'olay') { Kodro.OlayDers.sifirla(); return; }
   if (currentLevel.mode === 'yapboz') { loadLevel(currentLevel.id, false); return; }
+  Kodro.KisaYol.kapat();
   executor.pause();
   cancelPendingWinModal();
   if (drawPuppet) { drawPuppet.cancelTimers(); drawPuppet.setPenPose('idle'); }
@@ -1909,7 +1925,7 @@ function showWinModal() {
   document.querySelectorAll('#win-yildizlar span').forEach((y, i) => { y.className = i < (fazla ? 2 : 3) ? 'dolu' : ''; });
   const rozet = document.getElementById('win-rozet');
   rozet.hidden = !currentLevel.targetBlocks;
-  if (currentLevel.targetBlocks) { rozet.textContent = fazla ? `Hedef ${currentLevel.targetBlocks}: daha kısası var!` : 'En kısa yol!'; rozet.className = `win-rozet ${fazla ? 'fazla' : 'tam'}`; }
+  if (currentLevel.targetBlocks) { const acilir = fazla && currentLevel.enKisa; rozet.textContent = acilir ? 'Daha kısası var! Göster ›' : fazla ? `Hedef ${currentLevel.targetBlocks}: daha kısası var!` : blocksUsed < currentLevel.targetBlocks ? 'Süper! Hedeften de kısa' : 'Tam hedef!'; rozet.className = `win-rozet ${fazla ? 'fazla' : 'tam'}`; rozet.disabled = !acilir; rozet.onclick = acilir ? kisaYoluGoster : null; }
   // Ünitedeki yer: bölüm noktaları
   document.getElementById('win-alt').textContent = `S${idx + 1} · ${currentLevel.title}`;
   const bitti = LEVEL_ORDER.filter((k) => completedLevels.has(k)).length;
