@@ -592,7 +592,7 @@ Kodro.bilgi('spor', `0|Houston Rockets'ta oynayan millî basketbolcumuz?|Alperen
 3|Chicharito hangi ülkenin millî takımında oynadı?|Meksika
 3|"Kırmızı lacivertli liman şehri" lakaplı kulübümüz?|Mersin İdman Yurdu
 3|Bucks takımı hangi şehirdendir?|Milwaukee
-3|Yüzme, eskrim, koşu, atıcılık ve binicilikten oluşan dal?|Modern pentatlon
+3|Eskrim, yüzme, atıcılık ve koşuyu birleştiren, 2024'e kadar binicilik de içeren olimpik dal?|Modern pentatlon
 3|1956 ve 1960'ta altın alan güreşçimiz?|Mustafa Dağıstanlı
 3|Borussia'nın yeşil beyazlısı takımı hangi şehirdendir?|Mönchengladbach
 0|Amerika'nın basketbol ligi?|NBA
