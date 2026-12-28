@@ -252,6 +252,7 @@ function initBlocklyWorkspace(divId, allowedBlocks, maxBlocks, character, savedX
     media: './js/vendor/blockly/media/', // internet gerekmesin diye yerel kopya
     sounds: false, // sesleri aşağıda gömülü veriden yüklüyoruz (file:// uyumlu)
     scrollbars: true,
+    move: { scrollbars: true, drag: true, wheel: true }, // tekerlek kod alanını aşağı yukarı kaydırır
     trashcan: !ops.yapboz,
     maxInstances: ops.enCok,
     zoom: {
@@ -335,18 +336,18 @@ function initBlocklyWorkspace(divId, allowedBlocks, maxBlocks, character, savedX
     }
   }
 
-  // Sadece Ctrl (veya Cmd) basılıyken tekerlek hareketi kodlama alanını
-  // büyütüp küçültsün — sayfanın tamamı asla büyümesin. Küçük yaş grubu
-  // yanlışlıkla tekerleği çevirdiğinde hiçbir şey olmaması bilinçli bir tercih.
+  // Tekerlek tek başına kaydırır, Ctrl (veya Cmd) ile kod alanını büyütüp
+  // küçültür. Olay Blockly'ye gitmeden yakalanıyor ki aynı anda kaydırmasın.
   const blocklyDiv = document.getElementById(divId);
   blocklyDiv.addEventListener(
     'wheel',
     (e) => {
       if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
+      e.stopPropagation();
       workspace.zoomCenter(e.deltaY > 0 ? -1 : 1);
     },
-    { passive: false }
+    { passive: false, capture: true }
   );
 
   return workspace;

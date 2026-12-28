@@ -1,10 +1,10 @@
-// bilgi-yorungesi.js — Bilgi Yörüngesi: A'dan Z'ye 28 harf, 28 soru, 300 saniye.
+// bilgi-yorungesi.js — Bilgi Yörüngesi: A'dan Z'ye 28 harf, 28 soru, 210 saniye.
 // Soru okunurken süre durur; okuma bitince yazma alanı açılır ve süre akar.
 // Cevap doğru Türkçe harflerle, eksiksiz yazılır. Yeşil doğru, sarı pas, kırmızı yanlış.
 (function () {
   const Ses = Kodro.EtkinlikSes, $ = (id) => document.getElementById(id), sahne = $('sahne'), govde = document.body;
   const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const HARF = [...'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'], SURE = 300, PAS = 3, SURUM = document.currentScript.src.split('?')[1] || '';
+  const HARF = [...'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'], SURE = 210, PAS = 3, SURUM = document.currentScript.src.split('?')[1] || '';
   // Kod sırası sınıf yarışında kodun içine gireceği için değişmemeli
   const KATEGORI = [['cografya', 'Coğrafya'], ['tarih', 'Tarih'], ['bilim', 'Bilim ve Doğa'], ['dil', 'Dil ve Edebiyat'], ['sanat', 'Sanat, Müzik ve Sinema'], ['spor', 'Spor ve Oyunlar'], ['teknoloji', 'Teknoloji ve İcatlar'], ['yasam', 'Yaşam ve Kültür']];
   const SEVIYE = ['Kolay', 'Orta', 'Zor', 'Çok zor'];
