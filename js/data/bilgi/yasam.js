@@ -434,7 +434,6 @@ Kodro.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 2|Karadeniz'de çorbası yapılan yakıcı ot?|Isırgan
 2|Kombi ve peteklerin evde kurduğu düzen?|Isıtma sistemi
 2|Güzel koku, bir de saksı çiçeği?|Itır
-3|İçli küçük köfte ve yuvarlaklarla yapılan Adana, Malatya yemeği?|Analıkızlı|I
 3|Kabune pilavı hangi ilimizin ünlü lezzetidir?|Isparta
 3|Meslek: eskiden güzel koku ve makyaj ürünü satardı?|Itriyatçı
 3|Bozbaş hangi ilimizin ünlü lezzetidir?|Iğdır
@@ -508,7 +507,7 @@ Kodro.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 1|Ramen hangi ülkenin yemeğidir?|Japonya
 1|Nazik ve ince davranış?|Jest
 1|Eskiden telefona ve vapura atılan metal?|Jeton
-1|Et yemeyen kişi?|Vejetaryen|J
+1|Okul formasında bluzun üstüne giyilen kolsuz elbise?|Jile
 2|Meksika'nın acı yeşil biberi?|Jalapeno
 2|İpi çekilince açılan şeritli pencere perdesi?|Jaluzi
 2|Tempura hangi ülkenin yemeğidir?|Japonya
@@ -791,16 +790,16 @@ Kodro.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 1|Bir işi dikkatle yapma?|Özen
 1|Kahvaltı, öğle ve akşam yemeklerinin her biri?|Öğün
 1|Büyüklerin küçüklere verdiği akıl?|Öğüt
-2|Meslek: beyin ve sinir doktoru?|Nörolog|Ö
 2|Meslek: inşaatta ve terzide boyutları alır?|Ölçücü
 2|Tanımadan hüküm verme?|Ön yargı
 2|"Âdet" ile birlikte anılan toplum kuralı?|Örf
 2|Meslek: yünden giysi yapar?|Örmeci
+2|Üstünü battaniye ya da giysiyle kapamak?|Örtünmek
 2|Eğitimcilerin konakladığı devlet tesisi?|Öğretmenevi
-3|İsveç usulü açık büfe?|Smörgåsbord|Ö
-3|İstanbul'un hıyarıyla ünlü Boğaz semti?|Çengelköy|Ö
 3|İzmir ilçesinin pide üstünde yoğurtsuz köftesi?|Ödemiş kebabı/Ödemiş
 3|Elazığ'ın iri taneli siyah üzümü?|Öküzgözü
+3|Elazığ'ın iri, siyah sofralık ve şıralık meyvesi?|Öküzgözü üzümü
+3|Yün eğrilirken lifin takıldığı çatallı değnek?|Öreke
 3|Güney Afrika'da 27 Nisan: bu gün ya da bayram hangisi?|Özgürlük Günü
 0|Kışın giyilen uzun üstlük?|Palto
 0|Meslek: çocukları güldürür?|Palyaço
@@ -985,11 +984,11 @@ Kodro.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 2|İstanbul ilçesinin buruşuk pamuklu dokuması?|Şile bezi
 2|Adana'nın içi pilav dolu sakatatı?|Şirden
 2|Kaymaklı, üçgen baklava türü?|Şöbiyet
-3|Çorti aşı hangi ilimizin ünlü lezzetidir?|Muş|Ş
-3|Ciğerli bulgur hangi ilimizin ünlü lezzetidir?|Uşak|Ş
+3|Köçeğin parmağına taktığı zil?|Şalpara
 3|Lastiğin içindeki hava torbası?|Şambriyel
 3|Ramazan'da tatlı içeceğin sunulduğu sürahi?|Şerbetlik
 3|Ege'nin kuzu etli dikenli otu?|Şevketibostan
+3|Gaziantep'in taze sarımsaklı, yoğurtlu bahar yemeği?|Şiveydiz
 3|Serbidev hangi ilimizin ünlü lezzetidir?|Şırnak
 0|Yemek konan düz kap?|Tabak
 0|Susamdan yapılan, pekmezle yenen ezme?|Tahin
@@ -1107,12 +1106,12 @@ Kodro.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 1|Dernek ya da kulübe kayıtlı kişi?|Üye
 1|Tahinle karıştırılan koyu tatlı?|Üzüm pekmezi
 1|Recep, Şaban, Ramazan: bu gün ya da bayram hangisi?|Üç Aylar
-2|İsviçre'nin eritilmiş peynirli yemeği?|Fondü|Ü
-2|Meslek: kurumları denetler?|Müfettiş|Ü
 2|Meslek: muska yazıp insanı kandıran, bilime aykırı iş?|Üfürükçü
+2|Tamircinin elindeki yağı sildiği pamuk artığı?|Üstüpü
 2|Öz olmayan anne ya da kardeş?|Üvey
 2|Pilavın yanında içilen kuru meyveli tatlı su?|Üzüm hoşafı
 2|Recep, Şaban ve Ramazan'ın ortak adı?|Üç Aylar
+2|Yörük kadınlarının önü açık geleneksel giysisi?|Üçetek
 3|Mensef hangi ülkenin yemeğidir?|Ürdün
 3|Meslek: fabrikanın bandını planlar?|Üretim mühendisi
 3|Meslek: böbrek ve idrar yolu doktoru?|Ürolog

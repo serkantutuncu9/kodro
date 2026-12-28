@@ -455,12 +455,12 @@ Kodro.bilgi('teknoloji', `0|Boncuklarla hesap yapılan eski araç?|Abaküs
 3|Optiğin kurucusu sayılan bilgin?|İbnü'l-Heysem
 3|Uzay aracını döndüren küçük roket?|İtici
 3|Telefonun sallandığını anlayan parça?|İvmeölçer
-0|Mesajlardaki gülen yüz simgesi?|Emoji|J
 0|Toyota markasının ülkesi?|Japonya
 0|Elektrik kesilince devreye giren makine?|Jeneratör
 0|Elektrik kesilince çalışır: hangi ev ya da iş aleti?|Jeneratör
+0|Çok hızlı giden, pervanesiz uçak?|Jet
 0|Gillette'in ünlü ettiği tıraş bıçağı?|Jilet
-0|Görüntüyü perdeye yansıtan cihaz?|Projeksiyon|J
+0|Oyun oynarken elle oynatılan kol?|Joystick
 1|Buhar makinesini geliştiren İskoç?|James Watt
 1|Verimli buhar makinesi: bunu bulan ya da geliştiren?|James Watt
 1|2021'de fırlatılan dev kızılötesi uzay teleskobu?|James Webb
@@ -721,11 +721,11 @@ Kodro.bilgi('teknoloji', `0|Boncuklarla hesap yapılan eski araç?|Abaküs
 1|Demircinin demiri dövdüğü kalın metal blok?|Örs
 1|Tekrar eden düzen, kodlamada aranan?|Örüntü
 1|Telefonun kamerası ya da belleği gibi niteliği?|Özellik
-2|Işığın şiddetini ölçer, fotoğrafçılar kullanır: bu ölçü aracı hangisi?|Işıkölçer|Ö
-2|Nükleer santralde uranyumun bölündüğü bölüm?|Reaktör|Ö
 2|Geometrinin "Elementler"i: bunu bulan ya da geliştiren?|Öklid
+2|Bir sitenin kullanıcı artınca da çalışabilmesi?|Ölçeklenebilirlik
 2|Celali takvimi: bunu bulan ya da geliştiren?|Ömer Hayyam
 2|"Cache"in Türkçesi?|Ön bellek
+2|Web sitesinin kullanıcının gördüğü bölümü, "frontend"?|Ön uç
 2|YouTube'un ne izleyeceğimizi seçen sistemi?|Öneri algoritması
 3|POS'un Türkçesi?|Ödeme noktası
 3|Bilgisayarın açılırken işletim sistemini başlatması?|Ön yükleme
@@ -982,11 +982,11 @@ Kodro.bilgi('teknoloji', `0|Boncuklarla hesap yapılan eski araç?|Abaküs
 3|Telefonda da düzgün görünen site?|Uyarlanabilir tasarım
 3|Uyduyla toprağı inceleme?|Uzaktan algılama
 3|Dünya'dan yörüngeye kabloyla çıkma hayali?|Uzay asansörü
-0|Kodda aynı işi tekrarlatan yapı?|Döngü|Ü
-0|Yazı: bunu bulan ya da geliştiren?|Sümerler|Ü
 0|"Free" uygulamanın Türkçesi?|Ücretsiz
+0|Uyarı üçgeninin içindeki işaret?|Ünlem
 0|Fabrikanın yaptığı iş?|Üretim
 0|Kırışık giysileri düzelten sıcak alet?|Ütü
+0|Trafik lambasındaki renk sayısı?|Üç
 0|Bir girişi üçe çoğaltan elektrik parçası?|Üçlü priz
 1|Lisans parası ödenen program?|Ücretli yazılım
 1|Fabrikada ürünün önünden aktığı düzen?|Üretim bandı
@@ -994,18 +994,18 @@ Kodro.bilgi('teknoloji', `0|Boncuklarla hesap yapılan eski araç?|Abaküs
 1|Siteye ad ve şifreyle kaydolma?|Üye olma
 1|Plastiği kat kat sererek nesne yapan makine?|Üç boyutlu yazıcı
 1|Yavuz Sultan Selim'in adını taşıyan geçişe verilen sıra?|Üçüncü köprü
-2|Bir programın 1.0 ya da 2.0 gibi yenilenmiş hâli?|Sürüm|Ü
-2|Ekrandaki piksel sayısı?|Çözünürlük|Ü
 2|Merkezî işlem "biriminin" eski adı?|Ünite
+2|Fabrikada ürünün parça parça birleştirildiği sıra?|Üretim hattı
 2|Resim ve metin oluşturan akıllı sistemlerin adı?|Üretken yapay zekâ
 2|Word sayfasının tepesinde yinelenen yazı?|Üst bilgi
+2|Siteye kullanıcı adı ve şifreyle girilen bölüm?|Üye girişi
 2|Fotoğraf makinesini sabit tutar: hangi ev ya da iş aleti?|Üçayak/Üç ayak
-3|Güneş'teki gibi çekirdek birleşmesi?|Füzyon|Ü
-3|Enerji birimi, simgesi J?|Jül|Ü
 3|Takvim, not ve yapılacaklar programı?|Üretkenlik uygulaması
+3|Verinin sürekli ikiye katlanarak artması?|Üstel büyüme
 3|Fotoğrafın çekildiği yer gibi "veri hakkında veri"?|Üstveri
 3|Toprak hatlı priz ucu?|Üç pinli fiş
 3|GPS'in ya da telefonun konumu üç noktadan bulması?|Üçgenleme
+3|"3G"deki 3 ile G'nin anlattığı?|Üçüncü nesil
 0|Lokomotifin çektiği?|Vagon
 0|Kanatları dönüp hava üfleyen alet?|Vantilatör
 0|Yazın odada döner: hangi ev ya da iş aleti?|Vantilatör

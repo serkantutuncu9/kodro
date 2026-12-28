@@ -378,28 +378,28 @@ Kodro.bilgi('spor', `0|Houston Rockets'ta oynayan millî basketbolcumuz?|Alperen
 3|Efes ve millî takımda oynayan uzun basketbolcu?|Hüseyin Beşok
 3|2000 Sydney'de judoda altın alan sporcumuz?|Hüseyin Özkan
 3|Şuker hangi ülkenin millî takımında oynadı?|Hırvatistan
-0|Suyun altına tüple inen: bu kişiye ne denir?|Dalgıç|I
-0|Zirvelere tırmanma sporu?|Dağcılık|I
-0|Sprinterin en önemli özelliği?|Hız|I
+0|Topa vurmaya çalışıp vuramama?|Iska
+0|Yüzücü havuzdan çıkınca nasıl olur?|Islak
+0|Seyircinin beğenmediği oyuncuya ses çıkararak yaptığı?|Islıklamak
+0|Bilardocunun elindeki uzun sopa?|Istaka
 0|Spora başlamadan önce yapılan hafif hareketler?|Isınma
-0|On bir metreden atılan ceza vuruşu?|Penaltı|I
-0|Yüksek atlamada düşürülmemesi gereken çubuk?|Çıta|I
-1|Polisin de çalıştığı, tabanca ve tüfekle yapılan olimpik spor?|Atış|I
-1|Modrić hangi ülkenin millî takımında oynadı?|Hırvatistan|I
+0|Gece maçında stadı aydınlatan?|Işıklar
 1|Topa vuramamak, ... geçmek?|Iska
+1|Davraz Kayak Merkezi'nin ili?|Isparta
 1|Bilardoda topa vurulan sopa?|Istaka
-1|Hedefi vurmakta usta kişi?|Nişancı|I
-1|Futbolda rakibi aldatarak geçme?|Çalım|I
-2|Krampon ve kazma: hangi sporda kullanılan terim?|Dağcılık|I
+1|Maçtan önce saha çevresinde yavaş tempoda yapılan?|Isınma koşusu
+1|Formula 1'de yarış başlamadan önce atılan tur?|Isınma turu
+1|Luis Suárez'in 2014'te Chiellini'ye yapıp ceza aldığı hareket?|Isırma
 2|Sporcunun sıcak suda kaslarını dinlendirdiği yer?|Ilıca
+2|2007 Asya Kupası'nı kazanan komşumuz?|Irak
 2|3,8 km yüzme, 180 km bisiklet ve maratonlu yarış?|Ironman
 2|Kas gevşetici merhemin verdiği?|Isı
 2|Gece maçı için stadın direklerinde olan?|Işıklandırma
-2|Suyun altında balık avlayan: bu kişiye ne denir?|Zıpkıncı|I
-3|Şuker hangi ülkenin millî takımında oynadı?|Hırvatistan|I
+2|Dördüncü hakemin oyuncu değişikliğini gösterdiği levha?|Işıklı tabela
 3|Bobby Robson'ın UEFA Kupası'nı kazandığı İngiliz takımı?|Ipswich
 3|Boksör Tyson'ın İngilizce lakabı?|Iron Mike
-3|Vidić hangi ülkenin millî takımında oynadı?|Sırbistan|I
+3|Japon voleybolunun yıldızı Yuki'nin soyadı?|Ishikawa
+3|2001'de Wimbledon'ı özel davetiyeyle kazanan Hırvat tenisçi?|Ivanisevic
 0|Futbol sahasının iki ucundaki?|İki kale
 0|Maçın devre arasından sonraki bölümü?|İkinci yarı
 0|Maçın 45 dakikalık birinci bölümü?|İlk yarı
@@ -435,12 +435,12 @@ Kodro.bilgi('spor', `0|Houston Rockets'ta oynayan millî basketbolcumuz?|Alperen
 3|Robbie Keane hangi ülkenin millî takımında oynadı?|İrlanda
 3|"Boğalar" lakaplı kulübümüz?|İstanbulspor
 3|Teknede tehlike anında atılan?|İşaret fişeği
-0|Serbest vuruşta kaleyi koruyan oyuncu duvarı?|Baraj|J
 0|Taklalar ve denge hareketleri sporu?|Jimnastik
 0|İskambilde her kartın yerine geçen palyaçolu kart?|Joker
 0|At yarışında ata binen kişi?|Jokey
 0|Yarışta atı süren: bu kişiye ne denir?|Jokey
 0|Beyaz giysili, rakibi yere düşürmeye dayalı Japon sporu?|Judo
+0|Beyaz giysisine kuşak bağlayan, rakibini yere düşüren sporcu?|Judocu
 1|Tahta kuleden blok çekme oyunu?|Jenga
 1|Su üstünde giden motosiklet benzeri araç?|Jet ski
 1|Barda ve halkada gösteri yapan: bu kişiye ne denir?|Jimnastikçi
@@ -648,28 +648,28 @@ Kodro.bilgi('spor', `0|Houston Rockets'ta oynayan millî basketbolcumuz?|Alperen
 3|Zihgir: hangi sporda kullanılan terim?|Okçuluk
 3|"Mor Menekşeler" lakaplı kulübümüz?|Orduspor
 3|Çok sayı atan Brezilyalı basketbolcu?|Oscar Schmidt
-0|Ringde yumruk atan sporcu: bu kişiye ne denir?|Boksör|Ö
-0|Tahta üstünde dalgada kayma?|Sörf|Ö
 0|Kazanan sporcuya verilen şey?|Ödül
 0|Kazanana hediye verilen oyun?|Ödüllü yarışma
 0|Skoru fazla olan takım nerededir?|Önde
 0|Minderde çeneyi göğse değdirip yuvarlanma?|Öne takla
-1|"Göz Göz" lakaplı kulübümüz?|Göztepe|Ö
+0|Dizlik ve kask takmak sakatlığa karşı nedir?|Önlem
+0|Ağ ören hayvan gibi duvara tırmanan sporcuya verilen lakap?|Örümcek
 1|Turnuvaya girmek için oynanan ilk maçlar?|Ön eleme
+1|Voleybolda filenin dibindeki üç oyuncunun yeri?|Ön hat
 1|Yarışta en önde giden koşucu?|Öncü
+1|Yarışta ya da ligde birinci sırada olan, "lider"?|Önder
 1|Penaltı atarken gereken iç güç?|Özgüven
 1|Mesut adlı Türk asıllı Alman futbolcunun soyadı?|Özil
-1|Beşiktaş'ın eski stadının adı?|İnönü|Ö
 2|Futbolda duran toptan yapılan vuruş?|Ölü top
 2|Chicago Bulls'ta oynayan uzun basketbolcumuz?|Ömer Aşık
 2|Futbolda savunmanın hemen önünde oynayan oyuncu?|Ön libero
 2|Cimnastik minderinin ilk hareketi?|Öne düz takla
 2|Rakibin pasını kesme?|Önleme
 2|Fair play'in Türkçe karşılığı gibi centilmence yapılan?|Örnek davranış
-3|1969'da Avrupa'da yarı final oynayan İzmir takımı?|Göztepe|Ö
-3|Halterde bacakları büküp aşağı inme, "squat"?|Çöküş|Ö
 3|Fenerbahçe'nin eski basketbol kaptanı?|Ömer Onan
+3|Avrupa kupalarında gruplardan önce oynanan eleme maçları?|Ön tur
 3|Zihinsel engelli sporcular için kurulan büyük organizasyon?|Özel Olimpiyatlar
+3|2000 Sydney'de judoda altın alan Hüseyin'in soyadı?|Özkan
 3|Trabzonspor'un efsane hocası?|Özkan Sümer
 0|Uçaktan atlayan sporcunun açtığı?|Paraşüt
 0|Uçaktan atlayan: bu kişiye ne denir?|Paraşütçü
@@ -821,24 +821,24 @@ Kodro.bilgi('spor', `0|Houston Rockets'ta oynayan millî basketbolcumuz?|Alperen
 0|Kaleye yapılan vuruş?|Şut
 0|Kaleye vurmak?|Şut çekmek
 0|Yüzüstü, kolları büküp açma hareketi?|Şınav
-1|Künde: hangi sporda kullanılan terim?|Güreş|Ş
 1|Tüpsüz dalışta dünya rekorları kıran sporcumuz?|Şahika Ercümen
+1|Ligin sonunda kupayı kaldıran takım?|Şampiyon
 1|2002'de millî takımı dünya üçüncüsü yapan teknik direktör?|Şenol Güneş
 1|Farklı yenilen takımın attığı tek sayı?|Şeref golü
 1|Maçın sonucunu hileyle ayarlama?|Şike
 1|Fenerbahçe stadının adı?|Şükrü Saracoğlu
-2|Kadın voleybolda çok kupalı İstanbul kulübü?|Eczacıbaşı|Ş
 2|Atın ön ayaklarını havaya kaldırması?|Şaha kalkma
+2|Müziği Handel'den uyarlanan kulüpler turnuvası?|Şampiyonlar Ligi
 2|Statta başkanların oturduğu bölüm?|Şeref Tribünü
 2|Maçı parayla satma suçu?|Şike
 2|Alexis Sánchez hangi ülkenin millî takımında oynadı?|Şili
 2|Gary Medel hangi ülkenin millî takımında oynadı?|Şili
-3|Maratonda tempoyu ayarlayan koşucuya verilen hayvan adı?|Tavşan|Ş
-3|Halterde bacakları büküp aşağı inme, "squat"?|Çöküş|Ş
+3|Basketbolda beşincisinde oyundan çıkılan faul?|Şahsi hata
 3|Maç sonucuna düşen kuşku?|Şaibe
 3|Tenis ve basketbolda topu havadan aşırtma?|Şandel
 3|Omuz omuza kurallı yüklenme?|Şarj
 3|Şampiyona verilen duvar ödülü, "plaket"?|Şilt
+3|Basketbolda 24 saniyeyi sayan gösterge?|Şut saati
 0|Yasak sözcükleri söylemeden anlatma oyunu?|Tabu
 0|Hocanın tahtaya çizdiği oyun planı?|Taktik
 0|Birlikte oynayan sporcular?|Takım
@@ -914,30 +914,30 @@ Kodro.bilgi('spor', `0|Houston Rockets'ta oynayan millî basketbolcumuz?|Alperen
 3|Zinçenko hangi ülkenin millî takımında oynadı?|Ukrayna
 3|"Balıklıgöl şehrinin" lakaplı kulübümüz?|Urfaspor
 3|Türkiye Millî Olimpiyat Komitesi eski başkanı?|Uğur Erdener
-0|Gol atmak için ileri gitme?|Hücum|Ü
-0|Uçaktan atlayan sporcunun açtığı?|Paraşüt|Ü
-0|Havuzda kulaç atan: bu kişiye ne denir?|Yüzücü|Ü
+0|Hakemin maçta giydiği resmî giysi?|Üniforma
 0|Kalenin yatay demiri?|Üst direk
+0|Kalenin kalecinin en zor uzandığı yeri?|Üst köşe
+0|Basketbolda en uzaktan atılan basketin sayı değeri?|Üç
 0|Dokuz noktada taşları sıraya dizme oyunu?|Üç taş
 0|Basketbolda uzak çizginin gerisinden atılan sayı?|Üçlük
-1|Yüzü göğe dönük yüzme stili?|Sırtüstü|Ü
-1|Yarışta en önde giden koşucu?|Öncü|Ü
+1|Kupayı ara vermeden kazanan takım nasıl kazanır?|Üst üste
 1|Futbolda galibiyetin puanı?|Üç
 1|Sek, adım ve atlayıştan oluşan atletizm dalı?|Üç adım atlama
 1|Mahalle maçının ünlü kuralı?|Üç korner bir penaltı
 1|Bilardo toplarını dizen aletin biçimi?|Üçgen
-2|Kvaratskhelia hangi ülkenin millî takımında oynadı?|Gürcistan|Ü
+1|2002 Dünya Kupası'nda Türkiye kaçıncı oldu?|Üçüncü
 2|21 yaş altı millî takımımızın adı?|Ümit Milli/Ümit Millî
+2|Eleme maçını kazananın çıktığı aşama?|Üst tur
 2|Teniste "avantaj"ın Türkçesi?|Üstünlük
 2|Misket oyununda karşı tarafın bilyesini kazanmak?|Ütmek
 2|Sek ve adım: hangi sporda kullanılan terim?|Üç adım atlama
 2|Semih Saygıner'in bilardo dalı?|Üç bant
-3|Steaua takımı hangi şehirdendir?|Bükreş|Ü
-3|Grasshoppers takımı hangi şehirdendir?|Zürih|Ü
 3|Galatasaray'da oynayan 99 numaralı golcü?|Ümit Karan
 3|"İstanbul'un Anadolu yakasındaki kırmızı beyazlı" lakaplı kulübümüz?|Ümraniyespor
 3|Universiade'ın Türkçesi?|Üniversite Oyunları
 3|Vardar takımı hangi şehirdendir?|Üsküp
+3|Bilardoda topun sayıdan önce en az üç kez kenara değdiği dal?|Üç bant
+3|Basketbolda hücumcunun rakip boyalı alanda kalabileceği süre?|Üç saniye
 0|Futbolda hakemin ekrandan baktığı sistem?|VAR
 0|Satrançta en güçlü taş?|Vezir
 0|Galatasaray'ın maskeli Nijeryalı golcüsü?|Victor Osimhen

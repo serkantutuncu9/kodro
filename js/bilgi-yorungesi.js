@@ -119,8 +119,24 @@
     ${HARF.map((h, i) => `<b class="harf ${O.durum[i]}" data-i="${i}" style="left:${50 + 42 * Math.cos(aci(i))}%;top:${50 + 42 * Math.sin(aci(i))}%">${h}</b>`).join('')}`;
   function ciz() {
     sahne.innerHTML = `<div class="oyun"><div class="halka">${halka()}<div class="orta"><img class="orbi" id="orbi" src="./assets/orbi/emotion_happy.svg" alt="" /><strong id="sure" role="timer">${SURE}</strong><span id="sure-alt">saniye</span></div></div>
-      <section class="soru" id="soru"></section></div>`;
+      <section class="soru" id="soru"><p class="kat"></p>
+      <div class="ne"><b></b><span>ile başlıyor</span></div>
+      <h2></h2>
+      <form class="yaz" autocomplete="off"><div class="bekle"><i></i><i></i><i></i><span>Soruyu dinle</span></div><input id="cevap" type="text" aria-label="Cevabını yaz" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="40" /><button type="submit" class="gonder" aria-label="Cevabı gönder"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></form>
+      <div class="alt"><div class="tus"><span class="hak" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" id="pas">Pas</button></div><div class="tus"><button type="button" id="bilmem" aria-label="Bilmiyorum" title="Bilmiyorum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="not"></p></div></section></div>`;
+    sahne.querySelector('.alt').onpointerdown = sahne.querySelector('.gonder').onpointerdown = (e) => e.preventDefault(); // odak kutuda kalsın
+    sahne.querySelector('.alt').onmousedown = sahne.querySelector('.gonder').onmousedown = (e) => e.preventDefault();
+    $('cevap').focus(); boyut();
   }
+  // Görünen alan: telefonda adres çubuğu ve klavye çıkınca kalan yüksekliğe göre düzen seçilir
+  function boyut() {
+    const v = window.visualViewport, yakin = v && v.scale > 1.05, w = innerWidth, h = Math.round(v && !yakin ? v.height : innerHeight), k = document.documentElement.style;
+    k.setProperty('--yuk', `${h}px`); k.setProperty('--ust', `${Math.round(v && !yakin ? v.offsetTop : 0)}px`);
+    const dik = w <= h || w < 700, dar = w < 1000 && h < (dik ? 590 : 330);
+    govde.classList.toggle('dik', dik && !dar); govde.classList.toggle('dar', dar); govde.classList.toggle('tek', dar && h < 335); govde.classList.toggle('basik', dar && h < 245); govde.classList.toggle('yatik', !dik && !dar && h < 520);
+    if (dar) harfeKay();
+  }
+  function harfeKay() { const b = sahne.querySelector('.harf.simdi'), s = b && b.parentElement; if (b && govde.classList.contains('dar')) s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2, behavior: sakin ? 'auto' : 'smooth' }); }
   const boya = (i) => { const b = sahne.querySelector(`.harf[data-i="${i}"]`); if (b) b.className = `harf ${O.durum[i]}${i === O.i ? ' simdi' : ''}`; };
   // ORBİ saniyenin üstünde durur: beklerken hafif sallanır, doğruda dans eder, yanlışta üzülür
   function orbi(hal) { const o = $('orbi'); if (!o) return; o.src = `./assets/orbi/emotion_${hal}.svg`; o.className = 'orbi'; void o.offsetWidth; o.classList.add(hal); }
@@ -131,16 +147,16 @@
     if (i >= HARF.length) { if (o.tur === 1 && o.durum.includes('pas')) { o.tur = 2; o.i = -1; if (eski >= 0) boya(eski); return siradaki(); } return bitir(); }
     o.i = i; if (eski >= 0) boya(eski); boya(i);
     const q = o.sorular[i], no = o.no, h = HARF[i];
-    $('soru').className = 'soru okunuyor'; $('soru').innerHTML = `<p class="kat">${simge(q.kat)}${KATEGORI.find((x) => x[0] === q.kat)[1]}<span class="puan"><b id="puan">${Math.max(0, o.puan)}</b> puan</span></p>
-      <div class="ne"><b>${h}</b><span>${q.icinde ? 'içinde geçiyor' : 'ile başlıyor'}</span></div>
-      <h2>${kacis(q.soru)}</h2>
-      <form class="yaz" autocomplete="off"><div class="bekle"><i></i><i></i><i></i><span>Soruyu dinle</span></div><input id="cevap" type="text" aria-label="Cevabını yaz" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" /><button type="submit" class="gonder" aria-label="Cevabı gönder"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></form>
-      <div class="alt"><div class="tus"><span class="hak" aria-hidden="true">${[0, 1, 2].map((x) => `<i class="${x < o.pas ? 'var' : ''}"></i>`).join('')}</span><button type="button" id="pas" aria-label="Pas, ${o.pas} hak kaldı" ${o.tur === 2 || !o.pas ? 'disabled' : ''}>Pas</button></div><div class="tus"><button type="button" id="bilmem" aria-label="Bilmiyorum" title="Bilmiyorum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>`;
+    const s = $('soru'); s.className = 'soru okunuyor';
+    s.querySelector('.kat').innerHTML = `${simge(q.kat)}${KATEGORI.find((x) => x[0] === q.kat)[1]}<span class="puan"><b id="puan">${Math.max(0, o.puan)}</b> puan</span>`;
+    s.querySelector('.ne b').textContent = h; s.querySelector('h2').textContent = q.soru; s.querySelector('h2').classList.toggle('uzun', q.soru.length > 60);
+    s.querySelectorAll('.hak i').forEach((x, n) => { x.className = n < o.pas ? 'var' : ''; });
+    $('pas').setAttribute('aria-label', `Pas, ${o.pas} hak kaldı`); $('pas').disabled = o.tur === 2 || !o.pas; $('cevap').value = ''; harfeKay();
     const g = $('cevap'), ac = () => { if (O !== o || o.no !== no || o.akiyor) return; if (window.speechSynthesis) speechSynthesis.cancel(); clearTimeout(o.bekle); $('soru').classList.remove('okunuyor'); o.akiyor = true; o.son = performance.now(); g.focus(); };
     o.ac = ac;
-    g.oninput = () => { const y = g.selectionStart, b = g.value.toLocaleUpperCase('tr'); if (b !== g.value) { g.value = b; g.setSelectionRange(y, y); } if (dogruMu(q, g.value)) sonuc(true); };
-    sahne.querySelector('.yaz').onsubmit = (e) => { e.preventDefault(); if (o.akiyor && g.value.trim()) sonuc(dogruMu(q, g.value), true); };
-    $('pas').onclick = () => { if (o.tur === 2 || !o.pas || o.kilit) return; o.pas--; o.seri = 0; o.durum[i] = 'pas'; Ses.birak(); duyur('Pas'); siradaki(); };
+    g.oninput = () => { if (o.kilit) { g.value = buyut(q.cevap[0]); return; } if (!o.akiyor && g.value) ac(); const y = g.selectionStart, b = g.value.toLocaleUpperCase('tr'); if (b !== g.value) { g.value = b; g.setSelectionRange(y, y); } if (dogruMu(q, g.value)) sonuc(true); };
+    sahne.querySelector('.yaz').onsubmit = (e) => { e.preventDefault(); if (o.akiyor && !o.kilit && g.value.trim()) sonuc(dogruMu(q, g.value), true); };
+    $('pas').onclick = () => { if (o.no !== no || o.tur === 2 || !o.pas || o.kilit) return; o.pas--; o.seri = 0; o.durum[i] = 'pas'; Ses.birak(); duyur('Pas'); siradaki(); };
     $('bilmem').onclick = () => { if (!o.kilit) sonuc(false); };
     // Okuma: Türkçe ses varsa bitince, yoksa sorunun uzunluğu kadar bekleyip alan açılır
     const okuma = `${h}. ${q.soru}`, yedek = 1100 + q.soru.length * 55;
@@ -159,8 +175,8 @@
     const kazanc = dogru ? DOGRU * KAT[o.seviye] : denedi ? YANLIS : GEC; o.puan += kazanc; if (dogru) o.arti += kazanc; else o[denedi ? 'eksiY' : 'eksiX'] += kazanc; o.seri = dogru ? o.seri + 1 : 0;
     const bonus = SERI.includes(o.seri) ? o.seri * 10 : 0; if (bonus) { o.puan += bonus; o.seriP += bonus; seriGoster(o.seri, bonus); } $('puan').textContent = Math.max(0, o.puan);
     o.cevap[i] = $('cevap').value.trim(); o.durum[i] = dogru ? 'dogru' : 'yanlis'; boya(i);
-    const s = $('soru'); s.classList.remove('okunuyor'); s.classList.add(dogru ? 'dogru' : 'yanlis'); $('cevap').readOnly = true; $('cevap').value = buyut(q.cevap[0]);
-    s.querySelector('.alt').innerHTML = `<p>${dogru ? `<b>+${kazanc}</b> Doğru!` : `<b class="eksi">−${-kazanc}</b> Doğru cevap bu.`}</p>`;
+    const s = $('soru'); s.classList.remove('okunuyor'); s.classList.add(dogru ? 'dogru' : 'yanlis'); $('cevap').value = buyut(q.cevap[0]);
+    s.querySelector('.not').innerHTML = `${dogru ? `<b>+${kazanc}</b> Doğru!` : `<b class="eksi">−${-kazanc}</b> Doğru cevap bu.`}`;
     orbi(dogru ? 'celebrate' : 'sad'); duyur(dogru ? `Doğru${bonus ? `. ${o.seri} doğru üst üste, seri bonusu ${bonus} puan` : ''}` : `Yanlış. Doğru cevap: ${q.cevap[0]}`);
     if (bonus) Ses.dogru(); else if (dogru) Ses.kelime(o.durum.filter((x) => x === 'dogru').length); else Ses.yanlis();
     setTimeout(() => { if (O !== o) return; o.kilit = false; orbi(o.kalan <= 30000 ? 'surprised' : 'happy'); siradaki(); }, bonus ? 1600 : dogru ? 900 : 2200);
@@ -189,20 +205,21 @@
       <dl class="hesap"><div><dt>Doğrular</dt><dd>+${o.arti}</dd></div><div><dt>Seri</dt><dd>+${o.seriP}</dd></div><div><dt>Yanlışlar</dt><dd>${o.eksiY ? '−' + -o.eksiY : 0}</dd></div><div><dt>X</dt><dd>${o.eksiX ? '−' + -o.eksiX : 0}</dd></div><div><dt>Süre payı</dt><dd>+${sure}</dd></div>${tam ? `<div class="tam"><dt>Hepsi doğru</dt><dd>+${tam}</dd></div>` : ''}</dl>
       ${kacan.length ? `<h3>Bir dahaki sefere bilirsin</h3><ul>${kacan.map(([h, i]) => `<li><b class="${o.durum[i]}">${h}</b><span>${kacis(o.sorular[i].soru)}</span><strong>${kacis(o.sorular[i].cevap[0])}</strong></li>`).join('')}</ul>` : ''}
       <div class="son-alt"><button type="button" class="buyuk" id="yine">Yeni tur</button><button type="button" class="ikinci" id="degis">Kategoriyi değiştir</button></div></section></div>`;
-    O = null; $('yine').onclick = basla2; $('degis').onclick = giris;
+    O = null; if (document.activeElement) document.activeElement.blur(); $('yine').onclick = basla2; $('degis').onclick = giris;
   }
   function basla2() { giris(); basla(); }
 
   // ---------------------------------------------------------------- üst düğmeler
+  addEventListener('resize', boyut); if (window.visualViewport) { visualViewport.addEventListener('resize', boyut); visualViewport.addEventListener('scroll', boyut); }
   addEventListener('keydown', (e) => {
     if (!O || O.kilit || O.akiyor || !O.ac) return; // bilen, okuma bitmeden yazmaya başlayabilir
-    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && /\p{L}/u.test(e.key)) O.ac();
+    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && /\p{L}/u.test(e.key)) O.ac(); // telefonda aynı işi oninput yapar
   });
   $('by-geri').onclick = (e) => { if (govde.dataset.ekran !== 'giris') { e.preventDefault(); giris(); } };
   const sesYaz = () => { const k = Ses.kapali; $('by-ses').classList.toggle('kapali', k); $('by-ses').setAttribute('aria-label', k ? 'Sesi aç' : 'Sesi kapat'); $('by-ses').innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9c1.500 2 1.500 4 0 6${k ? '' : 'M19.500 6.500c3 3.500 3 7.500 0 11'}"/></svg>`; };
   $('by-ses').onclick = () => { Ses.sustur(!Ses.kapali); sesYaz(); };
   $('by-tam').onclick = () => { const e = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (e.requestFullscreen) e.requestFullscreen().catch(() => {}); };
   addEventListener('pagehide', () => { if (window.speechSynthesis) speechSynthesis.cancel(); });
-  sesYaz(); giris();
+  sesYaz(); boyut(); giris();
   Kodro.bilgiYarisi = { surePuani, durum: () => O, siradaki, banka, sec, HARF, KATEGORI };
 })();

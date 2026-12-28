@@ -358,30 +358,30 @@ Kodro.bilgi('tarih', `0|Malazgirt Savaşı'nı kazanan Selçuklu sultanı?|Alpar
 3|Pazırık Kurganı benzeri mezarlar ve onlu sistem hangi uygarlığındır?|Hunlar
 3|Bağdat'ı yıkan Moğol hanı: bu tarihî kişi kim?|Hülagü
 3|1833'te Ruslarla Boğazlar üzerine: bu antlaşma ya da belge hangisi?|Hünkâr İskelesi Antlaşması/Hünkâr İskelesi
-0|Atatürk'ün Ankara'daki mezarı?|Anıtkabir|I
-0|1299'da kurulan devlet?|Osmanlı|I
-0|Yeniçeri Ocağı hangi uygarlığındır?|Osmanlılar|I
-0|Kolezyum'u yapan uygarlık?|Romalılar|I
-0|Kolezyum hangi uygarlığındır?|Romalılar|I
-0|Şövalyenin metal giysisi?|Zırh|I
-1|Eski Türk ordusunun en önemli askeri?|Atlı|I
+0|Kurtuluş Savaşı'nda İnebolu'dan gelen cephanenin aştığı dağ?|Ilgaz
+0|İlk uygarlıkların kıyısında kurulduğu akarsu?|Irmak
+0|Eskiden bekçilerin düdükten önce haberleşmek için ağzıyla çaldığı?|Islık
+0|Atatürk'ün 1930'da ziyaret ettiği, gülüyle ünlü ilimiz?|Isparta
+0|Kurtuluş Savaşı'nda geri alınan, Ağrı Dağı eteğindeki ilimiz?|Iğdır
+0|Edison'un ampulünden önce mumla sağlanan şey?|Işık
 1|Kapadokya'da kaya kiliseleriyle ünlü vadi?|Ihlara
+1|Babil ve Sümer kentlerinin bugün bulunduğu ülke?|Irak
 1|1856'da ilan edilen Osmanlı fermanı?|Islahat Fermanı/Islahat
 1|1856'da azınlıklara haklar veren: bu antlaşma ya da belge hangisi?|Islahat Fermanı/Islahat
+1|Süleyman Demirel'in doğduğu il?|Isparta
 1|Islahat=Osmanlı'da "yenilik, düzeltme" için kullanılan sözcük?|Issız
-1|Sipahiye verilen toprak?|Tımar|I
 2|İstiklal Yolu'nun geçtiği karlı dağ?|Ilgaz Dağı/Ilgaz
 2|Kutü'l-Amare zaferini kazandığımız: bu savaş hangisi?|Irak Cephesi/Irak
 2|Bursa'daki çarşılı tarihî köprü?|Irgandı
+2|Paris Antlaşması'ndan hemen önce Abdülmecid'in yayımladığı belge?|Islahat Fermanı/Islahat
+2|Göktürkler döneminde de bilinen, Kırgızistan'daki büyük göl?|Issık Göl
 2|Altın Elbiseli Adam'ın bulunduğu mezar?|Issık Kurganı
-2|Başkenti Balasagun olan devlet?|Karahanlılar|I
-2|Zeugma'daki villa mozaikleri hangi uygarlığındır?|Romalılar|I
 3|Mısır'da Tolunoğullarından sonra kurulan Türk devleti?|Ihşidiler/Ihşîdîler
 3|1932'de İngiltere'den bağımsızlığını kazanan komşumuz?|Irak
+3|Büyük Selçuklu'dan ayrılıp Hemedan'dan yönetilen devlet?|Irak Selçukluları
 3|Kolomb'un seferini destekleyen Kastilya kraliçesi?|Isabel/Isabella
 3|1919'da işgale karşı Demiralay'ı kuran Hafız İbrahim'in ili?|Isparta
-3|Ksanthos kenti hangi uygarlığındır?|Likyalılar|I
-3|Alaeddin Keykubat'ın Harzemşahları yendiği savaş?|Yassıçemen|I
+3|Atatürk'ün Selanik'teki okulu Feyziye Mektepleri'nin kurduğu üniversite?|Işık Üniversitesi
 0|1939-1945 arası: bu savaş hangisi?|İkinci Dünya Savaşı
 0|1921'de İsmet Paşa'nın iki zaferi: bu savaş hangisi?|İnönü Savaşları/İnönü
 0|Çin'den Avrupa'ya uzanan ticaret yolu?|İpek Yolu
@@ -417,7 +417,7 @@ Kodro.bilgi('tarih', `0|Malazgirt Savaşı'nı kazanan Selçuklu sultanı?|Alpar
 3|Başkenti Kurtuba olan devlet?|İspanya Emevileri
 3|1700'de Azak'ı Ruslara bırakan: bu antlaşma ya da belge hangisi?|İstanbul Antlaşması/İstanbul
 3|Osmanlı'nın ilk tersanelerinden birinin olduğu körfez şehri?|İzmit
-0|Toprak altındaki eski eserleri inceleyen bilim?|Arkeoloji|J
+0|Osmanlı'dan beri köylerde güvenliği sağlayan asker?|Jandarma
 0|"Geldim, gördüm, yendim" diyen Romalı?|Jül Sezar
 0|"Geldim, gördüm, yendim" diyen: bu tarihî kişi kim?|Jül Sezar
 1|Avustralya kıyılarını haritalayan İngiliz kaptan: bu tarihî kişi kim?|James Cook
@@ -682,20 +682,20 @@ Kodro.bilgi('tarih', `0|Malazgirt Savaşı'nı kazanan Selçuklu sultanı?|Alpar
 3|Bilecik'in, eski adı Lefke olan ilçesi?|Osmaneli
 3|Fatih'in İtalya'da aldığı şehir?|Otranto
 3|1618-1648'de Avrupa'daki mezhep savaşı: bu savaş hangisi?|Otuz Yıl Savaşları/Otuz Yıl
-0|Roma'da arenada dövüşen savaşçı?|Gladyatör|Ö
-0|12.000 yıllık dünyanın en eski tapınağı?|Göbeklitepe|Ö
-0|Osmanlı'nın kurulduğu ilçe?|Söğüt|Ö
+0|Savaşta başarı gösterene verilen madalya ve nişanın genel adı?|Ödül
 0|15 Temmuz'da Özel Kuvvetler'de şehit olan astsubay: bu tarihî kişi kim?|Ömer Halisdemir
+0|"Lider"in Türkçesi, Atatürk için de kullanılan söz?|Önder
 0|Fransız Devrimi'nin "eşitlik, kardeşlik" ile anılan ilkesi?|Özgürlük
-0|Orta Çağ'ın zırhlı atlısı?|Şövalye|Ö
+0|Atatürk'ün "Yeni nesil sizin eseriniz olacaktır" dediği kişi?|Öğretmen
+0|Atatürk'ün Başöğretmen unvanını aldığı 24 Kasım'ın adı?|Öğretmenler Günü
 1|İkinci halife: bu tarihî kişi kim?|Ömer
 1|15 Temmuz'un simge ismi olan astsubay?|Ömer Halisdemir
 1|Eski yapı kalıntılarının bulunduğu yer?|Ören
 1|Göktürklerin başkenti?|Ötüken
 1|Türklerin kutsal orman yurdu?|Ötüken
 1|Fransa'nın ABD'ye hediye ettiği anıt?|Özgürlük Heykeli
-2|Orhun Yazıtları hangi devlete aittir?|Göktürkler|Ö
 2|Celali takvimini hazırlayan bilgin ve şair?|Ömer Hayyam
+2|Bilge Kağan'ın yazıtlarda "oturulacak en iyi yer" dediği orman?|Ötüken
 2|Bir bölgenin iç işlerinde kendini yönetmesi?|Özerklik
 2|Osmanlı'da ürünün onda biri olarak alınan vergi?|Öşür
 2|1925'te kaldırılan ürün vergisinin öbür adı?|Öşür
@@ -850,14 +850,14 @@ Kodro.bilgi('tarih', `0|Malazgirt Savaşı'nı kazanan Selçuklu sultanı?|Alpar
 1|Osman Bey'e "İnsanı yaşat ki devlet yaşasın" diyen kişi?|Şeyh Edebali
 1|Osman Bey'in kayınbabası: bu tarihî kişi kim?|Şeyh Edebali
 1|Osmanlı'da din işlerinin başı?|Şeyhülislam
-2|Aynı soydan gelen göçebe topluluğu?|Aşiret|Ş
-2|Ölümsüzlüğü arayan Uruk kralı: bu tarihî kişi kim?|Gılgamış|Ş
 2|Eski Türklerin kam denen din adamlı inancı?|Şamanizm
+2|Amasya ve Manisa'ya sancağa gönderilen kişi?|Şehzade
 2|Kafkasya'da Ruslara direnen: bu tarihî kişi kim?|Şeyh Şamil
 2|Selçukluların hastanesi?|Şifahane
+2|Osmanlı'nın 1859'da Karadeniz kıyısına büyük feneri yaptığı ilçe?|Şile
 2|Atatürk Müzesi olan evin bulunduğu İstanbul ilçesi?|Şişli
-3|Başkenti Gürgenç olan devlet?|Harzemşahlar|Ş
-3|1791'de Avusturya'yla barış imzalanan yer?|Ziştovi|Ş
+3|1511'de Anadolu'da Safevi yanlısı ayaklanmanın lideri?|Şahkulu
+3|Timur'un yerine geçen ve Herat'ı başkent yapan oğlu?|Şahruh
 3|Valerianus'u esir alan Sasani hükümdarı?|Şapur
 3|Avrupa'nın Osmanlı'yı paylaşma planına verilen ad?|Şark Meselesi
 3|Serez'de asılan isyancı: bu tarihî kişi kim?|Şeyh Bedreddin
@@ -943,12 +943,12 @@ Kodro.bilgi('tarih', `0|Malazgirt Savaşı'nı kazanan Selçuklu sultanı?|Alpar
 3|Karabalgasun hangi uygarlığındır?|Uygurlar
 3|Başkenti Ordubalık olan devlet?|Uygurlar
 3|Yunan komutan Trikupis'in Atatürk'ün karşısına çıkarıldığı şehir?|Uşak
-0|Eski Mısır'da kâğıt yerine kullanılan bitki?|Papirüs|Ü
-0|Osmanlı'nın kurulduğu ilçe?|Söğüt|Ü
-0|Çivi yazısı hangi uygarlığındır?|Sümerler|Ü
-0|Yazıyı bulan uygarlık?|Sümerler|Ü
-0|Fransız Devrimi'nin "eşitlik, kardeşlik" ile anılan ilkesi?|Özgürlük|Ü
 0|Bir devletin toprağının tümü?|Ülke
+0|Askerin giydiği resmî giysi?|Üniforma
+0|1933'te Darülfünun'un yerine kurulan okulun türü?|Üniversite
+0|Tarihe geçmiş, herkesin bildiği kişi nasıl biridir?|Ünlü
+0|Ata binerken ayağın konduğu demir halka?|Üzengi
+0|Osmanlı kaç kıtaya yayılmıştır?|Üç
 1|Aynı peygambere bağlı topluluk?|Ümmet
 1|1933'te Darülfünun'un yerine açılan kurum?|Üniversite
 1|Türk ordusunun uçak ve gemilerini barındırdığı yer?|Üs

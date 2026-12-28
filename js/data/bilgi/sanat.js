@@ -368,12 +368,12 @@ Kodro.bilgi('sanat', `0|Hababam Sınıfı'nın zil çalan Hafize Ana'sı?|Adile 
 3|"Kanagawa'nın Büyük Dalgası"nın sanatçısı?|Hokusai
 3|Gezegenler eserinin bestecisi?|Holst
 3|Ayşecik ve Turist Ömer filmlerinin yönetmeni?|Hulki Saner
-0|Taş yontarak eser yapan?|Heykeltıraş|I
 0|Dudakları büzüp üfleyerek ezgi çalma?|Islık
 0|Fotoğraf çekmek için en gerekli şey?|Işık
 0|Konserde sahneyi renklendiren gösteri?|Işık oyunu
-0|Davul ve zil hangi çalgı grubundandır?|Vurmalı|I
-0|Bebeklerin sallayınca ses çıkaran oyuncağı?|Çıngırak|I
+0|Film başlarken sinema salonunda sönen şey?|Işıklar
+0|Sahnedeki lambaları yöneten kişi?|Işıkçı
+0|"Yıldız Savaşları"nda Jedi'ların parlayan silahı?|Işın kılıcı
 1|Şapkalı, kırbaçlı arkeolog: bu kahraman kim?|Indiana Jones
 1|Tony Stark'ın zırhlı hâli: bu kahraman kim?|Iron Man
 1|Ezgiyi dudakla seslendirme?|Islıkla çalma
@@ -385,8 +385,8 @@ Kodro.bilgi('sanat', `0|Hababam Sınıfı'nın zil çalan Hafize Ana'sı?|Adile 
 2|Alper ile Ada'nın aşk filmi?|Issız Adam
 2|Neva Kâr eserinin bestecisi?|Itrî
 2|Tekbir eserinin bestecisi?|Itrî
-2|Şunu çalan sanatçı: obua?|Obuacı|I
-2|Munch'un köprüde yüzünü tutan insan tablosu?|Çığlık|I
+2|Sahnede tek oyuncuyu aydınlatan spotun yaydığı şey?|Işık huzmesi
+2|Tiyatroda lambalarla sahneye hava verme işi?|Işıklandırma
 3|Aladdin, Cafer'in papağanı: bu kahraman kim?|Iago
 3|Beşiktaş'ta Nigoğos Balyan'ın yaptığı iki köşkün adı?|Ihlamur Kasrı
 3|"Dokuzuncu Dalga" tablosunun ressamı?|Ivan Ayvazovski
@@ -417,8 +417,8 @@ Kodro.bilgi('sanat', `0|Hababam Sınıfı'nın zil çalan Hafize Ana'sı?|Adile 
 3|"Volga Tekne Çekenleri" tablosunun ressamı?|İlya Repin
 0|Karayip Korsanları: bu kahraman kim?|Jack Sparrow
 0|Tom'dan kaçan çizgi film faresi?|Jerry
+0|Sirkte taklalar atan sporcu?|Jimnastikçi
 0|Yarışmada puan veren kurul?|Jüri
-0|Oyuncunun yüzünü boyama işi?|Makyaj|J
 1|Dövüşü komediyle birleştiren Hong Konglu oyuncu?|Jackie Chan
 1|007 kodlu ajan: bu kahraman kim?|James Bond
 1|Origami sanatının geldiği halk?|Japon
@@ -651,18 +651,18 @@ Kodro.bilgi('sanat', `0|Hababam Sınıfı'nın zil çalan Hafize Ana'sı?|Adile 
 3|"Mihrap" tablosunun ressamı?|Osman Hamdi Bey
 3|"Kuran Okuyan Kız" tablosunun ressamı?|Osman Hamdi Bey
 3|"Kurtlar Vadisi dizisi" filminin yönetmeni?|Osman Sınav
-0|Filmde oynayan erkek oyuncu?|Aktör|Ö
-0|Ressamın çalıştığı yer?|Atölye|Ö
-0|Türk bayrağı ve çoğu tablonun biçimi?|Dikdörtgen|Ö
 0|Festivalde en iyi filme verilen şey?|Ödül
 0|Şişle yünden kazak yapma işi?|Örgü
+0|Heykelin açılışta üstünden çekilen bez?|Örtü
 0|Peter Parker'ın kahraman adı?|Örümcek Adam
-1|Çamurdan kap yapan usta?|Çömlekçi|Ö
+0|Çizgi filmde ve kitapta anlatılan olaylar dizisi?|Öykü
+0|Konservatuvarda müzik dersi alan kişi?|Öğrenci
 1|Resimde bize en yakın görünen bölüm?|Ön plan
+1|Madalyonun ya da paranın portre bulunan tarafı?|Ön yüz
+1|"Peter ve Kurt"ta obuanın canlandırdığı hayvan?|Ördek
 1|Daisy'nin sinirli sevgilisi: bu kahraman kim?|Ördek Donald
 1|Filmde patlama ve uçma gibi hileli görüntüler?|Özel efekt
 1|Kopya olmayan, sanatçının kendi yaratısı?|Özgün
-1|Resim yaparken tuvalin konduğu ayaklı sehpa?|Şövale|Ö
 2|Porte üzerinde iki çizgi arasında kalan bölüm?|Ölçü
 2|Filmin herkesten önce izletilmesi?|Ön gösterim
 2|Sahnenin seyirciye bakan örtüsü?|Ön perde
@@ -943,28 +943,28 @@ Kodro.bilgi('sanat', `0|Hababam Sınıfı'nın zil çalan Hafize Ana'sı?|Adile 
 3|Nuri Bilge Ceylan'ın Cannes'da ödül alan 2002 filmi?|Uzak
 3|Genç yaşta ölen besteci?|Uzay Heparı
 3|"Muhsin Bey"de Ali Nazik'i oynayan?|Uğur Yücel
-0|Güldüren, abartılı çizim?|Karikatür|Ü
 0|Flütten ses çıkarma yolu?|Üfleme
 0|Flüt ve ney hangi çalgı grubundandır?|Üflemeli
 0|Herkesin tanıdığı sanatçı?|Ünlü
+0|Komedi maskesi gülerken tiyatronun öbür maskesi nasıldır?|Üzgün
 0|Kurdun evlerini üflediği kardeşler: bu kahraman kim?|Üç Küçük Domuz
 0|Üç köşeli metal vurmalı çalgının şekli?|Üçgen
-1|Şunu çalan sanatçı: flüt?|Flütçü|Ü
+1|Flütten ses çıkarmak için yapılan?|Üflemek
 1|Çok eser veren sanatçının niteliği?|Üretken
 1|"Kâtibim" adıyla da bilinen İstanbul türküsü?|Üsküdar'a Gider İken
 1|Ana renk sayısı?|Üç
 1|Heykelin en, boy ve yüksekliği?|Üç boyut
 1|Özel gözlükle izlenen film türü?|Üç boyutlu
-2|Yan yana kamışlardan oluşan üflemeli?|Panflüt|Ü
-2|Şunu çalan sanatçı: vurmalı çalgılar?|Perküsyoncu|Ü
-2|Klimt'in altın yapraklı ünlü tablosu?|Öpücük|Ü
 2|"Nikâh Masası"nın sanatçısı?|Ümit Besen
+2|Ressamı imzasız tablosundan da tanıtan özgün tarz?|Üslup
 2|Vals ölçüsünde bir ölçüdeki vuruş sayısı?|Üç
+2|"Yüzüklerin Efendisi" gibi üç filmden oluşan dizi?|Üçleme
 2|Piyano, keman ve çellodan oluşan "trio"?|Üçlü
-3|Bach'ın ustası olduğu, temanın birbirini kovaladığı biçim?|Füg|Ü
-3|Chopin'in çok yazdığı "gece müziği"?|Noktürn|Ü
+2|Resme derinlik katan, en ve boydan sonraki ölçü?|Üçüncü boyut
 3|"Seni Unutmaya Ömrüm Yeter mi" şarkısını ünlendiren sanatçı?|Ümit Besen
 3|Emin Ongan'ın yönettiği ünlü okul?|Üsküdar Musiki Cemiyeti
+3|Şarkıda ince seslerin olduğu bölüme verilen ad?|Üst perde
+3|Ressamların eskiden kullandığı kurşunlu beyaz boya?|Üstübeç
 3|"Bir Sevmek Bin Defa Ölmek Demekmiş"i söyleyen kardeşler?|Üç Hürel
 3|Pavarotti, Domingo ve Carreras'ın ortak adı?|Üç Tenor
 0|"Yıldızlı Gece"nin ressamı?|Van Gogh

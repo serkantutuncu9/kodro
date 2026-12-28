@@ -542,9 +542,9 @@ Kodro.bilgi('dil', `0|"tatlı" sözcüğünün zıt anlamlısı?|Acı
 0|Sıcakla soğuk arası?|Ilık
 0|"Kuru"nun zıt anlamlısı?|Islak
 0|"kuru" sözcüğünün zıt anlamlısı?|Islak
+0|İçinde "pan" hecesi olan, I ile başlayan yeşil sebze?|Ispanak
 0|"soğutmak" sözcüğünün zıt anlamlısı?|Isıtmak
 0|"Karanlık"ı yok eden şey?|Işık
-0|"ucuz" sözcüğünün zıt anlamlısı?|Pahalı|I
 1|"Uzak" sözcüğünün eski eş anlamlısı?|Irak
 1|"uzak" sözcüğünün eş anlamlısı?|Irak
 1|Atasözünü tamamla: ... yağmurdan korkusu olmaz|Islanmışın
@@ -996,11 +996,11 @@ Kodro.bilgi('dil', `0|"tatlı" sözcüğünün zıt anlamlısı?|Acı
 2|"Lavinia" eserinin yazarı ya da şairi?|Özdemir Asaf
 2|"mazeret" sözcüğünün eş anlamlısı?|Özür
 2|Özne, yüklem ve nesnenin cümledeki ortak adı?|Öğe/Öge
-3|"üreteç" sözcüğünün eş anlamlısı?|Jeneratör|Ö
-3|"ur" sözcüğünün eş anlamlısı?|Tümör|Ö
 3|"yürekli" sözcüğünün zıt anlamlısı?|Ödlek
 3|Bir dilin başka dilden sözcük alması?|Ödünçleme
+3|Sözcüğün başındaki sese verilen ad?|Ön ses
 3|Dil bilgisi ya da edebiyat terimi: "Ali de geldi"deki gizli anlam?|Örtülü anlam
+3|Olayların oluş sırasıyla anlatıldığı anlatım biçimi?|Öyküleme
 0|"ayakkabı" sözcüğünün eş anlamlısı?|Pabuç
 0|"ucuz" sözcüğünün zıt anlamlısı?|Pahalı
 0|Yedi cücelerle yaşayan kız?|Pamuk Prenses

@@ -442,18 +442,18 @@ Kodro.bilgi('bilim', `0|Sekiz kollu deniz hayvanı?|Ahtapot
 1|Balonu yukarı kaldıran?|Isınan hava
 1|Köpekten kuduz bulaştıran yara?|Isırık
 1|Yıldızların uzaklığında kullanılan birim?|Işık yılı
-2|Kimyasal simgesi Cu olan element?|Bakır|I
 2|Tuzlu topraklarda yetişen, pembe çiçekli çalı?|Ilgın
 2|Işığı dağıtan mercek türü?|Iraksak
+2|Yakıcı tüylerinde formik asit bulunan ot?|Isırgan
 2|Bitki: yaprağı kokulu sardunya türü?|Itır
 2|Yaklaşık 9,5 trilyon kilometrelik uzaklık?|Işık yılı
 2|Güneş ısısının boşluktan ulaşma yolu?|Işınım
-3|Küçük, parlak kıyı balığı: bu hangi hayvan?|Gümüşbalığı|I
 3|Merceğin ışığı dağıtması?|Iraksama
 3|Küçük, kulaklı bir baykuş türü: bu hangi hayvan?|Ishakkuşu
+3|İki cismin sıcaklığı eşitlenince ulaşılan durum?|Isıl denge
 3|Bitki: Doğu'nun ekşi saplı yayla bitkisi?|Işgın
+3|Ateş böceğinin ve bazı maddelerin ısı vermeden parlaması, "lüminesans"?|Işıldama
 3|Güneş ısısının boşluktan bize gelme yolu?|Işıma
-3|Bitki: Köyceğiz'de korunan günlük ağacı?|Sığla|I
 0|Bitki: Aydın'ın sütlü yapraklı ağacı?|İncir
 0|Süt veren çiftlik hayvanı?|İnek
 0|Süt veren çiftlik hayvanı: bu hangi hayvan?|İnek
@@ -492,12 +492,12 @@ Kodro.bilgi('bilim', `0|Sekiz kollu deniz hayvanı?|Ahtapot
 3|Kimyasal simgesi Y olan element?|İtriyum
 3|Kıyıda çok tutulan küçük balık: bu hangi hayvan?|İzmarit
 3|Nötron sayısı farklı aynı element?|İzotop
-0|İş yapabilme yeteneği?|Enerji|J
-0|Kimyasal simgesi H olan element?|Hidrojen|J
+0|Leopara benzeyen, Güney Amerika'da yaşayan büyük kedi?|Jaguar
 0|Akvaryumun turuncu süs balığı: bu hangi hayvan?|Japon balığı
+0|Evde yetişen, büyük kırmızı çiçekli bitki?|Japon gülü
+0|Diş macunu gibi yarı katı kıvamdaki madde?|Jel
+0|Vücudumuzu esnek tutan hareketler?|Jimnastik
 0|En büyük gezegen?|Jüpiter
-0|Soluduğumuz, yaşam için gerekli gaz?|Oksijen|J
-0|Kimyasal simgesi O olan element?|Oksijen|J
 1|Amerika'nın en büyük kedisi?|Jaguar
 1|Amazon'un güçlü çeneli benekli kedisi: bu hangi hayvan?|Jaguar
 1|2021'de fırlatılan dev uzay teleskobu?|James Webb
@@ -785,10 +785,10 @@ Kodro.bilgi('bilim', `0|Sekiz kollu deniz hayvanı?|Ahtapot
 0|Ağ ören sekiz bacaklı hayvan?|Örümcek
 0|Ağ ören sekiz bacaklı: bu hangi hayvan?|Örümcek
 0|Gölgemizin en kısa olduğu zaman?|Öğle
-1|Sinir hücresi?|Nöron|Ö
-1|X ışınını bulan bilim insanı?|Röntgen|Ö
 1|Karaciğerin salgıladığı safranın öbür adı?|Öd
 1|Tarla süren erkek sığır: bu hangi hayvan?|Öküz
+1|Perde ayaklı, tüylerini yağlayıp su geçirmez yapan kuş?|Ördek
+1|Böcek olmayan, sekiz bacaklı avcı?|Örümcek
 1|Ağacın gövdesinde taşınan sıvı?|Öz su
 1|Kütlenin hacme oranı?|Özkütle
 2|Geometrinin babası sayılan matematikçi?|Öklid
@@ -989,12 +989,12 @@ Kodro.bilgi('bilim', `0|Sekiz kollu deniz hayvanı?|Ahtapot
 1|İnsülin yetmeyince olan?|Şeker hastalığı
 1|İnsana genetik olarak en yakın hayvanlardan maymun?|Şempanze
 1|DNA'sı bize en çok benzeyen maymunlardan: bu hangi hayvan?|Şempanze
-2|İnsan vücudu: soluk borusunun akciğere giden dalı?|Bronş|Ş
 2|Bitki: iri, katmerli pembe çiçek?|Şakayık
 2|Sığırlarda ağız ve ayakta yara yapan hastalık?|Şap
 2|Güzel kokulu, küçük çiçekli bahçe bitkisi?|Şebboy
 2|Jane Goodall'ın incelediği maymun?|Şempanze
 2|Bitki: kaşık yapılan, bahçe çiti olan sert ağaç?|Şimşir
+2|Fillerin suda yüzerken hortumunu kullandığı gibi nefes aldıran boru?|Şnorkel
 3|Göğsü kırmızı, tombul ötücü: bu hangi hayvan?|Şakrak kuşu
 3|Bitki: duvar diplerinde yetişen çok kokulu çiçek?|Şebboy
 3|Bitki: Bilecik'te yetişen, bira yapımında kullanılan?|Şerbetçi otu
@@ -1083,10 +1083,10 @@ Kodro.bilgi('bilim', `0|Sekiz kollu deniz hayvanı?|Ahtapot
 3|İnsan vücudu: beynin en büyük bölümünün Türkçe adı?|Uç beyin
 3|Kolonya gibi çabuk buharlaşan?|Uçucu
 3|Bitki: ışkının öbür adı?|Uşkun
-0|En uzun boylu hayvan: bu hangi hayvan?|Zürafa|Ü
 0|Canlının neslini sürdürmesi?|Üreme
 0|Salkım hâlinde yetişen meyve?|Üzüm
 0|Bitki: asmanın salkım meyvesi?|Üzüm
+0|Maddenin en çok bilinen hâllerinin sayısı?|Üç
 0|İç açıları toplamı 180 derece olan?|Üçgen
 0|Soğukta titreme nedeni?|Üşüme
 1|Midede oluşan yara?|Ülser
@@ -1106,7 +1106,7 @@ Kodro.bilgi('bilim', `0|Sekiz kollu deniz hayvanı?|Ahtapot
 2|Güvercinden küçük göçmen kuş: bu hangi hayvan?|Üveyik
 2|Kırmızı küçük meyveli orman ağacı?|Üvez
 2|Bitki: nazara karşı tütsü yapılan ot?|Üzerlik
-3|Küçük, parlak kıyı balığı: bu hangi hayvan?|Gümüşbalığı|Ü
+3|Devreye elektrik enerjisi sağlayan pil gibi eleman?|Üreteç
 3|Gut hastalığında eklemde biriken madde?|Ürik asit
 3|Yer kabuğunun hemen altındaki katman?|Üst manto
 3|Bakterilerin 2, 4, 8, 16 diye çoğalması?|Üstel artış

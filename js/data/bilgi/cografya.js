@@ -1331,24 +1331,24 @@ Kodro.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 3|Aslantaş Baraj Gölü: Akdeniz bölgesindeki hangi ilimiz?|Osmaniye
 3|Kastabala Kalesi: Akdeniz bölgesindeki hangi ilimiz?|Osmaniye
 3|Burkina Faso: bu ülkenin başkenti neresi?|Ouagadougou
-0|Bolu'nun millî parkı?|Yedigöller|Ö
-0|Sahra ve Gobi nedir?|Çöl|Ö
-0|Çok az yağmur alan kumlu yer?|Çöl|Ö
 0|Haritada küçültme oranı?|Ölçek
 0|Fethiye'de yamaç paraşütü yapılan lagün?|Ölüdeniz
 0|Fethiye'nin turkuaz lagünü?|Ölüdeniz
-1|Peri bacaları ve kaya kiliseleriyle ünlü Nevşehir beldesi?|Göreme|Ö
+0|Babadağ'dan atlayan paraşütlerin indiği Fethiye plajı?|Ölüdeniz
+0|Göllerde yüzen, vak vak eden kuş?|Ördek
+0|New York limanındaki meşaleli dev heykel?|Özgürlük Heykeli
 1|Haritadaki küçültme oranı?|Ölçek
+1|İstanbul'a içme suyu veren Şile yolundaki baraj?|Ömerli Barajı/Ömerli
 1|Semerkant ve Buhara'nın bulunduğu ülke?|Özbekistan
 1|Semerkant hangi ülkededir?|Özbekistan
 1|Buhara hangi ülkededir?|Özbekistan
 1|Aral Gölü'nün güneyindeki Türk cumhuriyeti?|Özbekistan
-2|Danimarka'ya bağlı, buzla kaplı dev ada?|Grönland|Ö
-2|Muğla'da Azmak Çayı'nın döküldüğü körfez?|Gökova|Ö
 2|Birgi'nin bağlı olduğu İzmir ilçesi?|Ödemiş
+2|Anadolu'nun da içinde olduğu, Asya'nın batı ucuna verilen ad?|Ön Asya
 2|Moğolistan'da Türklerin kutsal ormanı?|Ötüken
 2|Hive hangi ülkededir?|Özbekistan
 2|Başkenti Taşkent olan ülke?|Özbekistan
+2|Fransa'nın ABD'ye armağan ettiği New York anıtı?|Özgürlük Heykeli
 3|Kuşadası'ndaki kervansarayın adı?|Öküz Mehmet Paşa
 3|İstanbul'a su sağlayan Anadolu yakası barajı?|Ömerli
 3|Milas'ın Gökova kıyısındaki tatil yeri?|Ören
@@ -1569,12 +1569,12 @@ Kodro.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 3|Başkenti Paramaribo olan ülke?|Surinam
 3|Fiji: bu ülkenin başkenti neresi?|Suva
 3|Dünya tohum deposunun bulunduğu takımada?|Svalbard
-0|Porsuk Çayı: İç Anadolu bölgesindeki hangi ilimiz?|Eskişehir|Ş
-0|Ürgüp ilçesinin bağlı olduğu il?|Nevşehir|Ş
-0|Kapadokya balonları: İç Anadolu bölgesindeki hangi ilimiz?|Nevşehir|Ş
+0|Balıklıgöl'ün olduğu ilimiz?|Şanlıurfa
 0|Göbeklitepe: Güneydoğu Anadolu bölgesindeki hangi ilimiz?|Şanlıurfa
 0|Köyden ve kasabadan büyük yerleşim?|Şehir
 0|Suyun yüksekten döküldüğü yer?|Şelale
+0|Yağmurlu bir şehirde yanımıza aldığımız eşya?|Şemsiye
+0|Cizre'nin bağlı olduğu il?|Şırnak
 1|Emevi Camii'nin bulunduğu başkent?|Şam
 1|Suriye: bu ülkenin başkenti neresi?|Şam
 1|Çin'in en kalabalık liman şehri?|Şanghay
@@ -1733,18 +1733,17 @@ Kodro.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 3|Eşme ilçesinin bağlı olduğu il?|Uşak
 3|El dokuması halı: Ege bölgesindeki hangi ilimiz?|Uşak
 3|Karun Hazinesi: Ege bölgesindeki hangi ilimiz?|Uşak
-0|Batum hangi ülkededir?|Gürcistan|Ü
-0|Bir yerde yaşayan insan sayısı?|Nüfus|Ü
-0|Fethiye'de yamaç paraşütü yapılan lagün?|Ölüdeniz|Ü
 0|Sınırları ve devleti olan toprak?|Ülke
 0|Nevşehir'in peri bacalarıyla ünlü ilçesi?|Ürgüp
 0|Kız Kulesi'nin karşısındaki İstanbul ilçesi?|Üsküdar
-1|Lari hangi ülkenin para birimidir?|Gürcistan|Ü
-1|İsviçre'nin en kalabalık şehri?|Zürih|Ü
+0|Manisa'nın çekirdeksiziyle ünlü olduğu meyve?|Üzüm
+0|Türkiye'nin kaç yanı denizle çevrilidir?|Üç
 1|Afrika'nın güney ucundaki ünlü burun?|Ümit Burnu
 1|Afrika'nın güneyindeki ünlü burun?|Ümit Burnu
+1|Fatsa'nın komşusu olan Ordu ilçesi?|Ünye
 1|Petra'nın bulunduğu ülke?|Ürdün
 1|Petra hangi ülkededir?|Ürdün
+1|Taş Köprü'süyle ünlü, Vardar kıyısındaki Balkan başkenti?|Üsküp
 2|Bartolomeu Dias'ın dolandığı burun?|Ümit Burnu
 2|Ordu'nun fındığıyla bilinen kıyı ilçesi?|Ünye
 2|Başkenti Amman olan ülke?|Ürdün
@@ -1755,12 +1754,12 @@ Kodro.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Kuzey Makedonya'nın Vardar kıyısındaki başkenti?|Üsküp
 2|Kuzey Makedonya: bu ülkenin başkenti neresi?|Üsküp
 2|Florida, Bermuda ve Porto Riko arasındaki gizemli denizin şekli?|Üçgen
-3|Kuşburnu: Karadeniz bölgesindeki hangi ilimiz?|Gümüşhane|Ü
-3|Varadero hangi ülkededir?|Küba|Ü
 3|Çakırtepe'si olan Ordu ilçesi?|Ünye
+3|Hive'ye en yakın büyük Özbek şehri?|Ürgenç
 3|Denize en uzak büyük şehir?|Ürümçi
+3|Kuzguncuk ve Çengelköy hangi ilçeye bağlıdır?|Üsküdar
 3|Kapadokya'nın yan yana üç ünlü peri bacası?|Üç Güzeller
-3|Dicle ile Fırat'ın birleşince aldığı ad?|Şattülarap|Ü
+3|Demre'de Kekova'ya tekne kalkan köy?|Üçağız
 0|Akarsuyun açtığı uzun çukur?|Vadi
 0|İki dağ arasındaki uzun çukur?|Vadi
 0|Gözleri farklı renkte kedi: Doğu Anadolu bölgesindeki hangi ilimiz?|Van
